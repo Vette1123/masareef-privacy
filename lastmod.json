@@ -1,4 +1,6 @@
 {
+ "delete-account.html": "2026-12-01",
+ "index.html": "2026-12-01",
  "banks/abe.html": "2026-12-01",
  "banks/abk-eg.html": "2026-12-01",
  "banks/access-ng.html": "2026-12-01",
@@ -355,8 +357,6 @@
  "features/recurring-bills.html": "2026-12-01",
  "features/savings-goals.html": "2026-12-01",
  "features/travel-expense-tracker.html": "2026-12-01",
- "delete-account.html": "2026-12-01",
- "index.html": "2026-12-01",
  "banks/abnamro-nl.html": "2026-11-30",
  "banks/absa-ke.html": "2026-11-30",
  "banks/adcb.html": "2026-11-30",
