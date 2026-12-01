@@ -1,25 +1,36 @@
-# Writes lastmod.json: every page's last commit date, read from git. mohamedgado.com's
-# sitemap proxies these pages and dates each one from this file, one fetch per site.
-# It used to ask the GitHub API once per page, and past 60 pages an hour the
-# unauthenticated limit made the sitemap fall back to the project's date.
+# Dates every page in lastmod.json from git, then publishes GitHub Pages ONCE.
+# mohamedgado.com's sitemap proxies these pages and dates each one from this file, one
+# fetch per site. It used to ask the GitHub API once per page, and past 60 pages an hour
+# the unauthenticated limit made the sitemap fall back to the project's date.
 #
-# The commit back to main republishes Pages with the new dates. A push made with
-# GITHUB_TOKEN starts no workflows, so this cannot loop.
-name: lastmod
+# Pages is published from here (build_type: workflow), not from the branch: the branch
+# build raced the dates commit pushed seconds later, GitHub cancelled the first build, and
+# every push left a red X on its commit. A push made with GITHUB_TOKEN starts no workflows,
+# so this cannot loop.
+name: Publish
 on:
   push:
     branches: [main]
-    paths: ['**.html']
   workflow_dispatch:
 permissions:
   contents: write
-concurrency: lastmod
+  pages: write
+  id-token: write
+# Never cancelled mid-way: a half-finished publish is the failure this replaced.
+concurrency:
+  group: publish
+  cancel-in-progress: false
 jobs:
-  write:
+  publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
+          ref: main
           fetch-depth: 0
       - name: Date every page from its last commit
         run: |
@@ -41,11 +52,22 @@ jobs:
             require("fs").writeFileSync("lastmod.json", JSON.stringify(out, null, 1) + "\n")
             console.log(files.length + " pages dated")
           '
-          if git ls-files --error-unmatch lastmod.json >/dev/null 2>&1 && git diff --quiet -- lastmod.json; then
-            echo "lastmod.json unchanged"; exit 0
-          fi
+          git add lastmod.json
+          if git diff --cached --quiet; then echo "lastmod.json unchanged"; exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add lastmod.json
           git commit -m 'chore: date pages in lastmod.json'
           git push || { git pull --rebase && git push; }
+      # Tracked files only, and none of the dot folders, as the branch build served.
+      - name: Collect the site
+        run: |
+          set -eu
+          mkdir "$RUNNER_TEMP/site"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/site"
+          rm -rf "$RUNNER_TEMP/site/.claude" "$RUNNER_TEMP/site/.github"
+          test -s "$RUNNER_TEMP/site/index.html" && test -s "$RUNNER_TEMP/site/lastmod.json"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/site
+      - id: deploy
+        uses: actions/deploy-pages@v5
