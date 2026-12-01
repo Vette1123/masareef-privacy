@@ -334,8 +334,11 @@
 
         <h2>4. What is kept</h2>
         <p>
-          Three small things outlast a deleted account. Records you added to a shared household stay
-          with its other members. A monthly counter pairing a salted device hash with your former
+          A few small things outlast a deleted account. Records you added to a shared household stay
+          with its other members, and are erased when the last member leaves. If you used invites,
+          marks of the phone, a hash of the email inbox and the store's purchase key stay for up to 400
+          days, so none is rewarded twice; they can hold your former account id. Cloudflare's
+          disaster-recovery history of our databases can hold deleted data for up to 30 days. A monthly counter pairing a salted device hash with your former
           account id stays for up to 90 days, so deleting and signing up again does not reset the
           free limit. A sign-out record holding your former account id and timestamps stays for up to
           a year, so old sessions cannot come back. Server logs that may name your account id age out
@@ -353,7 +356,8 @@
         <p>
           The second is the <strong>delivery log for account email</strong>. Verify and reset
           messages go out through Resend, which keeps the address a message was sent to for 30 days
-          and offers no way to delete a message already sent. We keep no contact list or audience
+          and offers no way to delete a message already sent. When Resend does not accept a message, AhaSend
+          delivers it and keeps its own log, on its own retention. We keep no contact list or audience
           there. So that log is not erased with your account; it ages out on its own.
         </p>
         <div class="note">
@@ -546,7 +550,7 @@
 
         <h2>٤. ما يُحتفظ به</h2>
         <p>
-          ثلاثة أشياء صغيرة تبقى بعد حذف الحساب. السجلات التي أضفتها إلى أسرة مشتركة تبقى مع أعضائها الآخرين. وعدّاد شهري يربط بصمة جهاز مملّحة بمعرّف حسابك السابق يبقى مدة تصل إلى ٩٠ يومًا، حتى لا يُصفِّر الحذف ثم التسجيل من جديد الحد المجاني. وسجل خروج فيه معرّف حسابك السابق وأوقات يبقى مدة تصل إلى سنة، حتى لا تعود الجلسات القديمة. وسجلات الخادم التي قد تذكر معرّف حسابك تنتهي خلال بضعة أيام. ولا يتأثر مخزن ماكينات الصرف لدينا: فهو يخزّن
+          أشياء صغيرة تبقى بعد حذف الحساب. السجلات التي أضفتها إلى أسرة مشتركة تبقى مع أعضائها الآخرين، وتُمحى حين يغادر آخر عضو. وإن استخدمت الدعوات، تبقى علامات للهاتف وبصمة لصندوق البريد ومفتاح الشراء لدى المتجر مدة تصل إلى ٤٠٠ يوم، حتى لا يُكافأ أيٌّ منها مرتين، وقد تحمل معرّف حسابك السابق. وقد يبقى ما حُذف في سجل Cloudflare لاستعادة قواعد بياناتنا بعد الكوارث مدة تصل إلى ٣٠ يومًا. وعدّاد شهري يربط بصمة جهاز مملّحة بمعرّف حسابك السابق يبقى مدة تصل إلى ٩٠ يومًا، حتى لا يُصفِّر الحذف ثم التسجيل من جديد الحد المجاني. وسجل خروج فيه معرّف حسابك السابق وأوقات يبقى مدة تصل إلى سنة، حتى لا تعود الجلسات القديمة. وسجلات الخادم التي قد تذكر معرّف حسابك تنتهي خلال بضعة أيام. ولا يتأثر مخزن ماكينات الصرف لدينا: فهو يخزّن
           بيانات خرائط لخلايا جغرافية خشنة، بلا أي معرّف حساب وبلا أي بيانات شخصية.
         </p>
         <p>
@@ -558,7 +562,8 @@
         <p>
           والثاني <strong>سجل إرسال رسائل الحساب</strong>. رسائل التوثيق وإعادة التعيين تُرسل عبر
           Resend، وهي تحتفظ بالعنوان الذي أُرسلت إليه الرسالة ٣٠ يومًا ولا تتيح حذف رسالة أُرسلت
-          بالفعل، ولا نحتفظ لديها بأي قائمة جهات اتصال. فلا يُمحى هذا السجل مع حسابك، بل تنتهي مدته
+          بالفعل، ولا نحتفظ لديها بأي قائمة جهات اتصال. وإذا لم تقبل Resend رسالة، توصّلها AhaSend وتحتفظ
+          بسجلها وفق مدتها هي. فلا يُمحى هذا السجل مع حسابك، بل تنتهي مدته
           من تلقاء نفسها.
         </p>
         <div class="note">

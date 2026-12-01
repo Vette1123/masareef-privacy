@@ -181,8 +181,8 @@
           page explains exactly what it stores, what it sends, and to whom.
         </p>
         <p class="meta">
-          Last updated: <b><time datetime="2026-11-19">19 November 2026</time></b> · Covers app version
-          <b>1.145.0</b> and later · Package <code>com.mohamedgado.masareef</code>
+          Last updated: <b><time datetime="2026-12-01">1 December 2026</time></b> · Covers app version
+          <b>1.158.0</b> and later · Package <code>com.mohamedgado.masareef</code>
         </p>
         </div>
 
@@ -200,22 +200,19 @@
             <h2>Auto-track stays local</h2>
             <p>
               Notification text is parsed on your device. Drafts live in a local inbox and are never
-              uploaded, even while sync is running. The one exception is a message you choose to
-              hand to Pro's AI reader (section 22).
+              uploaded, even while sync is running. The exceptions are a message you choose to hand to Pro's AI reader (section 22), and a masked outline with no figure, name or shop in it (section 12).
             </p>
           </div>
           <div class="tile panel">
             <h2>Receipts stay yours</h2>
             <p>
-              We never store your receipt photos or statements. Back them up and the copies go to
-              your own Google Drive, where the app can only see the files it put there.
+              We never store your receipt photos or statements. Back them up and the copies go to your own Google Drive, where the app can only see the files it put there, or to your own iCloud on an iPhone.
             </p>
           </div>
           <div class="tile panel">
             <h2>Location is optional</h2>
             <p>
-              Requested only for Nearby ATMs and one-time country detection, only while the app is
-              open, never in the background.
+              Requested only for features you open that need it (section 7), only while the app is open, never in the background.
             </p>
           </div>
           <div class="tile panel">
@@ -280,9 +277,7 @@
         <p>
           One design rule drives everything below: <strong>the raw material stays local</strong>.
           Your bank's notification text, the drafts parsed from it, and the diagnostics about that
-          parsing never leave your phone, with one narrow exception: when the reader cannot read an
-          alert, analytics receives that alert's outline, with every figure, name and shop masked
-          (section 12). What does leave is the finished record you kept, so your
+          parsing never leave your phone, with one narrow exception: for an alert the reader refuses, holds for you or cannot read, analytics can receive that alert's outline, with every figure, name and shop masked (section 12). What does leave is the finished record you kept, so your
           own devices can agree on it. The only exceptions are the Masareef Pro AI features in
           section 22, and each of those runs only when you start it.
         </p>
@@ -314,8 +309,9 @@
           <li>An optional profile photo, if you upload one (section 9).</li>
         </ul>
         <p>
-          Account emails (verify your address, reset your password) are sent through
-          <strong>Resend</strong>, which processes your email address to deliver them. We do not run
+          Account emails (verify your address, reset your password, notices about invites you sent) are
+          sent through <strong>Resend</strong>, or through <strong>AhaSend</strong> when Resend does
+          not accept one. Each processes your email address to deliver them. We do not run
           newsletters and do not send marketing email.
         </p>
 
@@ -340,7 +336,7 @@
             notification preferences, haptics, App Lock and its grace period, screen privacy, hidden
             balance cards, dismissed hints.
           </li>
-          <li><strong>Your shopping list.</strong> It does not sync. It travels only inside a backup file you make yourself (section 13).</li>
+          <li><strong>Your shopping list.</strong> It does not sync. It travels only inside a backup file: one you make yourself, or the daily copy in your own cloud if you turn that on (section 13).</li>
           <li><strong>Your last known coordinates</strong>, cached so the ATM screen need not ask again.</li>
                     <li>
             <strong>Your profile photo's local copy</strong>, and the session cookie in the encrypted
@@ -349,7 +345,7 @@
           <li>
             <strong>Receipt photos</strong> you attach to a transaction, and the
             <strong>monthly statements</strong> you generate. Both are written to the app's own files
-            directory. Neither is ever stored by us — a copy can go to your own Google Drive, only if
+            directory. Neither is ever stored by us — a copy can go to your own Google Drive or iCloud, only if
             you switch that on yourself (section 13), and a single receipt photo is read and
             discarded when you ask Masareef Pro to read it (section 22).
           </li>
@@ -422,16 +418,17 @@
                 <td data-label="What it contains">
                   Amount, currency, type (expense, income, transfer), date and time, note, merchant
                   name, category, wallet, whether it was typed or auto-tracked, whether it needs your
-                  review, its exchange rate and home currency, the amount received on a transfer, and
-                  the balance a bank message reported, when there was one
+                  review, its exchange rate and home currency, the amount received on a transfer, the trip it is
+                  pinned to, and the purchase it refunds
                 </td>
               </tr>
               <tr>
                 <td data-label="Record">Wallets</td>
                 <td data-label="What it contains">
                   Name, kind (cash, bank, card, wallet), currency, opening balance, icon and colour,
-                  and for a card or account: the last four digits if you enter them, statement and due
-                  days, statement amount, the period paid through and the interest rate
+                  whether it counts in your total, and for a card or account: its kind, the last four digits
+                  if you enter them, credit limit, statement and due days, statement amount, the period
+                  paid through, the interest rate and whether it keeps its own currency
                 </td>
               </tr>
               <tr>
@@ -444,7 +441,7 @@
               </tr>
               <tr>
                 <td data-label="Record">Spend targets</td>
-                <td data-label="What it contains">The monthly "safe to spend" target you set, and its currency</td>
+                <td data-label="What it contains">The monthly "safe to spend" target you set, its daily and weekly limits, and its currency</td>
               </tr>
               <tr>
                 <td data-label="Record">Recurring items</td>
@@ -476,8 +473,13 @@
                 <td data-label="What it contains">
                   What you own outside a wallet: kind (gold, foreign cash, a certificate), name,
                   quantity, karat, value, maturity date, note, cost, fees, date acquired, unit price and
-                  its date, market symbol, expected return and linked goal
+                  its date, market symbol, expected return and linked goal, and for a deposit its bank, product,
+                  term, payout and renewal terms
                 </td>
+              </tr>
+              <tr>
+                <td data-label="Record">Kitties (shared pots)</td>
+                <td data-label="What it contains">Name, currency, the names of the people in it, note; for each expense or payment: title, amount, date, who paid and who owes, how it is split, and its category</td>
               </tr>
               <tr>
                 <td data-label="Record">Travel mode trips</td>
@@ -498,8 +500,8 @@
                   income you typed and how your categories are grouped), and your finance profile if
                   you fill it in: risk preference, emergency-fund target, assumed return and inflation,
                   the people in your household with a name, relationship and birth year, your work role,
-                  years, skills, free hours, income and its source, and your income-growth plans. No
-                  other setting syncs
+                  years, skills, free hours, income and its source, your income-growth plans, and whether the line beside the add
+                  button is folded. No other setting syncs
                 </td>
               </tr>
             </tbody>
@@ -527,13 +529,12 @@
         </div>
         <div class="note">
           <p>
-            <strong>One device identifier travels with sync.</strong> The free tier is metered — a
-            fixed number of auto-captures a month, syncing on one phone — so a sync pass from a free
-            account carries a <strong>salted SHA-256 digest of the device id</strong> (the Android
+            <strong>One device identifier travels with sync.</strong> The free tier is metered (a fixed number of auto-captures a month, syncing on one phone) and
+            Pro syncs on up to three phones, so a sync pass from any account carries a <strong>salted SHA-256 digest of the device id</strong> (the Android
             device id, or on iPhone the id Apple gives this app's maker). Without it the meter would
-            reset by clearing the app’s data or signing up again. A Pro account or household member
-            sends the same digest for a different job: to tell the server which phone made a change,
-            so it wakes only your other phones, and to register for the silent sync signal (section
+            reset by clearing the app’s data or signing up again. The same digest tells the server which phone made a change, so it wakes only your other
+            phones. It also holds the place a phone takes on your account, released 180 days after that
+            phone last synced, and is used to register for the silent sync signal (section
             10). We receive the digest, never the device id itself, and it is not used for
             advertising.
           </p>
@@ -544,8 +545,20 @@
             (Masareef Pro), what you add to it is stored under that ledger and every member of it
             can see it, each record remembering who added it. Deleting your account takes you out
             of the ledger, but what you added stays in it for the other members to see, with your
-            account id recorded beside it, until the last member leaves. If you want those records
-            gone, delete them in the app first.
+            account id recorded beside it, until the last member leaves. Then each record goes back to
+            the ledger of the person who added it, and what you added before deleting your account is
+            erased. The ledger's name and each member's display name are stored with it. If you want
+            your records gone sooner, delete them in the app first.
+          </p>
+        </div>
+
+        <div class="note">
+          <p>
+            <strong>Invites.</strong> If you invite someone or use an invite code, our server keeps who
+            joined with whose code and when, and the rewards each got. It also keeps a phone
+            identifier, a hash of the email inbox and the store's purchase key, so that one phone,
+            inbox or purchase counts once (section 18 says for how long). The person who invited you
+            can see that you joined. Your transactions are never part of it.
           </p>
         </div>
 
@@ -566,19 +579,24 @@
         <h3>What it does once you grant access</h3>
         <ul>
           <li>
-            <strong>An allowlist decides what is even looked at.</strong> A notification is
-            considered only when its sender or package matches a known bank, card issuer or payment
-            wallet, and it is dropped when it matches a denylist (promotions, one-time codes,
-            airtime top-ups). Notifications from chat apps, email, social apps and everything else
-            are never parsed. There is no "any message with a number in it" fallback: that fallback
-            existed once, leaked a non-bank message, and was removed.
+            <strong>Rules on your phone decide what is even looked at.</strong> Notifications from chat,
+            email and social apps, and from senders you exclude, are dropped first. After that a
+            notification goes on only when it comes from a known bank, card issuer or payment wallet,
+            comes from a sender you chose to trust, matches a message you told the app is a
+            transaction, is a phone wallet's own payment alert, or reads as a real transaction and also
+            carries a banking detail such as a card or account ending. Promotions, one-time codes and
+            airtime top-ups are refused. All of this runs on the phone. An amount beside a currency is
+            not enough by itself. An early rule did accept that, so bills and shopping notices from
+            other apps were recorded on the phone as transactions, and it was removed. It was a
+            reading mistake, not a breach.
           </li>
           <li>
             <strong>Parsing happens entirely on your device.</strong> Amount, currency, direction,
             merchant, card tail, timestamp and balance are extracted by code inside the app. The
             message text is never sent anywhere — unless the parser gives up on a message and you,
             as a Pro subscriber, tap to have that one message read by AI (section 22). When the
-            parser gives up, analytics receives only that message's masked outline (section 12).
+            parser gives up on a message, refuses it or holds it for you to check, analytics can receive
+            only its masked outline (section 12).
           </li>
           <li>
             <strong>Your banking apps, at setup.</strong> On the auto-track step of setup, the app
@@ -600,8 +618,10 @@
           <li>
             <strong>Diagnostics are redacted.</strong> Settings has a diagnostics screen listing what
             the reader did with each money-shaped message. Card numbers and similar identifiers are
-            masked, snippets are truncated, and messages that are not money-shaped are not logged at
-            all. It is a local log; it is never uploaded.
+            masked and snippets are truncated. The Refused list, where you can correct the reader, keeps
+            up to 30 messages of at most 500 characters each, redacted the same way, for 30 days. On
+            iPhone it lists any alert with a digit from a bank app in your own automation. Both are
+            local and are never uploaded.
           </li>
         </ul>
         <p>
@@ -645,8 +665,8 @@
           </li>
         </ul>
         <p>
-          A transaction you then save syncs like any other record (section 4). The original message
-          text does not.
+          A transaction you then save syncs like any other record (section 4). The original message text does not: it stays on your phone with the saved record, so you can
+          see where the record came from.
         </p>
 
         <h2 id="en-7">7. Location</h2>
@@ -679,7 +699,8 @@
         </ul>
         <p>
           Coordinates go to two places: our own endpoints for ATMs, stores and prices (section 8) and
-          <strong>BigDataCloud</strong> for reverse geocoding into a place name. Your last
+          <strong>BigDataCloud</strong> for reverse geocoding into a place name. If BigDataCloud does not
+          answer, the phone's own geocoder (Google's on Android, Apple's on iPhone) is asked instead. Your last
           coordinates are cached on your device so the ATM screen does not have to ask again. There
           is <strong>no background location</strong>, no location history, no movement profile, and
           no advertising use.
@@ -836,15 +857,17 @@
           <li>
             Errors: uncaught JavaScript exceptions, unhandled promise rejections and native crashes,
             with stack traces, plus Android's own record of why the app last exited (a crash, a
-            freeze, being closed for memory). Only the error type is sent as an event, never its message.
+            freeze, being closed for memory). The error's type and message are sent with it.
+            Starting with the next app release, figures, email addresses and Arabic text inside a
+            message are masked before it leaves the phone.
           </li>
           <li>
-            When auto-track cannot read a bank alert, or Ask does not understand a question: an
+            When auto-track cannot read a bank alert, refuses one or holds it for you to check, or Ask does not understand a question: an
             outline of its wording, so the next version can read it. Words from the app's own
             built-in vocabulary (verbs such as "debited", currency codes, connecting words) are
             kept; every other word becomes <code>_</code> and every figure <code>#</code>. "Your card
             ending 1234 was charged EGP 250.00 at SHOP" arrives as "your card ending # was charged
-            egp # at _". No amount, card number, name or shop survives it. The name of the bank and the
+            egp # at _". No amount, card number, name or shop survives it. The name of the bank, when the app recognises one, and the
             package name of the app that posted the alert travel with it.
           </li>
           <li>
@@ -854,6 +877,10 @@
             The events are pseudonymous rather than anonymous, and we say so plainly.
           </li>
         </ul>
+        <p>
+          Like any server, PostHog receives your IP address with each request. Looking up a location
+          from it is turned off for the app.
+        </p>
         <h3>What is never sent</h3>
         <ul>
           <li>Any amount, balance, running total, merchant name or account number.</li>
@@ -895,22 +922,23 @@
           device. An export is deliberately unencrypted so you can read and restore it, which also
           means it contains your financial detail in plain form. Keep it somewhere you trust.
         </p>
-        <h3>Daily copy in your own Google Drive (Pro)</h3>
+        <h3>Daily copy in your own Google Drive or iCloud (Pro)</h3>
         <p>
-          If you turn on daily backup to Google Drive in Settings, once a day the app puts the same
-          backup file in your own Drive and keeps the last 10 copies. We never receive them.
-          <strong>Starting with the next app release</strong>, each new copy is encrypted
+          If you turn on daily backup in Settings, once a day the app puts the same backup file in your
+          own Google Drive, or on an iPhone in your own iCloud, and keeps the last 10 copies. We never
+          receive them. <strong>Since version 1.151.0</strong>, each new copy is encrypted
           (AES-256-GCM) with a key tied to your Masareef account, so it opens only in Masareef, signed
-          in as you. Copies made before that release stay as they are until newer ones replace them.
+          in as you. Copies made by an older version are not encrypted and stay as they are until
+          newer ones replace them.
         </p>
-        <h3>Receipt backup to your own Google Drive</h3>
+        <h3>Receipt backup to your own Google Drive or iCloud</h3>
         <p>
           Receipt photos stay on your phone unless you turn on <b>Back up receipts</b> in Settings.
           If you do, the app asks Google for permission and copies each receipt — and each monthly
           statement you generate — into a <b>Masareef</b> folder in <strong>your</strong> Google
           Drive. Those files are yours: they live in your Drive under your Google account, not in
           ours, and <strong>we never receive them</strong>. Our server is not involved in the
-          transfer at all; the upload goes from your phone straight to Google.
+          transfer at all; the upload goes from your phone straight to Google. On an iPhone you can choose your own iCloud instead.
         </p>
         <p>
           The app asks only for the <code>drive.file</code> scope, which Google restricts to files
@@ -1121,18 +1149,21 @@
             token sits in the OS keystore.
           </li>
           <li>
-            <strong>Starting with the next app release</strong>, the database on your phone and the
+            <strong>Since version 1.151.0</strong>, the database on your phone, your settings and the
             store that holds auto-track captures are also <strong>encrypted</strong> (SQLCipher and
             AES-256). The key is random, made on your phone and kept in the OS keystore. A copy of it,
             locked with a key tied to your account, sits beside the data, so a new phone or a reset
-            keystore needs only your sign-in. The first launch after the update encrypts what is
-            already there and checks every record before it removes the unencrypted file.
+            keystore needs only your sign-in. Our server can derive that account key, so this protects a
+            lost phone or a copied file and is not end-to-end encryption. The app encrypts what is
+            already there on a fresh start and checks every record before it removes the unencrypted
+            file. A few small files stay outside it: the app language, the figures the home-screen
+            widget shows and, until the next app release, the texts of up to 25 recent messages kept
+            so that tapping an alert can open them.
           </li>
           <li>
             On our server, your synced records are <strong>encrypted at rest</strong> with AES-256-GCM.
             The key is a server secret kept apart from the database, so a copy of the database on its
-            own does not reveal your records. One exception: an older table holding records that some
-            accounts synced before September 2026 is not encrypted yet.
+            own does not reveal your records.
           </li>
           <li>
             On the server, passwords are stored only as salted one-way hashes (section 2), every sync
@@ -1147,7 +1178,8 @@
           </li>
           <li>
             The message text that auto-track reads is the most sensitive material the app touches,
-            which is exactly why it never leaves the device and why the diagnostics log redacts it.
+            which is exactly why it stays on the device, apart from the Pro AI reading you start
+            yourself (section 22), and why the diagnostics log redacts it.
           </li>
           <li>
             A file you export yourself is unencrypted by design, so its safety is in your hands
@@ -1175,7 +1207,8 @@
           <li>
             <strong>Your account</strong> and everything synced under it are deleted from our
             databases <strong>immediately</strong> when you delete the account in the app, at
-            Settings, Delete account. If you cannot sign in and ask us by email instead, it is done
+            Settings, Delete account. Cloudflare's disaster-recovery history of those databases can
+            still hold them for up to 30 days. If you cannot sign in and ask us by email instead, it is done
             within 30 days. See the
             <a href="./delete-account.html">account deletion page</a>.
           </li>
@@ -1184,7 +1217,10 @@
             stay with its other members (section 4). A monthly counter that pairs a salted device
             hash with your former account id stays for up to 90 days, so deleting and signing up
             again does not reset the free limit. A sign-out record holding your former account id and
-            timestamps stays for up to a year, so that old sessions cannot come back.
+            timestamps stays for up to a year, so that old sessions cannot come back. If you used
+            invites, marks stay for up to 400 days so that one phone, one inbox or one purchase is not
+            rewarded twice: the phone's identifier, a hash of the email inbox, and the store's purchase
+            key. They can hold your former account id and a time.
           </li>
           <li>
             <strong>Server logs.</strong> Our backend keeps operational logs on Cloudflare for a few
@@ -1210,8 +1246,9 @@
             Expo's own retention window.
           </li>
           <li>
-            <strong>The delivery log for account email</strong> at Resend keeps the address a verify
-            or reset message was sent to. We keep no contact list or audience there, only messages
+            <strong>The delivery log for account email</strong> at Resend keeps the address a
+            message was sent to. AhaSend does the same, on its own retention, for a message it carried
+            because Resend did not. We keep no contact list or audience there, only messages
             already sent, and Resend offers no way to delete one of those, so that log is not erased
             with your account: it ages out on Resend's own 30-day window.
           </li>
@@ -1234,12 +1271,22 @@
 
         <h2 id="en-19">19. Your rights</h2>
         <p>
-          If you are in the EU, the UK, or California, you have rights of access, correction,
-          deletion, portability and objection. In practice:
+          Wherever you live, you can ask for access, correction, deletion or a copy of your data, or
+          object to a use of it. In practice:
         </p>
         <ul>
           <li>
-            Ask us and you get a copy of the rows stored under your account, or their deletion.
+            Ask us and you get a copy of the rows stored under your account, or their deletion. You
+            can also export your records and delete your account in the app without asking.
+          </li>
+          <li>
+            You can withdraw a consent at any time: turn off notification access, location or
+            notifications in the phone's settings, and auto-track and backups in the app's.
+            Withdrawing does not undo what was done before.
+          </li>
+          <li>
+            If you are unhappy with an answer from us, you can complain to the data protection
+            authority where you live. In Saudi Arabia that is SDAIA.
           </li>
           <li>
             Most of what the app knows about you never reaches us at all, so you can inspect and
@@ -1288,11 +1335,16 @@
             account emails (server side only)
           </li>
           <li>
+            <a href="https://ahasend.com/" rel="noopener">AhaSend</a> delivers an account email when
+            Resend does not accept it (server side only)
+          </li>
+          <li>
             <a href="https://policies.google.com/privacy" rel="noopener">Google</a> for optional
             Google sign-in, Google Play distribution and updates, Google Play Billing if you
             subscribe to Masareef Pro, Google Drive for receipt backup if you switch it on
-            (<code>drive.file</code> scope — the app sees only the files it created), and Maps
-            directions when you tap them (device contacts it)
+            (<code>drive.file</code> scope: the app sees only the files it created), Play Integrity when
+            an invite code is redeemed on Android, an Apps Script that emails us server alerts, which
+            may name an account id, and Maps directions when you tap them (device contacts it)
           </li>
           <li>
             <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple</a> on iPhone: Sign in
@@ -1321,7 +1373,8 @@
           </li>
           <li>
             <a href="https://wiki.openstreetmap.org/wiki/Overpass_API" rel="noopener">Overpass API</a>
-            mirrors for ATM data as a keyless last resort (server side only)
+            servers (overpass-api.de and kumi.systems) for ATM data as a keyless last resort (server
+            side only)
           </li>
           <li>
             <a href="https://www.tomtom.com/privacy/" rel="noopener">TomTom</a>,
@@ -1444,7 +1497,7 @@
           <p>
             Deleting your account: <a href="./delete-account.html">how to request deletion</a>
           </p>
-          <p>Developer: Mohamed Gado · App: Masareef (<code>com.mohamedgado.masareef</code>)</p>
+          <p>Developer: Mohamed Gado, individual developer · App: Masareef (<code>com.mohamedgado.masareef</code>)</p>
         </div>
 
         </div>
@@ -1474,8 +1527,8 @@
           التطبيق، وما يرسله، وإلى مَن.
         </p>
         <p class="meta">
-          آخر تحديث: <b><time datetime="2026-11-19">١٩ نوفمبر ٢٠٢٦</time></b> · تغطي الإصدار
-          <b>1.145.0</b> وما بعده · معرّف الحزمة <code>com.mohamedgado.masareef</code>
+          آخر تحديث: <b><time datetime="2026-12-01">١ ديسمبر ٢٠٢٦</time></b> · تغطي الإصدار
+          <b>1.158.0</b> وما بعده · معرّف الحزمة <code>com.mohamedgado.masareef</code>
         </p>
         </div>
 
@@ -1493,21 +1546,22 @@
             <h2>التتبّع التلقائي محلي</h2>
             <p>
               نص الإشعار يُحلَّل على جهازك، والمسوّدات تبقى في صندوق مراجعة محلي ولا تُرفع أبدًا، حتى
-              أثناء المزامنة. والاستثناء الوحيد رسالة تختار أنت إرسالها لقارئ الذكاء الاصطناعي في
-              مصاريف برو (القسم ٢٢).
+              أثناء المزامنة. والاستثناءان: رسالة تختار أنت إرسالها لقارئ الذكاء الاصطناعي في
+              مصاريف برو (القسم ٢٢)، وشكل مُقنّع بلا رقم ولا اسم ولا متجر (القسم ١٢).
             </p>
           </div>
           <div class="tile panel">
             <h2>الإيصالات تبقى ملكك</h2>
             <p>
               لا نخزّن صور إيصالاتك ولا كشوف حسابك أبدًا. وإذا فعّلت النسخ الاحتياطي، تذهب النسخ
-              إلى Google Drive الخاص بك، حيث لا يرى التطبيق سوى الملفات التي وضعها هو.
+              إلى Google Drive الخاص بك، حيث لا يرى التطبيق سوى الملفات التي وضعها هو، أو إلى iCloud
+              الخاص بك على آيفون.
             </p>
           </div>
           <div class="tile panel">
             <h2>الموقع اختياري</h2>
             <p>
-              يُطلب فقط لماكينات الصرف القريبة وتحديد دولتك مرة واحدة، وفقط أثناء استخدام التطبيق،
+              يُطلب فقط للميزات التي تفتحها وتحتاجه (القسم ٧)، وفقط أثناء استخدام التطبيق،
               وأبدًا في الخلفية.
             </p>
           </div>
@@ -1570,7 +1624,7 @@
         <p>
           قاعدة واحدة تحكم كل ما يأتي بعدها: <strong>المادة الخام تبقى محليًا</strong>. نص إشعار بنكك،
           والمسوّدات المستخرَجة منه، وسجل تشخيص هذا التحليل، لا تغادر هاتفك، مع استثناء ضيّق واحد:
-          حين يعجز القارئ عن قراءة تنبيه، تستلم القياسات شكل صياغته بعد إخفاء كل رقم واسم ومتجر
+          حين يرفض القارئ تنبيهًا أو يوقفه لتراجعه أو يعجز عن قراءته، قد تستلم القياسات شكل صياغته بعد إخفاء كل رقم واسم ومتجر
           (القسم ١٢). الذي يغادر هو السجل
           النهائي الذي احتفظتَ به أنت، حتى تتفق عليه أجهزتك. والاستثناءات الوحيدة هي ميزات الذكاء
           الاصطناعي في مصاريف برو (القسم ٢٢)، وكل منها لا يعمل إلا حين تبدأه أنت.
@@ -1603,7 +1657,8 @@
           <li>صورة ملف شخصي اختيارية إن رفعتَها (القسم ٩).</li>
         </ul>
         <p>
-          رسائل الحساب (توثيق البريد، إعادة تعيين كلمة المرور) تُرسل عبر <strong>Resend</strong>، وهي
+          رسائل الحساب (توثيق البريد، إعادة تعيين كلمة المرور، إشعارات الدعوات التي أرسلتها) تُرسل عبر
+          <strong>Resend</strong>، أو عبر <strong>AhaSend</strong> إذا لم تقبل Resend الرسالة. وكلتاهما
           تعالج بريدك الإلكتروني لتوصيلها. لا نرسل قوائم بريدية ولا رسائل تسويقية.
         </p>
 
@@ -1627,6 +1682,7 @@
             الإشعارات، الاهتزاز، قفل التطبيق ومدة السماح، خصوصية الشاشة، البطاقات المخفية، التلميحات
             المستبعدة.
           </li>
+          <li><strong>قائمة التسوق.</strong> لا تُزامَن، ولا تنتقل إلا داخل ملف نسخة احتياطية: ملف تصنعه بنفسك، أو النسخة اليومية في سحابتك أنت إن فعّلتها (القسم ١٣).</li>
           <li><strong>آخر إحداثيات معروفة</strong>، محفوظة كي لا تسأل شاشة ماكينات الصرف مرة أخرى.</li>
                     <li>
             <strong>النسخة المحلية من صورتك الشخصية</strong>، وكوكي الجلسة في المخزن المشفّر.
@@ -1634,7 +1690,7 @@
           <li>
             <strong>صور الإيصالات</strong> التي ترفقها بالمعاملات، و<strong>كشوف الحساب
             الشهرية</strong> التي تنشئها. كلاهما يُكتب في مجلد ملفات التطبيق نفسه، ولا نخزّن أيًّا
-            منهما أبدًا — يمكن أن تذهب نسخة إلى Google Drive الخاص بك، فقط إذا فعّلت ذلك بنفسك
+            منهما أبدًا — يمكن أن تذهب نسخة إلى Google Drive أو iCloud الخاص بك، فقط إذا فعّلت ذلك بنفسك
             (القسم ١٣)، وتُقرأ صورة إيصال واحدة ثم تُحذف حين تطلب من مصاريف برو قراءتها (القسم ٢٢).
           </li>
           <li>
@@ -1703,15 +1759,15 @@
                 <td data-label="ما يحتويه">
                   المبلغ والعملة والنوع (مصروف، دخل، تحويل) والتاريخ والوقت والملاحظة واسم التاجر
                   والفئة والمحفظة، وهل أُدخلت يدويًا أم بالتتبّع التلقائي، وهل تحتاج مراجعتك، وسعر الصرف والعملة
-                  الأساسية، والمبلغ المستلم في التحويل، والرصيد الذي ذكرته رسالة البنك إن وُجد
+                  الأساسية، والمبلغ المستلم في التحويل، والرحلة المرتبطة بها، وعملية الشراء التي تستردّها
                 </td>
               </tr>
               <tr>
                 <td data-label="السجل">المحافظ</td>
                 <td data-label="ما يحتويه">
                   الاسم والنوع (نقدي، بنك، بطاقة، محفظة) والعملة والرصيد الافتتاحي والأيقونة واللون،
-                  وللبطاقة أو الحساب: آخر أربعة أرقام إن أدخلتها، ويوما كشف الحساب والاستحقاق، ومبلغ الكشف،
-                  والفترة المسدَّدة، وسعر الفائدة
+                  وهل تُحسب في إجماليك، وللبطاقة أو الحساب: نوعه، وآخر أربعة أرقام إن أدخلتها، والحد الائتماني،
+                  ويوما كشف الحساب والاستحقاق، ومبلغ الكشف، والفترة المسدَّدة، وسعر الفائدة، وهل يحتفظ بعملته
                 </td>
               </tr>
               <tr>
@@ -1724,7 +1780,7 @@
               </tr>
               <tr>
                 <td data-label="السجل">حدود الإنفاق</td>
-                <td data-label="ما يحتويه">هدف «الإنفاق الآمن» الشهري الذي ضبطتَه وعملته</td>
+                <td data-label="ما يحتويه">هدف «الإنفاق الآمن» الشهري الذي ضبطتَه وحدّاه اليومي والأسبوعي وعملته</td>
               </tr>
               <tr>
                 <td data-label="السجل">العناصر المتكرّرة</td>
@@ -1732,7 +1788,7 @@
               </tr>
               <tr>
                 <td data-label="السجل">العناصر المتوقّعة</td>
-                <td data-label="ما يحتويه">دخل أو مصروف لمرة واحدة متوقّع، حتى تؤكّده أو تلغيه</td>
+                <td data-label="ما يحتويه">دخل أو مصروف متوقّع لمرة واحدة: المبلغ وتاريخ الاستحقاق والاسم ومع من هو، وأي سعر فائدة، وحالته</td>
               </tr>
               <tr>
                 <td data-label="السجل">قواعد التجّار</td>
@@ -1740,7 +1796,7 @@
               </tr>
               <tr>
                 <td data-label="السجل">الأهداف</td>
-                <td data-label="ما يحتويه">الاسم والمبلغ المستهدف والمُدّخر حتى الآن وتاريخ الهدف والمحفظة واللون</td>
+                <td data-label="ما يحتويه">الاسم والمبلغ المستهدف والمُدّخر حتى الآن وتاريخ الهدف والمحفظة واللون والنوع وفرد الأسرة الذي هو له</td>
               </tr>
               <tr>
                 <td data-label="السجل">خطط التقسيط</td>
@@ -1750,8 +1806,13 @@
                 <td data-label="السجل">الأصول</td>
                 <td data-label="ما يحتويه">
                   ما تملكه خارج المحافظ: النوع (ذهب، نقد أجنبي، شهادة) والاسم والكمية والعيار
-                  والقيمة وتاريخ الاستحقاق والملاحظة
+                  والقيمة وتاريخ الاستحقاق والملاحظة والتكلفة والرسوم وتاريخ الاقتناء وسعر الوحدة وتاريخه ورمز
+                  السوق والعائد المتوقع والهدف المرتبط، وللوديعة: البنك والمنتج والمدة وصرف العائد وشروط التجديد
                 </td>
+              </tr>
+              <tr>
+                <td data-label="السجل">الصناديق المشتركة</td>
+                <td data-label="ما يحتويه">الاسم والعملة وأسماء الأشخاص فيها والملاحظة، ولكل مصروف أو دفعة: العنوان والمبلغ والتاريخ ومن دفع ومن عليه وطريقة التقسيم والفئة</td>
               </tr>
               <tr>
                 <td data-label="السجل">رحلات وضع السفر</td>
@@ -1770,7 +1831,7 @@
                   دولتك وعملتك، ووقت إنهاء الإعداد، وخطة دخلك (الدخل الشهري الذي كتبته وطريقة تجميع فئاتك)،
                   وملفك المالي إن ملأته: تفضيل المخاطرة، وهدف صندوق الطوارئ، والعائد والتضخم المفترضان، وأفراد
                   أسرتك بالاسم وصلة القرابة وسنة الميلاد، ووظيفتك وسنوات خبرتك ومهاراتك وساعاتك الفارغة ودخلك
-                  ومصدره، وخطط زيادة الدخل. ولا يُزامَن أي إعداد آخر
+                  ومصدره، وخطط زيادة الدخل، وهل السطر المجاور لزر الإضافة مطويّ. ولا يُزامَن أي إعداد آخر
                 </td>
               </tr>
             </tbody>
@@ -1797,11 +1858,11 @@
         <div class="note">
           <p>
             <strong>معرّف جهاز واحد يسافر مع المزامنة.</strong> الباقة المجانية محدودة بعدد ثابت من
-            عمليات التتبّع التلقائي شهريًا وبهاتف واحد للمزامنة، ولذلك تحمل دورة المزامنة من حساب
-            مجاني <strong>بصمة SHA-256 مملّحة لمعرّف الجهاز</strong> (معرّف جهاز أندرويد، أو على آيفون
+            عمليات التتبّع التلقائي شهريًا وبهاتف واحد للمزامنة، وباقة برو تُزامن حتى ثلاثة هواتف، ولذلك تحمل دورة المزامنة من أي حساب
+            <strong>بصمة SHA-256 مملّحة لمعرّف الجهاز</strong> (معرّف جهاز أندرويد، أو على آيفون
             المعرّف الذي تمنحه Apple لناشر التطبيق). وبدونها يُصفَّر العدّاد بمجرد مسح بيانات التطبيق أو إنشاء
-            حساب جديد. ويرسل حساب برو أو عضو الأسرة البصمة نفسها لغرض آخر: ليعرف الخادم أي هاتف أجرى التغيير
-            فيوقظ هواتفك الأخرى فقط، وللتسجيل في إشارة المزامنة الصامتة (القسم ١٠). نستلم البصمة فقط لا
+            حساب جديد. وبالبصمة نفسها يعرف الخادم أي هاتف أجرى التغيير فيوقظ هواتفك الأخرى فقط، ويحجز مكان الهاتف في
+            حسابك، ويُفرَّغ هذا المكان بعد ١٨٠ يومًا من آخر مزامنة لذلك الهاتف. وتُستخدم أيضًا للتسجيل في إشارة المزامنة الصامتة (القسم ١٠). نستلم البصمة فقط لا
             المعرّف نفسه، ولا تُستخدم في الإعلانات.
           </p>
         </div>
@@ -1810,7 +1871,17 @@
             <strong>دفتر الأسرة المشترك مشترك فعلًا.</strong> إذا أنشأتَ دفترًا مشتركًا أو انضممتَ إلى
             واحد (مصاريف برو)، فما تضيفه إليه يُخزَّن تحت ذلك الدفتر ويراه كل أعضائه، ويتذكّر كل سجل
             من أضافه. وحذف حسابك يخرجك من الدفتر، لكن ما أضفتَه يبقى فيه ليراه الأعضاء الآخرون، ومعه معرّف حسابك، حتى
-            يغادر آخر عضو. فإن أردت إزالة تلك السجلات فاحذفها من التطبيق أولًا.
+            يغادر آخر عضو. عندها يعود كل سجل إلى دفتر من أضافه، ويُمحى ما أضفتَه أنت قبل حذف حسابك.
+            ويُخزَّن مع الدفتر اسمه واسم العرض لكل عضو. فإن أردت إزالة سجلاتك قبل ذلك فاحذفها من التطبيق أولًا.
+          </p>
+        </div>
+
+        <div class="note">
+          <p>
+            <strong>الدعوات.</strong> إذا دعوت أحدًا أو استخدمت رمز دعوة، يحفظ خادمنا من انضم برمز من ومتى،
+            والمكافآت التي حصل عليها كل منهما. ويحفظ أيضًا معرّف الهاتف وبصمة صندوق البريد ومفتاح الشراء
+            لدى المتجر، ليُحسب الهاتف أو الصندوق أو الشراء مرة واحدة (القسم ١٨ يذكر المدة). ويرى من دعاك
+            أنك انضممت. ولا تدخل معاملاتك في ذلك أبدًا.
           </p>
         </div>
 
@@ -1829,17 +1900,20 @@
         <h3>ماذا يفعل بعد منح الإذن</h3>
         <ul>
           <li>
-            <strong>قائمة سماح تحدّد ما يُنظر إليه أصلًا.</strong> لا يُفحص الإشعار إلا إذا طابق
-            مُرسِله أو حزمته بنكًا معروفًا أو مُصدِر بطاقة أو محفظة دفع، ويُستبعد إذا طابق قائمة منع
-            (العروض الترويجية، رموز التحقق، شحن الرصيد). إشعارات تطبيقات المحادثة والبريد والتطبيقات
-            الاجتماعية وكل ما عداها لا تُحلَّل أبدًا. ولا يوجد بديل من نوع «أي رسالة فيها رقم»: هذا
-            البديل كان موجودًا مرة، وسرّب رسالة غير بنكية، فأُزيل.
+            <strong>قواعد على هاتفك تحدّد ما يُنظر إليه أصلًا.</strong> تُستبعد أولًا إشعارات تطبيقات
+            المحادثة والبريد والتطبيقات الاجتماعية، والمُرسِلون الذين استبعدتَهم. وبعد ذلك لا يمر
+            الإشعار إلا إذا جاء من بنك معروف أو مُصدِر بطاقة أو محفظة دفع، أو من مُرسِل اخترتَ الوثوق
+            به، أو طابق رسالة أخبرتَ التطبيق أنها معاملة، أو كان إشعار دفع من محفظة الهاتف نفسها، أو
+            قُرئ كمعاملة حقيقية ومعه دليل بنكي مثل آخر أرقام بطاقة أو حساب. وتُرفض العروض الترويجية
+            ورموز التحقق وشحن الرصيد. كل هذا يجري على الهاتف. ووجود مبلغ بجانب عملة لا يكفي وحده. كانت
+            قاعدة قديمة تقبل ذلك، فسُجّلت على الهاتف فواتير وإشعارات تسوّق من تطبيقات أخرى كأنها
+            معاملات، فأُزيلت. كان ذلك خطأ في القراءة، ولم يكن اختراقًا.
           </li>
           <li>
             <strong>التحليل يجري بالكامل على جهازك.</strong> المبلغ والعملة والاتجاه واسم التاجر
             وآخر أرقام البطاقة والوقت والرصيد تُستخرج بكود داخل التطبيق. نص الرسالة لا يُرسل إلى أي
             مكان — إلا إذا عجز المحلّل عن قراءة رسالة وضغطتَ أنت، كمشترك في برو، لتُقرأ تلك الرسالة
-            وحدها بالذكاء الاصطناعي (القسم ٢٢). وحين يعجز المحلّل، تستلم القياسات شكل تلك الرسالة
+            وحدها بالذكاء الاصطناعي (القسم ٢٢). وحين يعجز المحلّل عن رسالة أو يرفضها أو يوقفها لتراجعها، قد تستلم القياسات شكلها
             المُقنّع فقط (القسم ١٢).
           </li>
           <li>
@@ -1860,8 +1934,9 @@
           </li>
           <li>
             <strong>التشخيص مُنقّح.</strong> في الإعدادات شاشة تشخيص تسرد ما فعله القارئ بكل رسالة ذات
-            شكل مالي. أرقام البطاقات والمعرّفات المشابهة مُقنّعة، والمقتطفات مقتصرة، والرسائل غير
-            المالية لا تُسجَّل من الأصل. وهو سجل محلي لا يُرفع أبدًا.
+            شكل مالي. أرقام البطاقات والمعرّفات المشابهة مُقنّعة، والمقتطفات مختصرة. وقائمة المرفوض، التي تصحّح فيها للقارئ، تحتفظ بحد أقصى ٣٠ رسالة، كل منها ٥٠٠
+            حرف على الأكثر ومُنقّحة بالطريقة نفسها، لمدة ٣٠ يومًا. وعلى آيفون تسرد أي إشعار فيه رقم من
+            تطبيق بنك ضمن الأتمتة التي أضفتها. وكلاهما محلي لا يُرفع أبدًا.
           </li>
         </ul>
         <p>
@@ -1901,7 +1976,8 @@
           </li>
         </ul>
         <p>
-          المعاملة التي تحفظها بعد ذلك تُزامَن مثل أي سجل آخر (القسم ٤). أما نص الرسالة الأصلي فلا.
+          المعاملة التي تحفظها بعد ذلك تُزامَن مثل أي سجل آخر (القسم ٤). أما نص الرسالة الأصلي
+          فلا: يبقى على هاتفك مع السجل المحفوظ، لتعرف من أين جاء.
         </p>
 
         <h2 id="ar-7">٧. الموقع</h2>
@@ -1928,7 +2004,8 @@
         </ul>
         <p>
           تذهب الإحداثيات إلى جهتين: نقاط النهاية الخاصة بنا للماكينات والمتاجر والأسعار (القسم ٨)، و
-          <strong>BigDataCloud</strong> لتحويلها إلى اسم مكان. وتُحفظ آخر إحداثيات على جهازك كي لا
+          <strong>BigDataCloud</strong> لتحويلها إلى اسم مكان. وإذا لم تُجب، يُسأل محدّد العناوين في الهاتف
+          نفسه (من Google على أندرويد، ومن Apple على آيفون). وتُحفظ آخر إحداثيات على جهازك كي لا
           تسأل شاشة الماكينات مرة أخرى. <strong>لا يوجد تتبّع موقع في الخلفية</strong>، ولا سجل
           مواقع، ولا ملف تحرّكات، ولا أي استخدام إعلاني.
         </p>
@@ -2067,13 +2144,13 @@
             يعطينا إياها Play مُجمَّعة، وتُرينا أي القنوات تأتي بمن يستمرّون في استخدام التطبيق. ولا
             يحتوي التطبيق أي حزمة إحالة؛ إنه يسأل Play مباشرة.
           </li>
-          <li>الأخطاء: استثناءات JavaScript غير المعالَجة ورفض الوعود والأعطال الأصلية، مع أثر التنفيذ، وسجلّ أندرويد نفسه عن سبب آخر إغلاق للتطبيق (عطل أو تجمّد أو إغلاق لنقص الذاكرة). يُرسل نوع الخطأ فقط كحدث، لا رسالته.</li>
+          <li>الأخطاء: استثناءات JavaScript غير المعالَجة ورفض الوعود والأعطال الأصلية، مع أثر التنفيذ، وسجلّ أندرويد نفسه عن سبب آخر إغلاق للتطبيق (عطل أو تجمّد أو إغلاق لنقص الذاكرة). يُرسل معها نوع الخطأ ورسالته. وبدءًا من الإصدار القادم من التطبيق، تُقنَّع الأرقام وعناوين البريد والنصوص العربية داخل الرسالة قبل أن تغادر الهاتف.</li>
           <li>
-            حين يعجز التتبّع التلقائي عن قراءة تنبيه بنكي، أو لا يفهم «اسأل» سؤالًا: شكل صياغته، لتقرأه
+            حين يعجز التتبّع التلقائي عن قراءة تنبيه بنكي أو يرفضه أو يوقفه لتراجعه، أو لا يفهم «اسأل» سؤالًا: شكل صياغته، لتقرأه
             النسخة التالية. تبقى الكلمات الموجودة في قاموس التطبيق المدمج (أفعال مثل «خصم»، ورموز
             العملات، وكلمات الربط)، وتصبح كل كلمة أخرى <code>_</code> وكل رقم <code>#</code>. فرسالة
             «تم خصم 500 جنيه من حسابك رقم 1234 لدى SHOP» تصل هكذا: «تم خصم # جنيه من حسابك رقم # لدي
-            _». لا يبقى منها مبلغ ولا رقم بطاقة ولا اسم ولا متجر. ويرافقها اسم البنك واسم حزمة التطبيق الذي نشر التنبيه.
+            _». لا يبقى منها مبلغ ولا رقم بطاقة ولا اسم ولا متجر. ويرافقها اسم البنك إن تعرّف عليه التطبيق، واسم حزمة التطبيق الذي نشر التنبيه.
           </li>
           <li>
             معرّف: أثناء تسجيل دخولك تُربط الأحداث <strong>بالمعرّف العشوائي لحسابك</strong> كي لا
@@ -2082,6 +2159,7 @@
             تمامًا، ونقول ذلك بصراحة.
           </li>
         </ul>
+        <p>ككل خادم، تستلم PostHog عنوان IP مع كل طلب. واستنتاج الموقع منه مُعطَّل للتطبيق.</p>
         <h3>ما لا يُرسل أبدًا</h3>
         <ul>
           <li>أي مبلغ أو رصيد أو مجموع أو اسم تاجر أو رقم حساب.</li>
@@ -2118,21 +2196,20 @@
           مقصود لتبقى قراءته واستعادته ممكنة، وهذا يعني أنه يحتوي تفاصيلك المالية بشكل صريح. احفظه في
           مكان تثق به.
         </p>
-        <h3>نسخة يومية في Google Drive الخاص بك (Pro)</h3>
+        <h3>نسخة يومية في Google Drive أو iCloud الخاص بك (Pro)</h3>
         <p>
-          إذا فعّلت النسخ الاحتياطي اليومي إلى Google Drive من الإعدادات، يضع التطبيق مرة كل يوم ملف
-          النسخة الاحتياطية نفسه في Drive الخاص بك ويحتفظ بآخر ١٠ نسخ، ولا تصلنا أبدًا.
-          <strong>بدءًا من الإصدار القادم من التطبيق</strong>، تُشفَّر كل نسخة جديدة (AES-256-GCM) بمفتاح
-          مرتبط بحسابك في مصاريف، فلا تُفتح إلا داخل مصاريف وأنت مسجّل الدخول بحسابك. والنسخ التي
-          صُنعت قبل ذلك الإصدار تبقى كما هي حتى تحلّ محلها نسخ أحدث.
+          إذا فعّلت النسخ الاحتياطي اليومي من الإعدادات، يضع التطبيق مرة كل يوم ملف النسخة الاحتياطية نفسه
+          في Google Drive الخاص بك، أو في iCloud الخاص بك على آيفون، ويحتفظ بآخر ١٠ نسخ، ولا تصلنا أبدًا.
+          <strong>منذ الإصدار 1.151.0</strong> تُشفَّر كل نسخة جديدة (AES-256-GCM) بمفتاح
+          مرتبط بحسابك في مصاريف، فلا تُفتح إلا داخل مصاريف وأنت مسجّل الدخول بحسابك. والنسخ التي صنعها إصدار أقدم غير مشفّرة، وتبقى كما هي حتى تحلّ محلها نسخ أحدث.
         </p>
-        <h3>نسخ الإيصالات إلى Google Drive الخاص بك</h3>
+        <h3>نسخ الإيصالات إلى Google Drive أو iCloud الخاص بك</h3>
         <p>
           تبقى صور الإيصالات على هاتفك ما لم تفعّل <b>نسخ الإيصالات احتياطيًا</b> من الإعدادات. وإذا
           فعّلته، يطلب التطبيق إذن جوجل ثم ينسخ كل إيصال — وكل كشف حساب شهري تنشئه — إلى مجلد باسم
           <b>Masareef</b> في Google Drive <strong>الخاص بك</strong>. هذه الملفات ملكك: تعيش في Drive
           تحت حسابك في جوجل لا تحت حسابنا، و<strong>نحن لا نستلمها أبدًا</strong>. ولا يدخل خادمنا في
-          العملية إطلاقًا؛ فالرفع يتم من هاتفك إلى جوجل مباشرة.
+          العملية إطلاقًا؛ فالرفع يتم من هاتفك إلى جوجل مباشرة. وعلى آيفون يمكنك اختيار iCloud الخاص بك بدلًا منه.
         </p>
         <p>
           ولا يطلب التطبيق سوى نطاق <code>drive.file</code>، وهو نطاق تقصره جوجل على الملفات التي
@@ -2331,18 +2408,19 @@
             النظام عن بقية التطبيقات، ورمز جلستك في مخزن مفاتيح النظام.
           </li>
           <li>
-            <strong>بدءًا من الإصدار القادم من التطبيق</strong>، تصبح قاعدة البيانات على هاتفك والمخزن
-            الذي يحفظ مسوّدات التتبّع التلقائي <strong>مشفّرة</strong> أيضًا (SQLCipher وAES-256).
+            <strong>منذ الإصدار 1.151.0</strong>، قاعدة البيانات على هاتفك وإعداداتك والمخزن الذي يحفظ مسوّدات
+            التتبّع التلقائي <strong>مشفّرة</strong> أيضًا (SQLCipher وAES-256).
             المفتاح عشوائي، يُنشأ على هاتفك ويُحفظ في مخزن مفاتيح النظام، ونسخة منه مقفلة بمفتاح مرتبط
             بحسابك محفوظة بجوار البيانات، فلا يحتاج هاتف جديد أو مخزن مفاتيح أُعيد ضبطه إلا إلى تسجيل
-            دخولك. وأول تشغيل بعد التحديث يشفّر ما هو موجود بالفعل ويتحقق من كل سجل قبل أن يحذف الملف
-            غير المشفّر.
+            دخولك. ويستطيع خادمنا اشتقاق مفتاح الحساب هذا، فالحماية هنا لهاتف ضائع أو ملف منسوخ، وليست تشفيرًا من
+            طرف إلى طرف. ويشفّر التطبيق ما هو موجود عند بدء جديد، ويتحقق من كل سجل قبل أن يحذف الملف غير
+            المشفّر. وتبقى ملفات صغيرة خارج ذلك: لغة التطبيق، والأرقام التي تعرضها أداة الشاشة الرئيسية،
+            وحتى الإصدار القادم من التطبيق نصوص ٢٥ رسالة حديثة على الأكثر محفوظة ليفتحها الضغط على التنبيه.
           </li>
           <li>
             على خادمنا، سجلاتك المزامَنة <strong>مشفّرة أثناء التخزين</strong> بـ AES-256-GCM. المفتاح
             سرّ على الخادم محفوظ بعيدًا عن قاعدة البيانات، فنسخة من قاعدة البيانات وحدها لا تكشف
-            سجلاتك. استثناء واحد: جدول أقدم يضم سجلات زامنتها بعض الحسابات قبل سبتمبر ٢٠٢٦ لم يُشفَّر
-            بعد.
+            سجلاتك.
           </li>
           <li>
             على الخادم، تُحفظ كلمات المرور كبصمات مملّحة أحادية الاتجاه فقط (القسم ٢)، وكل استعلام
@@ -2355,8 +2433,8 @@
             تستطيع تصدير السجلات المزامَنة لحساب واحد، ويُسجَّل كل تصدير.
           </li>
           <li>
-            نص الرسائل الذي يقرأه التتبّع التلقائي هو أخطر مادة يلمسها التطبيق، ولهذا بالتحديد لا
-            يغادر الجهاز، ولهذا يُنقّحه سجل التشخيص.
+            نص الرسائل الذي يقرأه التتبّع التلقائي هو أخطر مادة يلمسها التطبيق، ولهذا بالتحديد يبقى على الجهاز، عدا
+            قراءة الذكاء الاصطناعي في برو التي تبدأها أنت (القسم ٢٢)، ولهذا يُنقّحه سجل التشخيص.
           </li>
           <li>
             والملف الذي تصدّره أنت غير مشفّر بحكم التصميم، فسلامته في يديك (القسم ١٣).
@@ -2380,7 +2458,8 @@
           </li>
           <li>
             <strong>حسابك</strong> وكل ما زُومن تحته يُحذف من قواعد بياناتنا <strong>فورًا</strong>
-            عند حذف الحساب من داخل التطبيق، في الإعدادات ثم حذف الحساب. وإن تعذّر عليك تسجيل الدخول
+            عند حذف الحساب من داخل التطبيق، في الإعدادات ثم حذف الحساب. وقد يبقى في سجل Cloudflare
+            لاستعادة تلك القواعد بعد الكوارث مدة تصل إلى ٣٠ يومًا. وإن تعذّر عليك تسجيل الدخول
             وطلبتَ الحذف بالبريد، ننفّذه خلال ٣٠ يومًا. راجع
             <a href="./delete-account.html">صفحة حذف الحساب</a>.
           </li>
@@ -2388,7 +2467,9 @@
             <strong>ما يبقى بعد حذف الحساب.</strong> السجلات التي أضفتها إلى دفتر أسرة مشترك تبقى مع أعضائه
             الآخرين (القسم ٤). ويبقى عدّاد شهري يربط بصمة جهاز مملّحة بمعرّف حسابك السابق مدة تصل إلى ٩٠ يومًا،
             حتى لا يُصفِّر الحذف ثم التسجيل من جديد الحد المجاني. ويبقى سجل خروج فيه معرّف حسابك السابق وأوقات
-            مدة تصل إلى سنة، حتى لا تعود الجلسات القديمة.
+            مدة تصل إلى سنة، حتى لا تعود الجلسات القديمة. وإن استخدمت الدعوات، تبقى علامات مدة تصل إلى ٤٠٠ يوم،
+            حتى لا يُكافأ هاتف أو بريد أو شراء واحد مرتين: معرّف الهاتف، وبصمة صندوق البريد، ومفتاح الشراء
+            لدى المتجر. وقد تحمل معرّف حسابك السابق ووقتًا.
           </li>
           <li>
             <strong>سجلات الخادم.</strong> يحتفظ خادمنا بسجلات تشغيل على Cloudflare لبضعة أيام. وتسجّل لكل
@@ -2410,8 +2491,8 @@
             حساب، فلا يوجد فيها ما يُبحث عنه ويُحذف، وتنتهي مدتها وفق سياسة Expo نفسها.
           </li>
           <li>
-            <strong>سجل إرسال رسائل الحساب</strong> لدى Resend يحتفظ بالعنوان الذي أُرسلت إليه رسالة
-            التوثيق أو إعادة التعيين. ولا نحتفظ لديها بأي قائمة جهات اتصال، بل رسائل مُرسَلة فقط، ولا
+            <strong>سجل إرسال رسائل الحساب</strong> لدى Resend يحتفظ بالعنوان الذي أُرسلت إليه الرسالة.
+            وكذلك AhaSend، وفق مدتها هي، لرسالة أوصلتها بدلًا من Resend. ولا نحتفظ لدى Resend بأي قائمة جهات اتصال، بل رسائل مُرسَلة فقط، ولا
             تتيح Resend حذف رسالة أُرسلت، فلا يُمحى هذا السجل مع حسابك: بل تنتهي مدته خلال ٣٠ يومًا
             وفق سياستها.
           </li>
@@ -2432,11 +2513,22 @@
 
         <h2 id="ar-19">١٩. حقوقك</h2>
         <p>
-          إن كنت في الاتحاد الأوروبي أو المملكة المتحدة أو كاليفورنيا، فلك حقوق الوصول والتصحيح والحذف
-          والنقل والاعتراض. عمليًا:
+          أينما كنت، يمكنك طلب الاطلاع على بياناتك أو تصحيحها أو حذفها أو نسخة منها، أو الاعتراض على استخدام
+          لها. عمليًا:
         </p>
         <ul>
-          <li>راسلنا فتحصل على نسخة من الصفوف المخزّنة تحت حسابك، أو على حذفها.</li>
+          <li>
+            راسلنا فتحصل على نسخة من الصفوف المخزّنة تحت حسابك، أو على حذفها. ويمكنك أيضًا تصدير سجلاتك
+            وحذف حسابك من التطبيق دون أن تطلب.
+          </li>
+          <li>
+            يمكنك سحب موافقتك في أي وقت: أوقف الوصول للإشعارات أو الموقع أو الإشعارات من إعدادات الهاتف،
+            والتتبّع التلقائي والنسخ الاحتياطي من إعدادات التطبيق. ولا يلغي السحب ما تم قبله.
+          </li>
+          <li>
+            إن لم يرضك ردّنا، يمكنك تقديم شكوى إلى جهة حماية البيانات حيث تعيش. وفي المملكة العربية
+            السعودية هي سدايا (SDAIA).
+          </li>
           <li>
             ومعظم ما يعرفه التطبيق عنك لا يصلنا من الأصل، فيمكنك مراجعته وحذفه بنفسك على الجهاز.
           </li>
@@ -2477,10 +2569,15 @@
             الحساب (على الخادم فقط)
           </li>
           <li>
+            <a href="https://ahasend.com/" rel="noopener">AhaSend</a> توصّل رسالة الحساب إذا لم تقبلها
+            Resend (على الخادم فقط)
+          </li>
+          <li>
             <a href="https://policies.google.com/privacy" rel="noopener">Google</a> للدخول الاختياري
             بجوجل، والتوزيع والتحديث عبر جوجل بلاي، والدفع عبر Google Play Billing إذا اشتركت في
-            مصاريف برو، وGoogle Drive لنسخ الإيصالات إذا فعّلته (نطاق <code>drive.file</code> — لا يرى
-            التطبيق سوى الملفات التي أنشأها)، والاتجاهات في الخرائط عند طلبك (جهازك يتصل بها)
+            مصاريف برو، وGoogle Drive لنسخ الإيصالات إذا فعّلته (نطاق <code>drive.file</code>: لا يرى
+            التطبيق سوى الملفات التي أنشأها)، وPlay Integrity عند استخدام رمز دعوة على أندرويد، وApps Script
+            يرسل إلينا تنبيهات الخادم بالبريد وقد يذكر معرّف حساب، والاتجاهات في الخرائط عند طلبك (جهازك يتصل بها)
           </li>
           <li>
             <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple</a> على آيفون: الدخول بحساب
@@ -2507,8 +2604,9 @@
             (جهازك يتصل بها)
           </li>
           <li>
-            مرايا
+            خوادم
             <a href="https://wiki.openstreetmap.org/wiki/Overpass_API" rel="noopener">Overpass API</a>
+            (overpass-api.de وkumi.systems)
             لبيانات الماكينات كملاذ أخير بلا مفاتيح (على الخادم فقط)
           </li>
           <li>
@@ -2622,7 +2720,7 @@
           <p>
             حذف حسابك: <a href="./delete-account.html">طريقة تقديم الطلب</a>
           </p>
-          <p>المطوّر: محمد جادو · التطبيق: مصاريف (<code>com.mohamedgado.masareef</code>)</p>
+          <p>المطوّر: محمد جادو، مطوّر فرد · التطبيق: مصاريف (<code>com.mohamedgado.masareef</code>)</p>
         </div>
 
         </div>
