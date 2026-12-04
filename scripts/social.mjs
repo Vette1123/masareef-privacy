@@ -5,9 +5,9 @@
 // search engines only tie an entity to a profile.
 //
 // `who`: 'app' is the Masareef brand account (MobileApplication sameAs), 'owner' is Mohamed
-// Gado's own (Person sameAs). TikTok moved to the brand's own @masareef.global on 2026-11-07.
+// Gado's own (Person sameAs). TikTok moved to the brand's own @masareef.global on 2026-11-07. Instagram and Threads moved to @masareef.money on 2026-12-04 (masareef.global was disabled).
 export const SOCIAL = [
-  { key: 'instagram', who: 'app', url: 'https://www.instagram.com/masareef.global/' },
+  { key: 'instagram', who: 'app', url: 'https://www.instagram.com/masareef.money/' },
   { key: 'facebook', who: 'app', url: 'https://www.facebook.com/masareef.eg' },
   { key: 'messenger', who: 'chat', url: 'https://m.me/masareef.eg' },
   { key: 'telegram', who: 'app', url: 'https://t.me/masareefapp' },
