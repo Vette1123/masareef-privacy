@@ -3,7 +3,7 @@
    request with no web fonts and nothing to wait for. Edit here, then run
    `node scripts/build-pages.mjs` (and `pnpm site:banks` in masareef-app). */
 :root {
-  --bg: #f3f8f6; --bg-2: #e4f1ec; --ink: #0f1d27; --soft: #43555f; --faint: #5f727b;
+  --bg: #f3f8f6; --bg-2: #e4f1ec; --ink: #0f1d27; --soft: #43555f; --faint: #52646c;
   --teal: #0e7c70; --mint: #5eead4; --red: #c03a3a; --line: rgba(15, 29, 39, 0.1); --panel: #ffffff;
   --band: #0f1d27; --band-ink: #eef7f5; --band-soft: #b4cbc8;
   --glow-a: rgba(14, 124, 112, 0.16); --glow-b: rgba(99, 102, 241, 0.11); --grid: rgba(15, 29, 39, 0.06); --fog: rgba(14, 124, 112, 0.14);
@@ -51,7 +51,8 @@ body::before {
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 h1, h2, h3 { margin: 0; text-wrap: balance; }
-p { margin: 0; text-wrap: pretty; }
+p, li, dd, summary, figcaption { text-wrap: pretty; }
+p { margin: 0; }
 :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 10px; }
 .wrap {
   width: 100%; max-width: 1180px; margin-inline: auto;
@@ -166,7 +167,7 @@ html[lang="ar"] .title, [lang="ar"] .title { font-family: var(--arabic); line-he
 .sec > h2, .h2 { font-family: var(--display); font-size: clamp(28px, 3.6vw, 44px); line-height: 1.08; letter-spacing: -0.03em; }
 html[lang="ar"] .sec > h2, html[lang="ar"] .h2, [lang="ar"] .sec > h2 { font-family: var(--arabic); line-height: 1.35; letter-spacing: 0; }
 .sec > p { margin-top: 14px; font-size: 18px; color: var(--soft); max-width: 62ch; }
-.prose { max-width: 72ch; }
+.prose { max-width: 66ch; }
 .prose h2 { font-family: var(--display); font-size: clamp(24px, 2.6vw, 32px); line-height: 1.2; letter-spacing: -0.02em; margin-top: 56px; scroll-margin-top: 24px; }
 .prose h3 { font-size: 19px; line-height: 1.35; margin-top: 32px; scroll-margin-top: 24px; }
 html[lang="ar"] .prose h2, [lang="ar"] .prose h2 { font-family: var(--arabic); letter-spacing: 0; line-height: 1.45; }
@@ -230,7 +231,9 @@ details { border-top: 1px solid var(--line); }
 details:last-child { border-bottom: 1px solid var(--line); }
 summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding-block: 18px; font-weight: 650; font-size: 17px; min-height: 44px; }
 summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; flex: none; font-weight: 400; font-size: 24px; line-height: 1; color: var(--teal); transition: transform 260ms var(--ease); }
+/* The open row turns the + into an x. A small square box, clipped, centred and inset 4px, so the
+   turned box (18px x 1.41) stays inside the row instead of stretching to the row's height. */
+summary::after { content: "+"; flex: none; align-self: center; width: 18px; height: 18px; margin-inline-end: 4px; overflow: hidden; text-align: center; font-weight: 400; font-size: 24px; line-height: 18px; color: var(--teal); transition: transform 260ms var(--ease); }
 details[open] summary::after { transform: rotate(45deg); }
 details p { padding-bottom: 18px; color: var(--soft); max-width: 62ch; }
 

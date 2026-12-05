@@ -1,0 +1,41 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "*.html",
+          "banks/**",
+          "features/**",
+          "partials/theme.css"
+        ],
+        "createdAt": "2026-12-05T07:50:58.075Z",
+        "reason": "Deliberate hero grid shared with the install page; see the .head::after/.hero::after comments in partials/theme.css"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "*.html",
+          "banks/**",
+          "features/**"
+        ],
+        "createdAt": "2026-12-05T07:50:58.179Z",
+        "reason": "Static-only: .switch buttons carry 0 16px padding at 44px height, details rows pad their summary 18px, .table-scroll cells pad 12px 16px; the rendered scan at 1280 and 390 does not fire"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "go.template.html",
+          "index.html"
+        ],
+        "createdAt": "2026-12-05T07:50:58.300Z",
+        "reason": "Static-only misread (kicker inside h1, tile h2); rendered scan at 1280 and 390 finds the h1 display size and does not fire"
+      }
+    ]
+  }
+}
