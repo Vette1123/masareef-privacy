@@ -67,7 +67,7 @@
         "alternateName": "سياسة الخصوصية لتطبيق مصاريف",
         "url": "https://www.mohamedgado.com/projects/masareef/privacy",
         "inLanguage": ["en", "ar"],
-        "dateModified": "2026-12-06",
+        "dateModified": "2026-12-08",
         "isPartOf": { "@id": "https://www.mohamedgado.com/#website" },
         "about": {
           "@type": "MobileApplication",
@@ -181,7 +181,7 @@
           page explains exactly what it stores, what it sends, and to whom.
         </p>
         <p class="meta">
-          Last updated: <b><time datetime="2026-12-06">6 December 2026</time></b> · Covers app version
+          Last updated: <b><time datetime="2026-12-08">8 December 2026</time></b> · Covers app version
           <b>1.158.0</b> and later · Package <code>com.mohamedgado.masareef</code>
         </p>
         </div>
@@ -1328,6 +1328,11 @@
             Masareef Pro AI features on Workers AI (device contacts it)
           </li>
           <li>
+            <a href="https://huggingface.co/privacy" rel="noopener">Hugging Face</a> hosts the files of
+            the on-device AI model a Pro subscriber chooses to download (device contacts it, and
+            receives nothing but the file request)
+          </li>
+          <li>
             <a href="https://www.revenuecat.com/privacy/" rel="noopener">RevenueCat</a> records
             whether your Masareef Pro subscription is active, against your account id (device
             contacts it if you subscribe; our server also asks it whether an account is Pro, sending
@@ -1475,6 +1480,19 @@
           We count how many times each feature was used today against your account, to enforce the
           daily limit.
         </p>
+        <h3>On-device AI</h3>
+        <p>
+          Pro subscribers can also download an AI model to run on the phone itself. Then rescue a
+          message, read a receipt, sort, ask and the monthly story are answered on the device and
+          <strong>nothing of yours is sent anywhere</strong>; when the phone's model cannot answer, the
+          feature falls back to its cloud path above, or to its plain form. The model files come from
+          <strong>Hugging Face</strong>, only from the fixed file addresses in a list our server
+          provides, and each file is checked against its published fingerprint before it is used.
+          The download asks Hugging Face for those files and sends no data of yours; it can run in
+          the background, waits for Wi-Fi when you choose Wi-Fi only, and the library's own usage
+          counter is switched off. Analytics receives only which feature ran on the device, whether it
+          worked, how many items it handled and how long it took, never what it read. Removing the model in Settings deletes its files.
+        </p>
         <p>
           Deleting your Masareef account deletes the RevenueCat customer record with it. The store's
           own record of the transaction survives it: Google or Apple is the seller and the payment
@@ -1530,7 +1548,7 @@
           التطبيق، وما يرسله، وإلى مَن.
         </p>
         <p class="meta">
-          آخر تحديث: <b><time datetime="2026-12-06">٦ ديسمبر ٢٠٢٦</time></b> · تغطي الإصدار
+          آخر تحديث: <b><time datetime="2026-12-08">٨ ديسمبر ٢٠٢٦</time></b> · تغطي الإصدار
           <b>1.158.0</b> وما بعده · معرّف الحزمة <code>com.mohamedgado.masareef</code>
         </p>
         </div>
@@ -2565,6 +2583,11 @@
             على Workers AI (جهازك يتصل بها)
           </li>
           <li>
+            <a href="https://huggingface.co/privacy" rel="noopener">Hugging Face</a> تستضيف ملفات
+            نموذج الذكاء الاصطناعي على الجهاز الذي يختار مشترك برو تنزيله (جهازك يتصل بها، ولا تتلقى
+            سوى طلب الملف)
+          </li>
+          <li>
             <a href="https://www.revenuecat.com/privacy/" rel="noopener">RevenueCat</a> تسجّل ما إذا
             كان اشتراك مصاريف برو نشطًا، مقابل معرّف حسابك (جهازك يتصل بها إذا اشتركت، ويسألها خادمنا أيضًا هل
             الحساب برو، ولا يرسل سوى معرّف الحساب)
@@ -2701,6 +2724,17 @@
           ما ترسله يُعالَج في الذاكرة لإنتاج الإجابة و<strong>لا يُخزَّن</strong> — لا لدينا، ولا
           يُستخدم لتدريب أي نموذج. وسجلاتنا لا تحفظ إلا أي ميزة عملت وكم استغرقت وهل نجحت، ولا تحفظ
           أبدًا ما كان فيها. ونعدّ مرات استخدام كل ميزة اليوم مقابل حسابك لتطبيق الحد اليومي.
+        </p>
+        <h3>الذكاء الاصطناعي على الجهاز</h3>
+        <p>
+          ويمكن لمشترك برو أيضًا تنزيل نموذج ذكاء اصطناعي يعمل على الهاتف نفسه. عندها تُجاب ميزات إنقاذ
+          الرسالة وقراءة الإيصال والفرز والسؤال وقصة الشهر على الجهاز، و<strong>لا يُرسَل شيء من بياناتك
+          إلى أي مكان</strong>؛ وإذا لم يستطع نموذج الهاتف الإجابة تعود الميزة إلى مسارها السحابي المذكور
+          أعلاه أو إلى شكلها العادي. تأتي ملفات النموذج من <strong>Hugging Face</strong>، ومن عناوين ملفات
+          ثابتة في قائمة يقدّمها خادمنا فقط، ويُتحقَّق من كل ملف مقابل بصمته المنشورة قبل استخدامه. ولا يطلب
+          التنزيل من Hugging Face إلا تلك الملفات، ولا يرسل أي بيانات تخصك؛ وقد يعمل في الخلفية، وينتظر
+          شبكة Wi-Fi إذا اخترت Wi-Fi فقط، وعدّاد الاستخدام الخاص بالمكتبة مُطفأ. ولا تتلقى التحليلات إلا أي
+          ميزة عملت على الجهاز، وهل نجحت، وعدد ما عالجته، والمدة التي استغرقتها، ولا تتلقى أبدًا ما قرأته. وحذف النموذج من الإعدادات يحذف ملفاته.
         </p>
         <p>
           وحذف حسابك في مصاريف يحذف معه سجل العميل لدى RevenueCat. أما سجل المتجر للعملية فيبقى: جوجل أو Apple
