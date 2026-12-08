@@ -1,0 +1,11 @@
+# Dates every page in lastmod.json from its last CONTENT change (lastmod.mjs says what counts),
+# keeping .github/lastmod-hash.json in step. Used by every app site's lastmod/publish workflow:
+#   - uses: Vette1123/masareef-privacy/.github/actions/lastmod@main
+# Needs a checkout with fetch-depth: 0. Writes the two files; committing them is the caller's.
+name: lastmod
+description: Date pages by their last content change, not their last commit
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: node "$GITHUB_ACTION_PATH/lastmod.mjs"
