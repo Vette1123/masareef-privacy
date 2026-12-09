@@ -67,7 +67,7 @@
         "alternateName": "سياسة الخصوصية لتطبيق مصاريف",
         "url": "https://www.mohamedgado.com/projects/masareef/privacy",
         "inLanguage": ["en", "ar"],
-        "dateModified": "2026-12-08",
+        "dateModified": "2026-12-09",
         "isPartOf": { "@id": "https://www.mohamedgado.com/#website" },
         "about": {
           "@type": "MobileApplication",
@@ -181,7 +181,7 @@
           page explains exactly what it stores, what it sends, and to whom.
         </p>
         <p class="meta">
-          Last updated: <b><time datetime="2026-12-08">8 December 2026</time></b> · Covers app version
+          Last updated: <b><time datetime="2026-12-09">9 December 2026</time></b> · Covers app version
           <b>1.158.0</b> and later · Package <code>com.mohamedgado.masareef</code>
         </p>
         </div>
@@ -1483,15 +1483,28 @@
         <h3>On-device AI</h3>
         <p>
           Pro subscribers can also download an AI model to run on the phone itself. Then rescue a
-          message, read a receipt, sort, ask and the monthly story are answered on the device and
-          <strong>nothing of yours is sent anywhere</strong>; when the phone's model cannot answer, the
-          feature falls back to its cloud path above, or to its plain form. The model files come from
+          message, read a receipt (and split it by item), sort and categorize transactions, clean
+          merchant names, Ask your activity, the monthly story, "why is this month higher" and the
+          bill and subscription finder are answered on the device and
+          <strong>nothing of yours is sent anywhere</strong>: the transaction text, merchant names,
+          amounts and receipt photos stay on the phone. When the phone's model cannot answer, rescue
+          and receipt reading fall back to their cloud path above, and every other feature to its
+          plain form. The model files come from
           <strong>Hugging Face</strong>, only from the fixed file addresses in a list our server
           provides, and each file is checked against its published fingerprint before it is used.
           The download asks Hugging Face for those files and sends no data of yours; it can run in
           the background, waits for Wi-Fi when you choose Wi-Fi only, and the library's own usage
           counter is switched off. Analytics receives only which feature ran on the device, whether it
           worked, how many items it handled and how long it took, never what it read. Removing the model in Settings deletes its files.
+        </p>
+        <p>
+          <strong>Android background run.</strong> While Sort with AI or Clean names is working, the
+          app can run an Android foreground service (type "data sync") with an ongoing notification
+          that shows progress. It keeps the run going while the app is in the background, and it ends
+          with the run or when you swipe the app away. It transfers no data of yours over the network;
+          the work is the on-device model reading your own records.
+          <strong>Bills finder.</strong> The bills you dismiss as "not a bill" are kept only on the
+          phone, under your account, and are not uploaded.
         </p>
         <p>
           Deleting your Masareef account deletes the RevenueCat customer record with it. The store's
@@ -1548,7 +1561,7 @@
           التطبيق، وما يرسله، وإلى مَن.
         </p>
         <p class="meta">
-          آخر تحديث: <b><time datetime="2026-12-08">٨ ديسمبر ٢٠٢٦</time></b> · تغطي الإصدار
+          آخر تحديث: <b><time datetime="2026-12-09">٩ ديسمبر ٢٠٢٦</time></b> · تغطي الإصدار
           <b>1.158.0</b> وما بعده · معرّف الحزمة <code>com.mohamedgado.masareef</code>
         </p>
         </div>
@@ -2728,13 +2741,23 @@
         <h3>الذكاء الاصطناعي على الجهاز</h3>
         <p>
           ويمكن لمشترك برو أيضًا تنزيل نموذج ذكاء اصطناعي يعمل على الهاتف نفسه. عندها تُجاب ميزات إنقاذ
-          الرسالة وقراءة الإيصال والفرز والسؤال وقصة الشهر على الجهاز، و<strong>لا يُرسَل شيء من بياناتك
-          إلى أي مكان</strong>؛ وإذا لم يستطع نموذج الهاتف الإجابة تعود الميزة إلى مسارها السحابي المذكور
-          أعلاه أو إلى شكلها العادي. تأتي ملفات النموذج من <strong>Hugging Face</strong>، ومن عناوين ملفات
+          الرسالة وقراءة الإيصال (وتقسيمه حسب البنود) والفرز وتصنيف المعاملات وتنظيف أسماء التجار وسؤال
+          نشاطك وقصة الشهر و«لماذا هذا الشهر أعلى» وكاشف الفواتير والاشتراكات على الجهاز، و<strong>لا يُرسَل
+          شيء من بياناتك إلى أي مكان</strong>: نصوص المعاملات وأسماء التجار والمبالغ وصور الإيصالات تبقى على
+          الهاتف. وإذا لم يستطع نموذج الهاتف الإجابة، تعود ميزتا إنقاذ الرسالة وقراءة الإيصال إلى مسارهما
+          السحابي المذكور أعلاه، وتعود كل ميزة أخرى إلى شكلها العادي. تأتي ملفات النموذج من <strong>Hugging Face</strong>، ومن عناوين ملفات
           ثابتة في قائمة يقدّمها خادمنا فقط، ويُتحقَّق من كل ملف مقابل بصمته المنشورة قبل استخدامه. ولا يطلب
           التنزيل من Hugging Face إلا تلك الملفات، ولا يرسل أي بيانات تخصك؛ وقد يعمل في الخلفية، وينتظر
           شبكة Wi-Fi إذا اخترت Wi-Fi فقط، وعدّاد الاستخدام الخاص بالمكتبة مُطفأ. ولا تتلقى التحليلات إلا أي
           ميزة عملت على الجهاز، وهل نجحت، وعدد ما عالجته، والمدة التي استغرقتها، ولا تتلقى أبدًا ما قرأته. وحذف النموذج من الإعدادات يحذف ملفاته.
+        </p>
+        <p>
+          <strong>التشغيل في الخلفية على أندرويد.</strong> أثناء عمل «الفرز بالذكاء الاصطناعي» أو «تنظيف
+          الأسماء»، قد يشغّل التطبيق خدمة أندرويد في المقدمة (نوع «مزامنة البيانات») مع إشعار دائم يعرض
+          التقدّم. تُبقي هذه الخدمة العملية تعمل ما دام التطبيق في الخلفية، وتنتهي بانتهاء العملية أو عند
+          إغلاقك التطبيق بالسحب. ولا تنقل أي بيانات من بياناتك عبر الشبكة؛ فالعمل هو أن يقرأ نموذج الجهاز
+          سجلاتك أنت. <strong>كاشف الفواتير.</strong> الفواتير التي تستبعدها بوصفها «ليست فاتورة» تُحفظ على
+          الهاتف فقط، تحت حسابك، ولا تُرفع.
         </p>
         <p>
           وحذف حسابك في مصاريف يحذف معه سجل العميل لدى RevenueCat. أما سجل المتجر للعملية فيبقى: جوجل أو Apple
