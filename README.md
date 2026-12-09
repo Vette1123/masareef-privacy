@@ -94,7 +94,7 @@ rights, children, third parties, Pro and payments, changes, contact.
 
 | Host | Why |
 |---|---|
-| `masareef-api.radioheadd1337.workers.dev` | Our backend on Cloudflare Workers: auth, sync, avatar upload, ATM proxy, Pro AI |
+| `masareef-api.radioheadd1337.workers.dev` | Our backend on Cloudflare Workers: auth, sync, avatar upload, ATM proxy, Pro AI (cloud fallback only; the AI helpers run on the phone) |
 | `eu.i.posthog.com` | Usage analytics and error tracking, EU region |
 | `u.expo.dev` and EAS | Over-the-air updates, Insights, Observe |
 | `tiles.openfreemap.org` | Vector map tiles for the ATM map |
