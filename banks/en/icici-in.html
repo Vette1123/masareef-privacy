@@ -174,7 +174,7 @@
         <ol class="steps">
           <li>Install Masareef from Google Play or the App Store, and create a free account to back up your records.</li>
           <li>On Android: open Masareef and allow "Notification access" once. After that it captures alerts even with the app closed.</li>
-          <li>On iPhone: from iOS 27 add the ready-made automation in Shortcuts. Before that, type the transaction as one line such as "coffee 25", or share the message with Masareef.</li>
+          <li>On iPhone: from iOS 27 add the ready-made automation in Shortcuts; from iOS 16.4 to 26 set up one automation for ICICI Bank texts (sender <bdi dir="ltr">ICICIT</bdi>) once.</li>
           <li>Make sure alerts from the ICICI Bank app are switched on on your phone: Masareef reads the alert you already receive and never contacts the bank.</li>
           <li>On the first transaction ICICI Bank sends an alert like: <span class="sample" dir="auto">ICICI Bank Acct XX051 debited for Rs 210.00 on 12-Oct-26; HOTEL SARADHAS credited. UPI:531517664120. Call 18002662 for dispute. SMS BLOCK 051 to 9215676766. 06:30 PM</span> and Masareef logs it as an expense of <bdi dir="ltr">210.00 INR</bdi> at <bdi dir="ltr">HOTEL SARADHAS</bdi>. An illustration in the bank's wording; the numbers and names are not real.</li>
           <li>Wrong category? Open the transaction and change it, and turn on "Remember this merchant" so this merchant goes there from now on. An unclear alert waits in "To review" for one tap to confirm.</li>
@@ -190,8 +190,8 @@
           </div>
           <div class="panel">
             <h3>On iPhone and iPad</h3>
-            <p>On iOS 27 or later you add one ready-made automation in the Shortcuts app, and Masareef receives alerts from the iMobile: Loan, Cards &amp; Banking app and Apple Pay alerts.</p>
-        <p>Before iOS 27, add ICICI Bank transactions with one line such as “coffee 25”, or share the message with Masareef, and it works out the amount and category.</p>
+            <p>On iOS 27 or later you add one ready-made automation in the Shortcuts app, and Masareef receives alerts from the iMobile: Loan, Cards &amp; Banking app, ICICI Bank text messages and Apple Pay alerts.</p>
+        <p>From iOS 16.4 to 26, SMS from ICICI Bank reach Masareef through an automation you set up once, and from iOS 17 a second one adds Apple Pay. The bank app's own alerts can't be read before iOS 27, so share the message with Masareef or paste it.</p>
           </div>
         </div>
       </section>
@@ -204,6 +204,7 @@
           <div><dt>Android app whose alert is read</dt><dd><a href="https://play.google.com/store/apps/details?id=com.csam.icici.bank.imobile" rel="nofollow noopener"><span class="tok" dir="ltr">com.csam.icici.bank.imobile</span></a></dd></div>
           <div><dt>iPhone app</dt><dd><span class="tok" dir="ltr">iMobile: Loan, Cards &amp; Banking</span></dd></div>
           <div><dt>App Store publisher</dt><dd><span class="tok" dir="ltr">ICICI Bank Ltd</span></dd></div>
+          <div><dt>SMS sender name</dt><dd><span class="tok" dir="ltr">ICICIT</span></dd></div>
           <div><dt>Names it recognises in the message</dt><dd><span class="tok" dir="auto">icici</span> <span class="tok" dir="auto">imobile</span></dd></div>
           </dl>
         </div>
@@ -231,7 +232,8 @@
           <details><summary>Does Masareef work with ICICI Bank on Android?</summary><p>Yes. Once you allow notification access it reads the ICICI Bank app&#39;s alert (com.csam.icici.bank.imobile) and logs every transaction on its own, even with the app closed.</p></details>
           <details><summary>Does the ICICI Bank alert or my data leave my phone?</summary><p>The alert text is never sent to any server; it is read on your device. Masareef never asks for a password and never links your bank account. The free Masareef account only backs up your records.</p></details>
           <details><summary>Which currencies does it log for ICICI Bank?</summary><p>It logs each transaction in its amount, in rupees or any currency you paid in. Wallets in other currencies are a Pro feature.</p></details>
-          <details><summary>Does it work with ICICI Bank on iPhone?</summary><p>Yes, on iOS 27 or later. Before that, you add transactions with one line or share the message with Masareef.</p></details>
+          <details><summary>Does Masareef read SMS from ICICI Bank?</summary><p>On iPhone, yes: texts from the sender ICICIT reach Masareef through an automation you set up once in Shortcuts, from iOS 16.4. On Android it reads the ICICI Bank app&#39;s notification.</p></details>
+          <details><summary>Does it work with ICICI Bank on iPhone?</summary><p>Yes. iPhone needs iOS 16.4 or later, and you set it up once in the Shortcuts app. On iOS 27 it also reads alerts from the iMobile: Loan, Cards &amp; Banking app.</p></details>
           <details><summary>What about my other banks and wallets?</summary><p>Masareef reads alerts from 1,200+ banks and wallets around the world, and each bank or wallet gets its own wallet in the app.</p></details>
         </div>
       </section>
