@@ -2814,7 +2814,7 @@
  "banks/ziraatkatilim-tr.html": "ec4c10d0b75a2b3d",
  "banks/zkb-ch.html": "2d9bc1673ff06764",
  "banks/zopa-gb.html": "aba9baed75b341b9",
- "delete-account.html": "1bb7defc5a1b192f",
+ "delete-account.html": "f0c1b24729254f1d",
  "features/auto-log-bank-sms.html": "69733efdcfa71809",
  "features/debt-tracker.html": "c1ae0ed7d59a2020",
  "features/en/auto-log-bank-sms.html": "8cd9f54ab226c18b",
@@ -2847,11 +2847,11 @@
  "go.html": "7e0b5ecb45ccafcc",
  "go.template.html": "b2babc33bf7cdb4e",
  "google7349409b25f0c975.html": "b360a8dab0526a65",
- "index.html": "acff6423601b00f7",
+ "index.html": "8d46eba74e4783ab",
  "partials/footer.ar.html": "a4090e2b1d798314",
  "partials/footer.en.html": "5a02e3e999e4721e",
  "partials/head.html": "e3b0c44298fc1c14",
- "partials/header.html": "0576aa76cc5102f1",
- "terms.html": "31500bdd6d63ec6d",
+ "partials/header.html": "9e2cdb8a53ccae5a",
+ "terms.html": "f00253771c6c9da6",
  "threads-callback/index.html": "329fd25dc2f1945a"
 }
