@@ -4,6 +4,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+// Where the share card is served from (portfolio-v1 maps this repo's og.jpg here). Every page names it,
+// never the github.io copy: a crawler or a chat app that follows og:image bills the canonical host's CDN
+// once and caches one URL.
+export const OG_IMAGE = 'https://www.mohamedgado.com/projects/masareef/go-img/site-og.jpg';
 export const repo = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SKIP = /^(google[0-9a-f]+\.html|go\.template\.html)$/;
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => {
@@ -49,6 +53,8 @@ export function audit() {
     if (!/name="twitter:card"/.test(html)) bad('no twitter:card', f);
     const img = attr(tags(html, /<meta[^>]+property="og:image"[^>]*>/g)[0] ?? '', 'content');
     if (img && !/^https:\/\//.test(img)) bad('og:image not absolute', f, img);
+    const tw = attr(tags(html, /<meta[^>]+name="twitter:image"[^>]*>/g)[0] ?? '', 'content');
+    for (const [k, v] of [['og:image', img], ['twitter:image', tw]]) if (v !== undefined && v !== OG_IMAGE) bad(`${k} not canonical`, f, v);
     for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
       try { JSON.parse(m[1]); } catch (e) { bad('invalid JSON-LD', f, e.message); }
     }

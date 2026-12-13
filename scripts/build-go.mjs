@@ -14,6 +14,8 @@ const c = JSON.parse(fs.readFileSync(path.join(repo, 'go.copy.json'), 'utf8'))
 // serving: printed QR codes open them, and they cannot be updated.
 const base = `https://www.mohamedgado.com/projects/${c.slug}/`
 const site = `https://vette1123.github.io/${c.slug}-privacy/`
+// The share card is named by the canonical host's URL, never github.io (seo.mjs holds every page to it).
+const ogImage = `https://www.mohamedgado.com/projects/${c.slug}/go-img/site-og.jpg`
 // Pictures load from github.io on both hosts: the proxy only maps /go and /go-ar.
 // Same origin as the page on www (portfolio-v1 proxies and edge-caches go-img/): no second
 // connection before the hero image, and one cache for every page.
@@ -95,14 +97,14 @@ function page(l) {
     `<meta property="og:site_name" content="${esc(t.ldName)}" />`,
     `<meta property="og:locale" content="${l === 'ar' ? 'ar_EG' : 'en_US'}" />`,
     `<meta property="og:locale:alternate" content="${l === 'ar' ? 'en_US' : 'ar_EG'}" />`,
-    `<meta property="og:image" content="${site}${c.image}" />`,
+    `<meta property="og:image" content="${ogImage}" />`,
     `<meta property="og:image:width" content="2400" />`,
     `<meta property="og:image:height" content="1260" />`,
     `<meta property="og:image:alt" content="${esc(t.ogAlt)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(t.title)}" />`,
     `<meta name="twitter:description" content="${esc(t.description)}" />`,
-    `<meta name="twitter:image" content="${site}${c.image}" />`,
+    `<meta name="twitter:image" content="${ogImage}" />`,
     `<meta name="twitter:image:alt" content="${esc(t.ogAlt)}" />`,
     `<meta name="apple-itunes-app" content="app-id=${c.appleId}" />`,
     `<link rel="preconnect" href="https://www.mohamedgado.com" />`,
