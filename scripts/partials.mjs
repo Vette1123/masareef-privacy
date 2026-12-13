@@ -7,6 +7,7 @@
 // <script>, anything else as is. Idempotent: running it twice changes nothing.
 //
 // Used by scripts/build-go.mjs, scripts/build-pages.mjs and masareef-app's `pnpm site:banks`.
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,7 +19,24 @@ export const PARTIALS = path.join(path.dirname(fileURLToPath(import.meta.url)), 
 export const SITE = ['head.html', 'theme.css', 'header.html', 'header.js', 'lang-pick.js', 'lang.js', 'switch.js'];
 const MARK = /<!--partial:([\w.-]+)-->[\s\S]*?<!--\/partial:\1-->/g;
 
-export function partial(name, dir = PARTIALS) {
+// The look of every generated page (banks/, features/) ships as ONE cached stylesheet instead of
+// ~19 KB of inline CSS per page (2,800 pages). theme.css + lang.css, minified, named by content hash
+// so a change is a new URL and no page ever pairs with a stale sheet. It lives in go-img/, the one
+// folder the portfolio already copies to www, so it needs no portfolio change.
+const LINKED = /^(banks|features)\//;
+const WWW_ASSETS = 'https://www.mohamedgado.com/projects/masareef/go-img/';
+export function siteSheet(dir = PARTIALS) {
+  const read = (n) => fs.readFileSync(path.join(dir, n), 'utf8').replace(/\r\n/g, '\n');
+  const body = css(read('theme.css')) + css(read('lang.css'));
+  return { name: `site.${crypto.createHash('sha1').update(body).digest('hex').slice(0, 10)}.css`, css: body };
+}
+// A sheet's name for a page's <link>. banks/index.html is served at /banks (no slash), where a
+// relative path resolves one level too high, so it takes the absolute www URL (as localImages).
+export const sheetHref = (name, file) => (file.endsWith('/index.html') ? WWW_ASSETS : `${'../'.repeat(file.split('/').length - 1)}go-img/`) + name;
+
+export function partial(name, dir = PARTIALS, file = '') {
+  if (LINKED.test(file) && name === 'theme.css') return `<link rel="stylesheet" href="${sheetHref(siteSheet(dir).name, file)}" />`;
+  if (LINKED.test(file) && name === 'lang.css') return '';
   const body = fs.readFileSync(path.join(dir, name), 'utf8').replace(/\r\n/g, '\n').trimEnd();
   if (name.endsWith('.css')) return `<style>\n${body}\n</style>`;
   if (name.endsWith('.js')) return `<script>\n${body}\n</script>`;
@@ -27,11 +45,11 @@ export function partial(name, dir = PARTIALS) {
 
 // Fills every marker in `html`. Throws on a marker naming a missing partial, and when a
 // page asked to carry the theme has none (a page that silently lost its look is the bug).
-export function applyPartials(html, { dir = PARTIALS, require = [] } = {}) {
+export function applyPartials(html, { dir = PARTIALS, require = [], file = '' } = {}) {
   const seen = new Set();
   const out = html.replace(MARK, (_, name) => {
     seen.add(name);
-    return `<!--partial:${name}-->${partial(name, dir)}<!--/partial:${name}-->`;
+    return `<!--partial:${name}-->${partial(name, dir, file)}<!--/partial:${name}-->`;
   });
   const missing = require.filter((n) => !seen.has(n));
   if (missing.length) throw new Error(`page has no <!--partial:${missing[0]}--> marker (needs: ${missing.join(', ')})`);

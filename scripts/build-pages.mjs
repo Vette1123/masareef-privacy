@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { applyPartials, css, enLinks, labelCells, localImages, SITE } from './partials.mjs';
+import { applyPartials, css, enLinks, labelCells, localImages, siteSheet, SITE } from './partials.mjs';
 
 const repo = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 // Every two-language page: the show-one-language rules and both footers.
@@ -27,13 +27,24 @@ const build = (html, require) => minify(labelCells(applyPartials(html, { require
 for (const dir of ['banks', 'banks/en', 'features', 'features/en'])
   for (const f of fs.readdirSync(path.join(repo, dir)).filter((f) => f.endsWith('.html'))) PAGES[`${dir}/${f}`] = null;
 
+// The shared sheet the generated pages link (partials.mjs): written here, older hashes dropped.
+const sheet = siteSheet();
+const sheetAt = path.join(repo, 'go-img', sheet.name);
 const check = process.argv.includes('--check');
 const stale = [];
+if (!fs.existsSync(sheetAt) || fs.readFileSync(sheetAt, 'utf8') !== sheet.css) {
+  stale.push(`go-img/${sheet.name}`);
+  if (!check) fs.writeFileSync(sheetAt, sheet.css);
+}
+for (const f of fs.readdirSync(path.join(repo, 'go-img')).filter((f) => /^site\.[0-9a-f]+\.css$/.test(f) && f !== sheet.name)) {
+  stale.push(`go-img/${f} (old sheet)`);
+  if (!check) fs.unlinkSync(path.join(repo, 'go-img', f));
+}
 for (const [file, require] of Object.entries(PAGES)) {
   const p = path.join(repo, file);
   // A Windows checkout holds CRLF (core.autocrlf); compare as git stores it, or every page reads stale.
   const old = fs.readFileSync(p, 'utf8').replace(/\r\n/g, '\n');
-  const stamped = require ? build(old, require) : minify(applyPartials(old));
+  const stamped = require ? build(old, require) : minify(applyPartials(old, { file }));
   // banks/en and features/en: the partials link Arabic pages, an English page links English ones.
   // localImages: their images load from whichever host served the page (partials.mjs says why).
   const next = localImages(/^(banks|features)\/en\//.test(file) ? enLinks(stamped) : stamped, file);

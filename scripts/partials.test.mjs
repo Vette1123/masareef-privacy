@@ -445,7 +445,8 @@ test('every built page inlines the current theme.css', async () => {
     checked++;
     if (!html.includes(theme)) stale.push(f);
   }
-  assert.ok(checked > 100, `only ${checked} built pages carry the theme`);
+  // The hand-written and install pages inline it; bank and feature pages link go-img/site.<hash>.css (shared-css.test.mjs).
+  assert.ok(checked >= 6, `only ${checked} built pages carry the theme`);
   assert.deepEqual(stale.slice(0, 5), [], `${stale.length} of ${checked} pages have an old theme.css; run build-pages.mjs and build-go.mjs`);
 });
 
