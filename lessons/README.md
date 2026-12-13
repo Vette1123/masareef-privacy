@@ -4,6 +4,7 @@ One file per unit of work: `YYYY-MM-DD-slug.md`, sections What / Mistakes / What
 
 | Date | Lesson | The one thing |
 |---|---|---|
+| 2026-12-13 | [One stylesheet, canonical og:image, a11y audit, bank samples](2026-12-13-shared-css-og-a11y-bank-samples.md) | A guard test must fail for the stated reason; 4.1 is capped by real wordings, not code. |
 | 2026-12-01 | [One publish per push](2026-12-01-one-publish-per-push.md) | A workflow that pushes to main must own the deploy too, or the two builds cancel each other. |
 | 2026-11-29 | [IndexNow ping removed](2026-11-29-indexnow-ping-removed.md) | Only the deploy that makes a page live announces it. |
 | 2026-11-01 | [The install page becomes indexable, in two languages](2026-11-01-go-page-indexable.md) | Rules section |
