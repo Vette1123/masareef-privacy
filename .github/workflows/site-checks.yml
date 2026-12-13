@@ -20,3 +20,6 @@ jobs:
         run: node scripts/seo.mjs
       - name: Link audit
         run: node scripts/links.mjs
+
+      - name: Accessibility audit
+        run: node scripts/a11y.mjs
