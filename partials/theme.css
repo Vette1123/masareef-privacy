@@ -60,6 +60,7 @@ p { margin: 0; }
 }
 .skip { position: absolute; inset-inline-start: 12px; top: -60px; z-index: 10; padding: 10px 16px; border-radius: 999px; background: var(--panel); border: 1px solid var(--teal); text-decoration: none; font-weight: 600; }
 .skip:focus { top: 12px; }
+html:not([lang="ar"]) .skip[lang="ar"], html[lang="ar"] .skip[lang="en"] { display: none; }
 
 /* ---- top bar: one header on every page (partials/header.html), both languages in it.
    Keyed on <html lang>, so the half that shows is right before any script runs. ---- */

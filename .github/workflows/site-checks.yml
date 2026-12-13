@@ -1,0 +1,22 @@
+# The SEO and internal-link audits over every built page. Both are plain Node (no install) and
+# exit 1 on any finding, so a page with no title or a dead internal link fails the push or PR.
+name: Site checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: SEO audit
+        run: node scripts/seo.mjs
+      - name: Link audit
+        run: node scripts/links.mjs
