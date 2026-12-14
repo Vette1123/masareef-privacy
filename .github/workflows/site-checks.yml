@@ -5,6 +5,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # publish.yml calls this as its first job, so nothing publishes past a failing audit.
+  workflow_call:
 permissions:
   contents: read
 jobs:
@@ -23,3 +25,7 @@ jobs:
 
       - name: Accessibility audit
         run: node scripts/a11y.mjs
+      - name: Built pages match their partials
+        run: node scripts/build-pages.mjs --check
+      - name: Unit tests
+        run: node --test scripts/

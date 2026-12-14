@@ -21,7 +21,11 @@ concurrency:
   group: publish
   cancel-in-progress: false
 jobs:
+  # The same audits the push and PR run; a failure here stops the publish.
+  checks:
+    uses: ./.github/workflows/site-checks.yml
   build:
+    needs: checks
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

@@ -4,6 +4,7 @@ One file per unit of work: `YYYY-MM-DD-slug.md`, sections What / Mistakes / What
 
 | Date | Lesson | The one thing |
 |---|---|---|
+| 2026-12-14 | [Site CI gates](2026-12-14-site-ci-gates.md) | Every check runs in CI and publish waits for it; og.jpg is consumed by portfolio-v1. |
 | 2026-12-13 | [One stylesheet, canonical og:image, a11y audit, bank samples](2026-12-13-shared-css-og-a11y-bank-samples.md) | A guard test must fail for the stated reason; 4.1 is capped by real wordings, not code. |
 | 2026-12-01 | [One publish per push](2026-12-01-one-publish-per-push.md) | A workflow that pushes to main must own the deploy too, or the two builds cancel each other. |
 | 2026-11-29 | [IndexNow ping removed](2026-11-29-indexnow-ping-removed.md) | Only the deploy that makes a page live announces it. |
