@@ -34,8 +34,19 @@ export function siteSheet(dir = PARTIALS) {
 // relative path resolves one level too high, so it takes the absolute www URL (as localImages).
 export const sheetHref = (name, file) => (file.endsWith('/index.html') ? WWW_ASSETS : `${'../'.repeat(file.split('/').length - 1)}go-img/`) + name;
 
+// The page colour before the linked sheet lands. Without it a bank or feature page's first frame
+// is white until site.css arrives (the portfolio's check:prod flagged 34 pages, 14 Dec). Both
+// colours come from theme.css's --bg, so the two never disagree. The id keeps masareef-app's writer,
+// which turns every bare <style> into a bank.<hash>.css link, from moving it out of the head.
+export function firstPaintStyle(dir = PARTIALS) {
+  const bgs = [...fs.readFileSync(path.join(dir, 'theme.css'), 'utf8').matchAll(/--bg:\s*(#[0-9a-f]{3,8})/gi)].map((m) => m[1]);
+  if (bgs.length < 2) throw new Error(`theme.css: expected a light and a dark --bg, found ${bgs.length}`);
+  const [light, dark] = bgs;
+  return `<style id="first-paint">html{background:${light}}@media (prefers-color-scheme:dark){html:not([data-theme="light"]){background:${dark}}}html[data-theme="dark"]{background:${dark}}</style>`;
+}
+
 export function partial(name, dir = PARTIALS, file = '') {
-  if (LINKED.test(file) && name === 'theme.css') return `<link rel="stylesheet" href="${sheetHref(siteSheet(dir).name, file)}" />`;
+  if (LINKED.test(file) && name === 'theme.css') return firstPaintStyle(dir) + `<link rel="stylesheet" href="${sheetHref(siteSheet(dir).name, file)}" />`;
   if (LINKED.test(file) && name === 'lang.css') return '';
   const body = fs.readFileSync(path.join(dir, name), 'utf8').replace(/\r\n/g, '\n').trimEnd();
   if (name.endsWith('.css')) return `<style>\n${body}\n</style>`;
