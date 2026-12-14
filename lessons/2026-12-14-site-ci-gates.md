@@ -1,7 +1,7 @@
 # Site CI gates: every check runs, and publish waits for them
 
 ## What
-- `site-checks.yml` now also runs `build-pages.mjs --check` and `node --test scripts/`, and is a reusable workflow (`workflow_call`).
+- `site-checks.yml` now also runs `build-pages.mjs --check` and `node --test "scripts/*.test.mjs"` (the bare directory form fails on Node 22 in CI), and is a reusable workflow (`workflow_call`).
 - `publish.yml` has a `checks` job that calls it; `build` needs it, so nothing publishes past a failing audit.
 - `404.html`: the message is an `<h1>`, plus a meta description and `dir="ltr"` (the Arabic line already had `lang`/`dir="rtl"`).
 - `delete-account.html` has two `<h1>`, one per language section; the other language is `display:none`, so it is out of the outline. Left as is.

@@ -28,4 +28,4 @@ jobs:
       - name: Built pages match their partials
         run: node scripts/build-pages.mjs --check
       - name: Unit tests
-        run: node --test scripts/
+        run: node --test 'scripts/*.test.mjs'
