@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-alt="https://www.mohamedgado.com/projects/masareef/banks/tunisia" data-title-ar="تطبيق تسجيل مصاريف بنوك تونس تلقائيًا | ٦ بنوك" data-title-en="Expense tracker for banks in Tunisia | 6 banks" data-desc-en="Free app that logs your spending from the alerts of 3 banks and 3 wallets in Tunisia: BIAT, STB Bank and Attijari Bank Tunisie and more.">
+<html lang="en" dir="ltr" data-alt="https://www.mohamedgado.com/projects/masareef/banks/tunisia" data-title-ar="تطبيق تسجيل مصاريف بنوك تونس تلقائيًا | ٦ بنوك" data-title-en="Expense tracker for banks in Tunisia | 6 banks" data-desc-en="Free app that logs your spending from the alerts of 3 banks and 3 wallets in Tunisia: BIAT, STB Bank and Attijari Bank Tunisie and more." data-title-fr="Suivi des dépenses : banques en Tunisie | 6 banques" data-desc-fr="Application gratuite qui enregistre vos dépenses depuis les alertes de 3 banques et 3 portefeuilles en Tunisie. Sans mot de passe ni lien bancaire.">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -8,6 +8,7 @@
     <link rel="canonical" href="https://www.mohamedgado.com/projects/masareef/banks/en/tunisia" />
     <link rel="alternate" hreflang="ar" href="https://www.mohamedgado.com/projects/masareef/banks/tunisia" />
     <link rel="alternate" hreflang="en" href="https://www.mohamedgado.com/projects/masareef/banks/en/tunisia" />
+    <link rel="alternate" hreflang="fr" href="https://www.mohamedgado.com/projects/masareef/banks/fr/tunisia" />
     <link rel="alternate" hreflang="x-default" href="https://www.mohamedgado.com/projects/masareef/banks/tunisia" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="apple-itunes-app" content="app-id=6806735875, app-argument=https://www.mohamedgado.com/projects/masareef/banks/en/tunisia" />
@@ -86,6 +87,7 @@
     <meta property="og:site_name" content="Masareef" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="ar_EG" />
+    <meta property="og:locale:alternate" content="fr_FR" />
     <meta property="og:title" content="Expense tracker for banks in Tunisia | 6 banks" />
     <meta property="og:description" content="Free app that logs your spending from the alerts of 3 banks and 3 wallets in Tunisia: BIAT, STB Bank and Attijari Bank Tunisie and more." />
     <meta property="og:url" content="https://www.mohamedgado.com/projects/masareef/banks/en/tunisia" />
@@ -428,5 +430,28 @@
   });
 })();
 </script><!--/partial:switch.js-->
+  <script>
+      (function () {
+        var sw = document.querySelector(".switch");
+        var fr = document.querySelector('link[rel="alternate"][hreflang="fr"]');
+        if (sw && fr && !document.getElementById("btn-fr")) {
+          var add = document.createElement("button");
+          add.type = "button";
+          add.id = "btn-fr";
+          add.lang = "fr";
+          add.textContent = "Français";
+          add.setAttribute("aria-pressed", "false");
+          add.setAttribute("data-go", fr.href);
+          sw.appendChild(add);
+        }
+        document.querySelectorAll(".switch button[data-go]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var l = b.id === "btn-ar" ? "ar" : b.id === "btn-en" ? "en" : "";
+            try { if (l) { localStorage.setItem("masareef-privacy-lang", l); localStorage.removeItem("go-lang"); } } catch (e) {}
+            location.href = b.getAttribute("data-go") + location.search;
+          });
+        });
+      })();
+    </script>
   </body>
 </html>

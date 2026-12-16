@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-alt="https://www.mohamedgado.com/projects/masareef/banks/en/morocco" data-title-ar="تطبيق تسجيل مصاريف بنوك المغرب تلقائيًا | ٨ بنوك" data-title-en="Expense tracker for banks in Morocco | 8 banks" data-desc-en="Free app that logs your spending from the alerts of 7 banks and 1 wallet in Morocco: Attijariwafa Bank, Bank of Africa and Banque Populaire Morocco and more.">
+<html lang="ar" dir="rtl" data-alt="https://www.mohamedgado.com/projects/masareef/banks/en/morocco" data-title-ar="تطبيق تسجيل مصاريف بنوك المغرب تلقائيًا | ٨ بنوك" data-title-en="Expense tracker for banks in Morocco | 8 banks" data-desc-en="Free app that logs your spending from the alerts of 7 banks and 1 wallet in Morocco: Attijariwafa Bank, Bank of Africa and Banque Populaire Morocco and more." data-title-fr="Suivi des dépenses : banques au Maroc | 8 banques" data-desc-fr="Application gratuite qui enregistre vos dépenses depuis les alertes de 7 banques et 1 portefeuille au Maroc. Sans mot de passe ni lien bancaire.">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -8,6 +8,7 @@
     <link rel="canonical" href="https://www.mohamedgado.com/projects/masareef/banks/morocco" />
     <link rel="alternate" hreflang="ar" href="https://www.mohamedgado.com/projects/masareef/banks/morocco" />
     <link rel="alternate" hreflang="en" href="https://www.mohamedgado.com/projects/masareef/banks/en/morocco" />
+    <link rel="alternate" hreflang="fr" href="https://www.mohamedgado.com/projects/masareef/banks/fr/morocco" />
     <link rel="alternate" hreflang="x-default" href="https://www.mohamedgado.com/projects/masareef/banks/morocco" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="apple-itunes-app" content="app-id=6806735875, app-argument=https://www.mohamedgado.com/projects/masareef/banks/morocco" />
@@ -86,6 +87,7 @@
     <meta property="og:site_name" content="مصاريف" />
     <meta property="og:locale" content="ar_EG" />
     <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="fr_FR" />
     <meta property="og:title" content="تطبيق تسجيل مصاريف بنوك المغرب تلقائيًا | ٨ بنوك" />
     <meta property="og:description" content="تطبيق مجاني يسجّل مصروفاتك من إشعارات ٧ بنوك ومحفظة واحدة في المغرب: التجاري وفا بنك المغرب، Bank of Africa، البنك الشعبي وغيرها. بلا كلمة مرور ولا ربط بنكي." />
     <meta property="og:url" content="https://www.mohamedgado.com/projects/masareef/banks/morocco" />
@@ -430,5 +432,28 @@
   });
 })();
 </script><!--/partial:switch.js-->
+  <script>
+      (function () {
+        var sw = document.querySelector(".switch");
+        var fr = document.querySelector('link[rel="alternate"][hreflang="fr"]');
+        if (sw && fr && !document.getElementById("btn-fr")) {
+          var add = document.createElement("button");
+          add.type = "button";
+          add.id = "btn-fr";
+          add.lang = "fr";
+          add.textContent = "Français";
+          add.setAttribute("aria-pressed", "false");
+          add.setAttribute("data-go", fr.href);
+          sw.appendChild(add);
+        }
+        document.querySelectorAll(".switch button[data-go]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var l = b.id === "btn-ar" ? "ar" : b.id === "btn-en" ? "en" : "";
+            try { if (l) { localStorage.setItem("masareef-privacy-lang", l); localStorage.removeItem("go-lang"); } } catch (e) {}
+            location.href = b.getAttribute("data-go") + location.search;
+          });
+        });
+      })();
+    </script>
   </body>
 </html>
