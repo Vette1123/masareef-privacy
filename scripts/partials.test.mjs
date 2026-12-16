@@ -1,8 +1,8 @@
 // node --test scripts/partials.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { enLinks, localImages, markCurrent } from './partials.mjs';
-import { readFileSync } from 'node:fs';
+import { enLinks, frPage, localImages, markCurrent } from './partials.mjs';
+import { readdirSync, readFileSync } from 'node:fs';
 
 const B = 'https://www.mohamedgado.com/projects/masareef';
 const page = (canon, extra = '') => `<link rel="canonical" href="${canon}" />${extra}<nav class="topnav"><a href="${B}/go">Download</a><a href="${B}/banks">Banks</a></nav><footer class="sitefoot"><a href="${B}/banks">All</a><a href="${B}">Built</a><a href="${B}/banks/nbe">NBE</a></footer>`;
@@ -466,4 +466,35 @@ test('a bank or feature page loads its images from the host that served it', () 
   assert.equal(localImages(html, 'banks/en/index.html'), html);
   assert.equal(localImages(html, 'go.html'), html);
   assert.equal(localImages(ar, 'banks/aaib.html'), ar);
+});
+
+// A French bank page wears the French footer (partials/footer.fr.html), never the English or Arabic one,
+// and links French or English pages, never Arabic ones. build-pages.mjs re-stamps banks/fr the same way.
+test('banks/fr pages carry the French footer and link no Arabic page', () => {
+  const dir = new URL('../banks/fr/', import.meta.url);
+  const files = readdirSync(dir).filter((f) => f.endsWith('.html'));
+  assert.ok(files.length > 0);
+  const fr = readFileSync(new URL('../partials/footer.fr.html', import.meta.url), 'utf8').trimEnd();
+  assert.match(fr, /^<footer [^>]*lang="fr"/);
+  for (const f of files) {
+    const html = readFileSync(new URL(f, dir), 'utf8');
+    // The page's images load relative to it (localImages), so compare with the partial stamped the same way.
+    assert.ok(html.includes(`<!--partial:footer.fr.html-->${localImages(fr, 'banks/fr/' + f)}<!--/partial:footer.fr.html-->`), `${f}: not the French footer`);
+    assert.ok(!html.includes('partial:footer.en.html') && !html.includes('partial:footer.ar.html'), `${f}: another footer`);
+    assert.match(html, /Politique de confidentialité/, `${f}: footer not French`);
+    const foot = html.match(/<footer class="sitefoot[\s\S]*?<\/footer>|<footer data-place="footer"[\s\S]*?<\/footer>/)[0];
+    assert.doesNotMatch(foot, /\/(?:banks|features)\/(?!en[/"]|fr[/"])/, `${f}: footer links an Arabic page`);
+  }
+});
+
+test('frPage links the French twin when it exists, the English page otherwise, and a second pass changes nothing', () => {
+  const head = `<head><link rel="alternate" hreflang="ar" href="${B}/banks/cib" /><link rel="alternate" hreflang="en" href="${B}/banks/en/cib" /><link rel="alternate" hreflang="fr" href="${B}/banks/fr/cib" /></head>`;
+  const html = `${head}<body><a href="${B}/banks">Banks</a><a href="${B}/banks/bcp-ma">BCP</a><a href="${B}/banks/nbe">NBE</a><a href="${B}/go">Go</a><div class="switch" role="group"><button id="btn-en"></button></div></body>`;
+  const out = frPage(html, new Set(['bcp-ma']));
+  assert.match(out, /hreflang="ar" href="[^"]+\/banks\/cib"/, 'head stays');
+  assert.match(out, /\/banks\/en">Banques/);
+  assert.match(out, /\/banks\/fr\/bcp-ma">BCP/);
+  assert.match(out, /\/banks\/en\/nbe">NBE/);
+  assert.match(out, /id="btn-fr" lang="fr" aria-pressed="true"/);
+  assert.equal(frPage(out, new Set(['bcp-ma'])), out);
 });

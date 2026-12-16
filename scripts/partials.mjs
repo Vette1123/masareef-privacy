@@ -130,3 +130,34 @@ export function localImages(html, file) {
   const local = `${'../'.repeat(file.split('/').length - 1)}go-img/`;
   return html.replace(/\b(src|srcset)="([^"]*)"/g, (_, attr, v) => `${attr}="${v.replaceAll(WWW_IMG, local)}"`);
 }
+
+// A French page (banks/fr) wears the same partials as the English ones, put into French the way the
+// page generator (masareef-app's frBody/frChrome) does it, so re-stamping a partial leaves those
+// pages exactly as `pnpm site:banks` wrote them. Links go to the French twin when the page exists
+// in banks/fr and to the English page otherwise, never to Arabic. The footer is footer.fr.html.
+// Idempotent, like enLinks.
+const FR_HEADER = [
+  ['<a class="skip" lang="en" href="#main">Skip to content</a>', '<a class="skip" lang="fr" href="#main">Aller au contenu</a>'],
+  ['/masareef/go">Download</a>', '/masareef/go">Télécharger</a>'],
+  ['>Banks</a>', '>Banques</a>'],
+  ['>Privacy</a>', '>Confidentialité</a>'],
+  ['data-dark-en="Switch to dark theme" data-light-en="Switch to light theme"', 'data-dark-en="Passer au thème sombre" data-light-en="Passer au thème clair"'],
+  ['aria-label="Switch to dark theme">', 'aria-label="Passer au thème sombre">'],
+];
+export function frPage(html, frSlugs = new Set()) {
+  const at = html.indexOf('<body');
+  if (at < 0) throw new Error('frPage: no <body>');
+  const link = (_, base, rest) => (base.endsWith('/banks') && rest && frSlugs.has(rest.slice(1)) ? `href="${base}/fr${rest}"` : `href="${base}/en${rest}"`);
+  let out = html.slice(0, at) + html.slice(at).replace(EN_LINK, link);
+  const go = (lang) => out.match(new RegExp(`<link rel="alternate" hreflang="${lang}" href="([^"]+)"`))?.[1];
+  const [ar, en, fr] = ['ar', 'en', 'fr'].map(go);
+  if (!ar || !en || !fr) throw new Error('frPage: the page has no ar, en and fr hreflang');
+  const pill = `<div class="switch" role="group" aria-label="Langue · Language · اللغة">
+      <button type="button" id="btn-en" lang="en" aria-pressed="false" data-go="${en}">English</button>
+      <button type="button" id="btn-ar" lang="ar" aria-pressed="false" data-go="${ar}">العربية</button>
+      <button type="button" id="btn-fr" lang="fr" aria-pressed="true">Français</button>
+    </div>`;
+  out = out.replace(/<div class="switch" role="group"[\s\S]*?<\/div>/, pill);
+  for (const [from, to] of FR_HEADER) out = out.replace(from, to);
+  return out;
+}

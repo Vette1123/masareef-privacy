@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { applyPartials, css, enLinks, labelCells, localImages, siteSheet, SITE } from './partials.mjs';
+import { applyPartials, css, enLinks, frPage, labelCells, localImages, siteSheet, SITE } from './partials.mjs';
 
 const repo = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 // Every two-language page: the show-one-language rules and both footers.
@@ -23,9 +23,11 @@ const minify = (html) => html.replace(/<style>([\s\S]*?)<\/style>/g, (_, c) => `
 const build = (html, require) => minify(labelCells(applyPartials(html, { require })));
 // The bank pages are masareef-app's (`pnpm site:banks`), but they carry these same partials, so a
 // partial edit re-stamps them here too: partials and minify only, their content stays the app's.
-// banks/en and features/ (+ features/en) are the same generator's output and carry the same footer.
-for (const dir of ['banks', 'banks/en', 'features', 'features/en'])
+// banks/en, banks/fr and features/ (+ features/en) are the same generator's output and carry the same footer.
+for (const dir of ['banks', 'banks/en', 'banks/fr', 'features', 'features/en'])
   for (const f of fs.readdirSync(path.join(repo, dir)).filter((f) => f.endsWith('.html'))) PAGES[`${dir}/${f}`] = null;
+
+const frSlugs = new Set(fs.readdirSync(path.join(repo, 'banks/fr')).filter((f) => f.endsWith('.html')).map((f) => f.slice(0, -5)));
 
 // The shared sheet the generated pages link (partials.mjs): written here, older hashes dropped.
 const sheet = siteSheet();
@@ -44,10 +46,14 @@ for (const [file, require] of Object.entries(PAGES)) {
   const p = path.join(repo, file);
   // A Windows checkout holds CRLF (core.autocrlf); compare as git stores it, or every page reads stale.
   const old = fs.readFileSync(p, 'utf8').replace(/\r\n/g, '\n');
-  const stamped = require ? build(old, require) : minify(applyPartials(old, { file }));
+  // banks/fr: the generator wrote footer.en.html first, the French footer is footer.fr.html.
+  const src = file.startsWith('banks/fr/') ? old.replaceAll('partial:footer.en.html', 'partial:footer.fr.html') : old;
+  const stamped = require ? build(src, require) : minify(applyPartials(src, { file }));
   // banks/en and features/en: the partials link Arabic pages, an English page links English ones.
   // localImages: their images load from whichever host served the page (partials.mjs says why).
-  const next = localImages(/^(banks|features)\/en\//.test(file) ? enLinks(stamped) : stamped, file);
+  // banks/fr: French or English links, never Arabic, and the header and language pill in French (frPage).
+  const linked = /^(banks|features)\/en\//.test(file) ? enLinks(stamped) : file.startsWith('banks/fr/') ? frPage(stamped, frSlugs) : stamped;
+  const next = localImages(linked, file);
   if (next === old) continue;
   stale.push(file);
   if (!check) fs.writeFileSync(p, next);
