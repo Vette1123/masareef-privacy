@@ -4,6 +4,7 @@ One file per unit of work: `YYYY-MM-DD-slug.md`, sections What / Mistakes / What
 
 | Date | Lesson | The one thing |
 |---|---|---|
+| 2026-12-17 | [The nav keeps the language shown](2026-12-17-nav-keeps-language.md) | An English link must point at the English URL, and the language shown is remembered; only the toggle changes it. |
 | 2026-12-14 | [Site CI gates](2026-12-14-site-ci-gates.md) | Every check runs in CI and publish waits for it; og.jpg is consumed by portfolio-v1. |
 | 2026-12-13 | [One stylesheet, canonical og:image, a11y audit, bank samples](2026-12-13-shared-css-og-a11y-bank-samples.md) | A guard test must fail for the stated reason; 4.1 is capped by real wordings, not code. |
 | 2026-12-01 | [One publish per push](2026-12-01-one-publish-per-push.md) | A workflow that pushes to main must own the deploy too, or the two builds cancel each other. |
