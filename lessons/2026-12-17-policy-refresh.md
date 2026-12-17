@@ -11,6 +11,8 @@ on error-message masking (live in `lib/analytics/maskError.ts`); gave the deleti
 - Files are CRLF: an exact-match script written with `\n` found nothing until it normalised line endings.
 - "Next release" wording survived a release again (same as 2026-12-01).
 
+- The first pass kept section 1's "until the next app release, the texts of up to 25 recent messages" outside encryption. The app had already sealed them (lib/nav/routeText.ts openSealed), so the line was stale; fd04e6c8c removed it in both languages. A dated "until the next release" in a policy is a promise to re-check: grep for it on every refresh.
+
 ## What worked
 One script that asserts each passage appears once, both languages together, CRLF-aware.
 
