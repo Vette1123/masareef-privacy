@@ -33,3 +33,4 @@ One file per unit of work: `YYYY-MM-DD-slug.md`, sections What / Mistakes / What
 | 2026-12-05 | [Design detector pass](2026-12-05-design-detector-pass.md) | Fix the shared partial and rebuild; measure an overflow in a real-width iframe before fixing it |
 | 2026-12-14 | [First paint after the shared stylesheet](2026-12-14-first-paint-after-shared-css.md) | A page that links its CSS keeps an inline background before the first stylesheet |
 | 2026-12-17 | [Policy refresh](2026-12-17-policy-refresh.md) | New synced entities and notification kinds edit sections 4 and 10 with the feature; grep "next release" each refresh |
+| 2026-12-19 | [Policy JSON-LD date left behind](2026-12-19-policy-jsonld-date.md) | A policy edit moves three dates: English, Arabic and JSON-LD |
