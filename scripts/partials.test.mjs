@@ -474,10 +474,12 @@ test('banks/fr pages carry the French footer and link no Arabic page', () => {
   const dir = new URL('../banks/fr/', import.meta.url);
   const files = readdirSync(dir).filter((f) => f.endsWith('.html'));
   assert.ok(files.length > 0);
-  const fr = readFileSync(new URL('../partials/footer.fr.html', import.meta.url), 'utf8').trimEnd();
+  // On Windows either side can be CRLF (git checkout) or LF (build output): compare LF to LF.
+  const read = (url) => readFileSync(url, 'utf8').replace(/\r\n/g, '\n');
+  const fr = read(new URL('../partials/footer.fr.html', import.meta.url)).trimEnd();
   assert.match(fr, /^<footer [^>]*lang="fr"/);
   for (const f of files) {
-    const html = readFileSync(new URL(f, dir), 'utf8');
+    const html = read(new URL(f, dir));
     // The page's images load relative to it (localImages), so compare with the partial stamped the same way.
     assert.ok(html.includes(`<!--partial:footer.fr.html-->${localImages(fr, 'banks/fr/' + f)}<!--/partial:footer.fr.html-->`), `${f}: not the French footer`);
     assert.ok(!html.includes('partial:footer.en.html') && !html.includes('partial:footer.ar.html'), `${f}: another footer`);
