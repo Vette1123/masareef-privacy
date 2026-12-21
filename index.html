@@ -67,7 +67,7 @@
         "alternateName": "سياسة الخصوصية لتطبيق مصاريف",
         "url": "https://www.mohamedgado.com/projects/masareef/privacy",
         "inLanguage": ["en", "ar"],
-        "dateModified": "2026-12-19",
+        "dateModified": "2026-12-21",
         "isPartOf": { "@id": "https://www.mohamedgado.com/#website" },
         "about": {
           "@type": "MobileApplication",
@@ -202,7 +202,7 @@
           page explains exactly what it stores, what it sends, and to whom.
         </p>
         <p class="meta">
-          Last updated: <b><time datetime="2026-12-19">19 December 2026</time></b> · Covers app version
+          Last updated: <b><time datetime="2026-12-21">21 December 2026</time></b> · Covers app version
           <b>1.158.0</b> and later · Package <code>com.mohamedgado.masareef</code>
         </p>
         </div>
@@ -920,6 +920,14 @@
           Like any server, PostHog receives your IP address with each request. Looking up a location
           from it is turned off for the app.
         </p>
+        <h3>Google Ads conversions (Android only)</h3>
+        <p>
+          On Android, the app uses Google's Firebase Analytics to tell Google Ads when someone who
+          installed from an ad finishes setup or adds a first transaction. This uses your device's
+          advertising ID. No transaction amounts, merchants or message text are sent. You can reset
+          or delete the advertising ID in your Android settings. The app shows no ads, and iPhone
+          does not send this.
+        </p>
         <h3>What is never sent</h3>
         <ul>
           <li>Any amount, balance, running total, merchant name or account number.</li>
@@ -929,9 +937,8 @@
           </li>
           <li>Your coordinates, your name, your email address, your contacts or your app list.</li>
           <li>
-            No session replay, no screen recording, no keystroke capture, no console capture, no
-            advertising identifier, and no third-party advertising or attribution SDK. The app
-            contains none.
+            No session replay, no screen recording, no keystroke capture and no console capture.
+            On Android the advertising ID goes only to Google for the two conversion events above.
           </li>
         </ul>
         <div class="note">
@@ -1159,6 +1166,15 @@
                   Comes with the audio library. Used to play the app's short sounds, such as the cue
                   when voice quick-add starts, and the voice messages in a support chat. This permission
                   alone records nothing
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Permission">Advertising ID (Android)</td>
+                <td data-label="Asked?">Automatic</td>
+                <td data-label="Why">
+                  Lets Google's Firebase Analytics report two events, setup completed and first
+                  transaction, to Google Ads for ad conversions (section 12). Reset or delete it in
+                  Android settings
                 </td>
               </tr>
             </tbody>
@@ -1409,6 +1425,11 @@
             error tracking, EU region (device contacts it)
           </li>
           <li>
+            <a href="https://policies.google.com/privacy" rel="noopener">Google</a> (Firebase Analytics
+            and Google Ads) on Android, to report two events, setup completed and first transaction,
+            for ad conversions, with the device advertising ID (device contacts it)
+          </li>
+          <li>
             <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare</a> hosts
             mohamedgado.com and relays the visit count for these web pages to PostHog (EU), without cookies (section 12;
             the app never contacts it)
@@ -1461,8 +1482,8 @@
           </li>
         </ul>
         <p>
-          There is no advertising network, no attribution SDK and no data broker in this list, and
-          none in the app.
+          There is no advertising network and no data broker in this list, and none in the app. The
+          only advertising use is the Google Ads conversion events on Android (section 12).
         </p>
 
         <h2 id="en-22">22. Masareef Pro and payments</h2>
@@ -1605,7 +1626,7 @@
           التطبيق، وما يرسله، وإلى مَن.
         </p>
         <p class="meta">
-          آخر تحديث: <b><time datetime="2026-12-19">١٩ ديسمبر ٢٠٢٦</time></b> · تغطي الإصدار
+          آخر تحديث: <b><time datetime="2026-12-21">٢١ ديسمبر ٢٠٢٦</time></b> · تغطي الإصدار
           <b>1.158.0</b> وما بعده · معرّف الحزمة <code>com.mohamedgado.masareef</code>
         </p>
         </div>
@@ -2255,14 +2276,22 @@
           </li>
         </ul>
         <p>ككل خادم، تستلم PostHog عنوان IP مع كل طلب. واستنتاج الموقع منه مُعطَّل للتطبيق.</p>
+        <h3>تحويلات إعلانات Google (أندرويد فقط)</h3>
+        <p>
+          على أندرويد يستخدم التطبيق Firebase Analytics من Google ليبلغ إعلانات Google عندما يُكمل
+          شخصٌ ثبّت التطبيق من إعلان الإعداد أو يضيف أول معاملة. ويستخدم ذلك معرّف الإعلانات في
+          جهازك. لا تُرسل مبالغ المعاملات ولا أسماء التجّار ولا نصوص الرسائل. ويمكنك إعادة تعيين
+          معرّف الإعلانات أو حذفه من إعدادات أندرويد. التطبيق لا يعرض إعلانات، ولا يرسل آيفون هذه
+          البيانات.
+        </p>
         <h3>ما لا يُرسل أبدًا</h3>
         <ul>
           <li>أي مبلغ أو رصيد أو مجموع أو اسم تاجر أو رقم حساب.</li>
           <li>أي نص إشعار أو رسالة نصية أو نص ملصوق بخلاف الشكل المُقنّع أعلاه، وأي مسوّدة مستخرَجة.</li>
           <li>إحداثياتك أو اسمك أو بريدك أو جهات اتصالك أو قائمة تطبيقاتك.</li>
           <li>
-            لا تسجيل للجلسة، ولا تسجيل للشاشة، ولا التقاط لما تكتبه، ولا التقاط لسجل الأخطاء النصي،
-            ولا معرّف إعلاني، ولا أي حزمة إعلانات أو إحالة. التطبيق لا يحتوي أيًّا منها.
+            لا تسجيل للجلسة، ولا تسجيل للشاشة، ولا التقاط لما تكتبه، ولا التقاط لسجل الأخطاء النصي.
+            وعلى أندرويد يذهب معرّف الإعلانات إلى Google وحدها، لحدثَي التحويل المذكورين أعلاه.
           </li>
         </ul>
         <div class="note">
@@ -2475,6 +2504,15 @@
                 <td data-label="السبب">
                   يأتي مع مكتبة الصوت، ويُستخدم لتشغيل أصوات التطبيق القصيرة مثل إشارة بدء الإضافة بالصوت، والرسائل الصوتية في محادثة الدعم. وهذا الإذن وحده لا
                   يسجّل شيئًا
+                </td>
+              </tr>
+              <tr>
+                <td data-label="الإذن">معرّف الإعلانات (أندرويد)</td>
+                <td data-label="يُطلب منك؟">تلقائي</td>
+                <td data-label="السبب">
+                  يتيح لـ Firebase Analytics من Google إبلاغ إعلانات Google بحدثين فقط، إكمال الإعداد
+                  وأول معاملة، لقياس التحويلات الإعلانية (القسم ١٢). يمكنك إعادة تعيينه أو حذفه من
+                  إعدادات أندرويد
                 </td>
               </tr>
             </tbody>
@@ -2695,6 +2733,11 @@
             الأخطاء، منطقة الاتحاد الأوروبي (جهازك يتصل بها)
           </li>
           <li>
+            <a href="https://policies.google.com/privacy" rel="noopener">Google</a> (Firebase Analytics
+            وإعلانات Google) على أندرويد، لإبلاغ حدثين فقط، إكمال الإعداد وأول معاملة، لقياس التحويلات
+            الإعلانية، بمعرّف الإعلانات في الجهاز (جهازك يتصل بها)
+          </li>
+          <li>
             <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare</a> تستضيف
             mohamedgado.com وتنقل عدّ زيارات هذه الصفحات إلى PostHog (الاتحاد الأوروبي) بلا كوكيز (القسم ١٢، والتطبيق لا يتصل بها)
           </li>
@@ -2747,8 +2790,8 @@
           </li>
         </ul>
         <p>
-          لا توجد في هذه القائمة أي شبكة إعلانات، ولا حزمة إحالة، ولا وسيط بيانات، ولا شيء منها داخل
-          التطبيق.
+          لا توجد في هذه القائمة أي شبكة إعلانات ولا وسيط بيانات، ولا شيء منها داخل التطبيق. والاستخدام
+          الإعلاني الوحيد هو حدثا تحويل إعلانات Google على أندرويد (القسم ١٢).
         </p>
 
         <h2 id="ar-22">٢٢. مصاريف برو والمدفوعات</h2>
