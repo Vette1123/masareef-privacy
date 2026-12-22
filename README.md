@@ -112,6 +112,8 @@ data, queried with a coarse cell, or a point of about 100 m plus the typed words
 store search), Open Prices and Open Food Facts (barcode lookups), Resend (account email). Everything the backend stores
 is on Cloudflare: synced records in D1 databases and Durable Objects; sign-in details,
 avatars, push tokens and the ATM cache in D1.
+GitHub holds a weekly copy of those databases, encrypted with a key it does not have, for 30
+days (`docs/BACKUP.md` in masareef-server).
 
 ### Permissions disclosed
 
