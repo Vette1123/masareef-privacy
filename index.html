@@ -697,6 +697,12 @@
           A transaction you then save syncs like any other record (section 4). The original message text does not: it stays on your phone with the saved record, so you can
           see where the record came from.
         </p>
+        <p>
+          <strong>Payments by email</strong> (optional, off until you make an address). You can make a private address and forward bank emails to it. Each forwarded email, up to its first 256&nbsp;KB, passes through Cloudflare and is kept encrypted on our server until your phone collects it, 14 days at most, then deleted by the server; our weekly backup leaves it out, and the database's own recovery history can still hold the encrypted copy for up to 30 days. Your phone reads the email, and nothing is added without your review. Turning it off deletes the address and any waiting email.
+        </p>
+        <p>
+          <strong>Connect an AI assistant</strong> (optional, Masareef Pro, off until you make a link). Your own link lets the assistant you choose read your transactions, wallet names and budgets; it can never change anything. What the assistant reads then falls under its own privacy policy. We store only a one-way hash of the secret in the link, when it was made and used, and a count of requests. Turning it off stops the link at once. If you keep your data in your own cloud, there is nothing on our server for it to read.
+        </p>
 
         <h2 id="en-7">7. Location</h2>
         <p>
@@ -2092,6 +2098,12 @@
         <p>
           المعاملة التي تحفظها بعد ذلك تُزامَن مثل أي سجل آخر (القسم ٤). أما نص الرسالة الأصلي
           فلا: يبقى على هاتفك مع السجل المحفوظ، لتعرف من أين جاء.
+        </p>
+        <p>
+          <strong>المدفوعات عبر البريد</strong> (اختيارية، ومتوقفة حتى تنشئ عنوانًا). يمكنك إنشاء عنوان خاص وإعادة توجيه رسائل البنك البريدية إليه. تمر كل رسالة، حتى أول ٢٥٦ كيلوبايت منها، عبر Cloudflare وتُحفظ مشفّرة على خادمنا إلى أن يستلمها هاتفك، لمدة أقصاها ١٤ يومًا، ثم يحذفها الخادم؛ ولا تدخل في نسختنا الاحتياطية الأسبوعية، وقد يبقى أثرها المشفّر في سجل استرجاع قاعدة البيانات مدة تصل إلى ٣٠ يومًا. هاتفك هو من يقرأ الرسالة، ولا يُضاف شيء قبل أن تراجعه. وإيقاف الميزة يحذف العنوان وأي رسالة منتظرة.
+        </p>
+        <p>
+          <strong>ربط مساعد ذكاء اصطناعي</strong> (اختياري، ضمن مصاريف Pro، ومتوقف حتى تنشئ رابطًا). رابطك الخاص يتيح للمساعد الذي تختاره قراءة معاملاتك وأسماء محافظك وميزانياتك، ولا يمكنه تغيير أي شيء. وما يقرأه المساعد يخضع بعدها لسياسة الخصوصية الخاصة به. لا نحفظ من الرابط إلا بصمة أحادية الاتجاه لرمزه السري، ووقت إنشائه واستخدامه، وعدد الطلبات. وإيقافه يعطّل الرابط فورًا. وإن كنت تحفظ بياناتك في سحابتك الخاصة فلا يوجد على خادمنا ما يقرأه.
         </p>
 
         <h2 id="ar-7">٧. الموقع</h2>
