@@ -23,3 +23,11 @@ test('every page of the site passes', () => {
   assert.ok(count > 100, `only ${count} pages walked`);
   assert.deepEqual(out, {});
 });
+
+test('a field inside a label with words is named; an empty label or only options does not count', () => {
+  const rules = (body) => a11y(`<html lang="en"><title>t</title><main>${body}</main></html>`).map(([rule]) => rule);
+  assert.deepEqual(rules('<label><input type="radio" />Same wallet</label>'), []);
+  for (const bad of ['<label><input type="radio" /></label>', '<label><select><option>1</option></select></label>', '<label>Words</label><input type="text" />']) {
+    assert.deepEqual(rules(bad), ['form field without a label'], bad);
+  }
+});

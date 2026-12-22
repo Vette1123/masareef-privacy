@@ -4,6 +4,7 @@ One file per unit of work: `YYYY-MM-DD-slug.md`, sections What / Mistakes / What
 
 | Date | Lesson | The one thing |
 |---|---|---|
+| 2026-12-22 | [Transfer fee calculator](2026-12-22-transfer-fee-calculator.md) | Run this repo's checks on generated pages before the app repo merges |
 | 2026-12-22 | [Six searched-for banks linked](2026-12-22-demand-banks-named.md) | Fix links in the generator, never in a page. |
 | 2026-12-20 | [The French footer test failed on Windows only](2026-12-20-footer-test-line-endings.md) | A test comparing two files from disk normalises line endings on both sides. |
 | 2026-12-17 | [The nav keeps the language shown](2026-12-17-nav-keeps-language.md) | An English link must point at the English URL, and the language shown is remembered; only the toggle changes it. |

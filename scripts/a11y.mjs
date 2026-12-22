@@ -52,10 +52,16 @@ export function a11y(source) {
   for (const m of html.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)) {
     if (!named(`<button${m[1]}>`, m[2])) bad('button without a name', m[0].slice(0, 90));
   }
-  for (const i of html.match(/<(input|select|textarea)\b[^>]*>/g) ?? []) {
+  // A field inside a <label> that has words of its own is named by it, no for= needed.
+  const wrapped = [...html.matchAll(/<label\b[^>]*>([\s\S]*?)<\/label>/g)].map((m) => ({
+    from: m.index, to: m.index + m[0].length, words: text(m[1].replace(/<(select|textarea)\b[\s\S]*?<\/\1>/g, ' ')),
+  }));
+  for (const m of html.matchAll(/<(input|select|textarea)\b[^>]*>/g)) {
+    const i = m[0];
     if (/\stype="(hidden|submit|button|reset)"/.test(i)) continue;
     const id = attr(i, 'id');
-    const labelled = attr(i, 'aria-label')?.trim() || attr(i, 'aria-labelledby') || (id && new RegExp(`<label[^>]*\\sfor="${id}"`).test(html));
+    const labelled = attr(i, 'aria-label')?.trim() || attr(i, 'aria-labelledby') || (id && new RegExp(`<label[^>]*\\sfor="${id}"`).test(html))
+      || wrapped.some((l) => l.words && m.index > l.from && m.index < l.to);
     if (!labelled) bad('form field without a label', i.slice(0, 90));
   }
   for (const m of html.matchAll(/<[a-z][^>]*?\saria-(?:labelledby|describedby|controls)="([^"]+)"/g)) {
