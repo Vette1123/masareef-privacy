@@ -1,0 +1,1 @@
+.feet{overflow-x: auto}.feet table{width: 100%;border-collapse: collapse}.feet th,.feet td{padding: 11px 10px;text-align: start;border-bottom: 1px solid var(--line);vertical-align: top}.feet thead th{color: var(--soft);font-weight: 600}.feet.cmp table{min-width: 760px}.feet.cmp :is(th,td):last-child{background: var(--panel);font-weight: 600}
