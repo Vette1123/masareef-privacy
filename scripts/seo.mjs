@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { builtPages } from './walk.mjs';
 
 // Where the share card is served from (portfolio-v1 maps this repo's og.jpg here). Every page names it,
 // never the github.io copy: a crawler or a chat app that follows og:image bills the canonical host's CDN
@@ -11,12 +12,6 @@ import { fileURLToPath } from 'node:url';
 const BANK_OG = /^https:\/\/www\.mohamedgado\.com\/projects\/masareef\/go-img\/banks\/(en\/)?[a-z0-9-]+\.jpg$/;
 export const OG_IMAGE = 'https://www.mohamedgado.com/projects/masareef/go-img/site-og.jpg';
 export const repo = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SKIP = /^(google[0-9a-f]+\.html|go\.template\.html)$/;
-const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => {
-  const p = path.join(d, e.name);
-  if (['.git', 'node_modules', 'go-img', 'partials'].includes(e.name)) return [];
-  return e.isDirectory() ? walk(p) : e.name.endsWith('.html') && !SKIP.test(e.name) ? [p] : [];
-});
 const attr = (tag, n) => new RegExp(`\\b${n}="([^"]*)"`).exec(tag)?.[1];
 const tags = (html, re) => html.match(re) ?? [];
 const decode = (s) => s.replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&lt;', '<').replaceAll('&gt;', '>');
@@ -24,7 +19,7 @@ const decode = (s) => s.replaceAll('&amp;', '&').replaceAll('&quot;', '"').repla
 export function audit() {
   const out = {};
   const bad = (k, f, m = '') => (out[k] ??= []).push(m ? `${f}: ${m}` : f);
-  const pages = walk(repo).map((p) => ({ f: path.relative(repo, p).split(path.sep).join('/'), html: fs.readFileSync(p, 'utf8') }));
+  const pages = builtPages(repo).map((p) => ({ f: path.relative(repo, p).split(path.sep).join('/'), html: fs.readFileSync(p, 'utf8') }));
   const byCanon = new Map();
   const titles = new Map();
   const descs = new Map();

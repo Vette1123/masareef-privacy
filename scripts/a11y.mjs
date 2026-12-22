@@ -9,13 +9,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { repo } from './seo.mjs';
+import { builtPages } from './walk.mjs';
 
-const SKIP = /^(google[0-9a-f]+\.html|go\.template\.html)$/;
-const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => {
-  const p = path.join(d, e.name);
-  if (['.git', 'node_modules', 'go-img', 'partials', '.claude'].includes(e.name)) return [];
-  return e.isDirectory() ? walk(p) : e.name.endsWith('.html') && !SKIP.test(e.name) ? [p] : [];
-});
 const attr = (tag, n) => new RegExp(`\\s${n}(?:="([^"]*)"|(?=[\\s>/]))`).exec(tag)?.[1];
 const has = (tag, n) => new RegExp(`\\s${n}(?:=|(?=[\\s>/]))`).test(tag);
 const strip = (h) => h.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<!--[\s\S]*?-->/g, ' ');
@@ -81,7 +76,7 @@ export function a11y(source) {
 
 export function auditA11y() {
   const out = {};
-  const files = walk(repo);
+  const files = builtPages(repo);
   for (const p of files) {
     const f = path.relative(repo, p).split(path.sep).join('/');
     for (const [rule, detail] of a11y(fs.readFileSync(p, 'utf8'))) (out[rule] ??= []).push(detail ? `${f}: ${detail}` : f);

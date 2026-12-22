@@ -5,20 +5,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { repo } from './seo.mjs';
+import { walk } from './walk.mjs';
 
 const PREFIXES = ['https://www.mohamedgado.com/projects/masareef', 'https://vette1123.github.io/masareef-privacy'];
 // Served by the portfolio, not this repo: the app's own landing page.
 const PORTFOLIO = new Set(['', '/']);
 // Rewrites the portfolio proxy applies: the policy lives at index.html here.
 const ALIAS = { privacy: 'index.html' };
-const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => {
-  const p = path.join(d, e.name);
-  if (['.git', 'node_modules', 'partials'].includes(e.name)) return [];
-  return e.isDirectory() ? walk(p) : [p];
-});
 
 export function auditLinks() {
-  const files = new Set(walk(repo).map((p) => path.relative(repo, p).split(path.sep).join('/')));
+  const files = new Set(walk(repo, ['partials']).map((p) => path.relative(repo, p).split(path.sep).join('/')));
   const ids = new Map();
   const idsOf = (f) => ids.get(f) ?? ids.set(f, new Set([...fs.readFileSync(path.join(repo, f), 'utf8').matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]))).get(f);
   const resolve = (rel) => ALIAS[rel] ?? [rel, `${rel}.html`, rel ? `${rel}/index.html` : 'index.html'].find((c) => c && files.has(c));

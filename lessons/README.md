@@ -4,6 +4,7 @@ One file per unit of work: `YYYY-MM-DD-slug.md`, sections What / Mistakes / What
 
 | Date | Lesson | The one thing |
 |---|---|---|
+| 2026-12-23 | [The audits read a git worktree as a second site](2026-12-23-audits-read-a-worktree.md) | Audits list pages through `walk.mjs`; a new feature page needs two links in the portfolio |
 | 2026-12-22 | [Transfer fee calculator](2026-12-22-transfer-fee-calculator.md) | Run this repo's checks on generated pages before the app repo merges |
 | 2026-12-22 | [Six searched-for banks linked](2026-12-22-demand-banks-named.md) | Fix links in the generator, never in a page. |
 | 2026-12-20 | [The French footer test failed on Windows only](2026-12-20-footer-test-line-endings.md) | A test comparing two files from disk normalises line endings on both sides. |

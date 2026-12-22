@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { enLinks, frPage, localImages, markCurrent } from './partials.mjs';
 import { readdirSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 const B = 'https://www.mohamedgado.com/projects/masareef';
 const page = (canon, extra = '') => `<link rel="canonical" href="${canon}" />${extra}<nav class="topnav"><a href="${B}/go">Download</a><a href="${B}/banks">Banks</a></nav><footer class="sitefoot"><a href="${B}/banks">All</a><a href="${B}">Built</a><a href="${B}/banks/nbe">NBE</a></footer>`;
@@ -430,17 +431,15 @@ test('English pages link English bank and feature pages, and a second pass chang
 // build-pages.mjs, but go.html and go-ar.html come from build-go.mjs and kept the old rule,
 // so PSI on /go still failed. Every built page must carry the theme as it is now.
 test('every built page inlines the current theme.css', async () => {
-  const { readdirSync } = await import('node:fs');
+  const { builtPages } = await import('./walk.mjs');
   const { css } = await import('./partials.mjs');
   const root = new URL('../', import.meta.url);
   const theme = css(readFileSync(new URL('partials/theme.css', root), 'utf8').replace(/\r\n/g, '\n'));
-  const files = readdirSync(root, { recursive: true })
-    .map((f) => String(f).split('\\').join('/'))
-    .filter((f) => f.endsWith('.html') && !f.startsWith('node_modules/') && !f.startsWith('.git/'));
+  const files = builtPages(fileURLToPath(root));
   let checked = 0;
   const stale = [];
   for (const f of files) {
-    const html = readFileSync(new URL(f, root), 'utf8');
+    const html = readFileSync(f, 'utf8');
     if (!html.includes('<!--partial:theme.css--><style>')) continue;
     checked++;
     if (!html.includes(theme)) stale.push(f);
