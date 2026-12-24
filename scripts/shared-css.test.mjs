@@ -19,7 +19,8 @@ test('every bank and feature page links the shared sheets, with only the first-p
   assert.ok(pages.length > 2000, `${pages.length} pages`);
   const bad = [];
   for (const f of pages) {
-    const html = fs.readFileSync(path.join(repo, f), 'utf8');
+    // The one other rule allowed: the bank index hides its search box when JavaScript is off.
+    const html = fs.readFileSync(path.join(repo, f), 'utf8').replace('<noscript><style>.find{display: none}</style></noscript>', '');
     const links = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1]);
     const styles = html.match(/<style[\s\S]*?<\/style>/g) ?? [];
     if (styles.length !== 1 || styles[0] !== early) bad.push(`${f}: an inline <style> other than the first-paint one`);
