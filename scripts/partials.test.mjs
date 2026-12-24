@@ -276,6 +276,7 @@ test('header.js: hides going down, returns going up, ignores jitter and keeps fo
     addEventListener: (t, f) => (handlers[t] = f),
     requestAnimationFrame: (f) => f(),
     performance: { now: () => now },
+    navigator: { userAgent: '' },
     window: {},
   };
   vm.runInNewContext(readFileSync(new URL('../partials/header.js', import.meta.url), 'utf8'), ctx);
@@ -309,6 +310,7 @@ test('header.js: reads no layout while it loads, only on the first frame', async
     addEventListener() {},
     requestAnimationFrame: (f) => (frame = f),
     performance: { now: () => 0 },
+    navigator: { userAgent: '' },
     window: { ResizeObserver: class { observe() {} } },
     ResizeObserver: class { observe() {} },
   };
