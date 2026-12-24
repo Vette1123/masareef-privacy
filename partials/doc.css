@@ -22,6 +22,7 @@
   .table-scroll { overflow: visible; border: 0; background: none; margin-top: 14px; }
   .table-scroll table, .table-scroll tbody, .table-scroll tr, .table-scroll td { display: block; min-width: 0; }
   .table-scroll thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .prose .table-scroll caption { display: block; padding: 0 0 12px; }
   .table-scroll tr { margin-top: 12px; padding: 6px 0; border: 1px solid var(--line); border-radius: 18px; background: color-mix(in srgb, var(--panel) 86%, transparent); }
   .table-scroll tr:first-child { margin-top: 0; }
   .prose .table-scroll td { padding: 8px 18px; border: 0; }

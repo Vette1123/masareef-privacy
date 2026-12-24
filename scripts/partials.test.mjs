@@ -83,6 +83,8 @@ test('doc: tables stack into labelled cards on a phone, and every built table ca
   const { readFileSync } = await import('node:fs');
   const doc = readFileSync(new URL('../partials/doc.css', import.meta.url), 'utf8');
   assert.match(doc, /@media \(max-width: 620px\)\s*\{[^@]*td::before\s*\{[^}]*attr\(data-label\)/);
+  // A stacked table is display:block, so a caption left as table-caption shrinks to one word a line.
+  assert.match(doc, /@media \(max-width: 620px\)\s*\{[^@]*\.table-scroll caption\s*\{[^}]*display:\s*block/);
   for (const f of ['index.html', 'delete-account.html']) {
     const html = readFileSync(new URL('../' + f, import.meta.url), 'utf8');
     const tds = [...html.matchAll(/<td(?![^>]*data-label)[^>]*>/g)];

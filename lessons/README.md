@@ -4,6 +4,7 @@ One file per unit of work: `YYYY-MM-DD-slug.md`, sections What / Mistakes / What
 
 | Date | Lesson | The one thing |
 |---|---|---|
+| 2026-12-25 | [Phone tables are one card per row](2026-12-25-phone-tables-as-cards.md) | A stacked table needs its caption set to block, or it prints one word a line; look at the page, a passing overflow check does not show it. |
 | 2026-12-24 | [The header's Download opened another page](2026-12-24-download-went-to-a-page.md) | 59 of 132 phone visits that tapped it never reached a store; it now takes the page's own badge link. Read the taps that are not conversions. |
 | 2026-12-23 | [The audits read a git worktree as a second site](2026-12-23-audits-read-a-worktree.md) | Audits list pages through `walk.mjs`; a new feature page needs two links in the portfolio |
 | 2026-12-22 | [Transfer fee calculator](2026-12-22-transfer-fee-calculator.md) | Run this repo's checks on generated pages before the app repo merges |
