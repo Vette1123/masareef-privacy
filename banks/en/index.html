@@ -166,6 +166,7 @@
             <input id="en-q" type="search" placeholder="Al Rajhi, CIB, Vodafone Cash" autocomplete="off" enterkeyhint="search" />
           </div>
         </div>
+        <script>document.currentScript.previousElementSibling.hidden = false;</script>
         <p class="meta">Bank not listed? Send the alert text, with the numbers removed, to <a href="mailto:booogado@gmail.com">booogado@gmail.com</a> and we'll add it.</p>
       </div>
 
@@ -503,7 +504,6 @@
           var out = doc.querySelector(".results");
           var none = doc.querySelector(".none");
           var rest = [].slice.call(doc.querySelectorAll(".region, .jump"));
-          box.hidden = false;
           input.addEventListener("focus", function () { load().catch(function () {}); }, { once: true });
           input.addEventListener("input", function () {
             var q = fold(input.value);

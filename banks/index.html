@@ -166,6 +166,7 @@
             <input id="ar-q" type="search" placeholder="الراجحي، CIB، فودافون كاش" autocomplete="off" enterkeyhint="search" />
           </div>
         </div>
+        <script>document.currentScript.previousElementSibling.hidden = false;</script>
         <p class="meta">بنكك غير موجود؟ أرسل نص الإشعار، بعد حذف الأرقام منه، إلى <a href="mailto:booogado@gmail.com">booogado@gmail.com</a> ونضيفه.</p>
       </div>
 
@@ -503,7 +504,6 @@
           var out = doc.querySelector(".results");
           var none = doc.querySelector(".none");
           var rest = [].slice.call(doc.querySelectorAll(".region, .jump"));
-          box.hidden = false;
           input.addEventListener("focus", function () { load().catch(function () {}); }, { once: true });
           input.addEventListener("input", function () {
             var q = fold(input.value);
