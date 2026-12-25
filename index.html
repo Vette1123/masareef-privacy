@@ -202,7 +202,7 @@
           page explains exactly what it stores, what it sends, and to whom.
         </p>
         <p class="meta">
-          Last updated: <b><time datetime="2026-12-22">22 December 2026</time></b> · Covers app version
+          Last updated: <b><time datetime="2026-12-25">25 December 2026</time></b> · Covers app version
           <b>1.158.0</b> and later · Package <code>com.mohamedgado.masareef</code>
         </p>
         </div>
@@ -846,8 +846,9 @@
           uploaded.
         </p>
         <p>
-          Nothing about your spending is sent anywhere in order to produce a reminder. The one push
-          we send is a <strong>silent sync signal</strong>, and only for accounts that can have a
+          Nothing about your spending is sent anywhere in order to produce a reminder. Our server
+          sends three kinds of push: the silent sync signal, the gold price alert and the answer to a
+          report. The <strong>silent sync signal</strong> is only for accounts that can have a
           second phone writing to the same ledger: a Masareef Pro account on more than one device, or
           a shared household. When one phone saves a change, our server asks Expo's push service to
           wake the others so they fetch it in seconds instead of the next morning. To do that, each
@@ -855,6 +856,20 @@
           message carries only an internal ledger id — no title, no text, no amount — and shows
           nothing on screen. The token is removed when you sign out, when the account stops
           qualifying, and when you delete your account.
+        </p>
+        <p>
+          The <strong>gold price alert</strong> is optional. When you set one, and notifications are
+          allowed, our server keeps the price you chose, the karat, the currency, the words of the
+          notification and your phone's Expo push token, under a random id. No account, device id or
+          gold you own goes with it. The server checks the gold price every hour and asks Expo's push
+          service to notify you once. The alert is deleted from our server the next time you open the
+          app after it was reached, when you remove it, or 180 days after your phone last opened the
+          app. With notifications off, nothing is sent and the app checks the price itself when you open it.
+        </p>
+        <p>
+          When you <strong>report a problem</strong> and notifications are allowed, your phone's Expo
+          push token is kept with that report, so you can be told that we answered. It is deleted with
+          the report (section 16).
         </p>
 
         <h2 id="en-11">11. Exchange rates and Travel mode</h2>
@@ -1119,7 +1134,7 @@
                 <td data-label="Asked?">Automatic</td>
                 <td data-label="Why">
                   Masareef Pro purchases, reading where the install came from (section 12), and
-                  receiving the silent sync signal (section 10)
+                  receiving the notifications our server sends (section 10)
                 </td>
               </tr>
               <tr>
@@ -1450,7 +1465,7 @@
           <li>
             <a href="https://expo.dev/privacy" rel="noopener">Expo</a> for over-the-air updates,
             performance metrics and usage events (device contacts it), and the push service that delivers the silent
-            sync signal in section 10 (server side, plus the token registration on your device)
+            sync signal, the gold price alert and the answer to a report in section 10 (server side, plus the token registration on your device)
           </li>
           <li>
             <a href="https://openfreemap.org/" rel="noopener">OpenFreeMap</a> for map tiles, built on
@@ -1639,7 +1654,7 @@
           التطبيق، وما يرسله، وإلى مَن.
         </p>
         <p class="meta">
-          آخر تحديث: <b><time datetime="2026-12-22">٢٢ ديسمبر ٢٠٢٦</time></b> · تغطي الإصدار
+          آخر تحديث: <b><time datetime="2026-12-25">٢٥ ديسمبر ٢٠٢٦</time></b> · تغطي الإصدار
           <b>1.158.0</b> وما بعده · معرّف الحزمة <code>com.mohamedgado.masareef</code>
         </p>
         </div>
@@ -2232,14 +2247,27 @@
           الجهاز ولا يُرفع أبدًا.
         </p>
         <p>
-          لا يُرسل أي شيء عن إنفاقك إلى أي مكان من أجل إنتاج تنبيه. والإشعار الوحيد الذي نرسله من
-          الخادم هو <strong>إشارة مزامنة صامتة</strong>، وفقط للحسابات التي يمكن أن يكتب في سجلّها
+          لا يُرسل أي شيء عن إنفاقك إلى أي مكان من أجل إنتاج تنبيه. ويرسل خادمنا ثلاثة أنواع من
+          الإشعارات: إشارة المزامنة الصامتة، وتنبيه سعر الذهب، والرد على بلاغ أرسلته. أمّا
+          <strong>إشارة المزامنة الصامتة</strong> فللحسابات التي يمكن أن يكتب في سجلّها
           هاتف ثانٍ: حساب مصاريف برو على أكثر من جهاز، أو أسرة مشتركة. حين يحفظ أحد الهواتف تغييرًا،
           يطلب خادمنا من خدمة إشعارات Expo إيقاظ الهواتف الأخرى لتجلبه خلال ثوانٍ بدل صباح اليوم
           التالي. ولهذا يسجّل كل هاتف من هذه الهواتف رمز الدفع (push token) الخاص به ومعرّف جهازنا
           المموَّه لدى خادمنا. والرسالة لا تحمل سوى معرّف داخلي للسجل — لا عنوان ولا نص ولا مبلغ —
           ولا يظهر منها شيء على الشاشة. ويُحذف الرمز عند تسجيل الخروج، وحين يتوقف الحساب عن
           استيفاء الشرط، وعند حذف حسابك.
+        </p>
+        <p>
+          <strong>تنبيه سعر الذهب</strong> اختياري. حين تضبط تنبيهًا والإشعارات مسموح بها، يحتفظ
+          خادمنا بالسعر الذي اخترته والعيار والعملة ونص الإشعار ورمز الدفع الخاص بهاتفك، تحت معرّف
+          عشوائي. ولا يُرسل معها حسابك ولا معرّف جهازك ولا ما تملكه من ذهب. يفحص الخادم سعر الذهب كل
+          ساعة ويطلب من خدمة إشعارات Expo تنبيهك مرة واحدة. ويُحذف التنبيه من خادمنا عند أول فتح
+          للتطبيق بعد بلوغ السعر، أو حين تزيله، أو بعد ١٨٠ يومًا من آخر مرة فتح فيها هاتفك التطبيق.
+          وإن كانت الإشعارات مغلقة فلا يُرسل شيء، ويفحص التطبيق السعر بنفسه حين تفتحه.
+        </p>
+        <p>
+          وحين <strong>تبلّغ عن مشكلة</strong> والإشعارات مسموح بها، يُحفظ رمز الدفع الخاص بهاتفك مع
+          البلاغ، لنخبرك بأننا أجبنا. ويُحذف مع البلاغ (القسم ١٦).
         </p>
 
         <h2 id="ar-11">١١. أسعار الصرف ووضع السفر</h2>
@@ -2474,8 +2502,8 @@
                 <td data-label="الإذن">فوترة Google Play ومُحيل التثبيت والإشعارات الدافعة</td>
                 <td data-label="يُطلب منك؟">تلقائي</td>
                 <td data-label="السبب">
-                  مشتريات مصاريف برو، وقراءة مصدر التثبيت (القسم ١٢)، واستقبال إشارة المزامنة
-                  الصامتة (القسم ١٠)
+                  مشتريات مصاريف برو، وقراءة مصدر التثبيت (القسم ١٢)، واستقبال الإشعارات
+                  التي يرسلها خادمنا (القسم ١٠)
                 </td>
               </tr>
               <tr>
@@ -2768,7 +2796,7 @@
           </li>
           <li>
             <a href="https://expo.dev/privacy" rel="noopener">Expo</a> للتحديثات الفورية ومقاييس
-            الأداء وأحداث الاستخدام (جهازك يتصل بها)، وخدمة الإشعارات التي توصل إشارة المزامنة الصامتة في القسم ١٠ (على
+            الأداء وأحداث الاستخدام (جهازك يتصل بها)، وخدمة الإشعارات التي توصل إشارة المزامنة الصامتة وتنبيه سعر الذهب والرد على بلاغك في القسم ١٠ (على
             الخادم، مع تسجيل الرمز من جهازك)
           </li>
           <li>
