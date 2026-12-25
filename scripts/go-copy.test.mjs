@@ -11,6 +11,16 @@ test('go and go-ar carry the same FAQ, question for question', () => {
   assert.equal(copy.ar.faq.length, copy.en.faq.length, 'FAQ count differs between en and ar');
 });
 
+// The gift was a month of Pro until 16 Nov 2026 and the page went on promising it for five weeks.
+// The numbers are masareef-server's worker/referral-rules.ts: FRIEND_GIFT_PRO_DAYS and FRIEND_GIFT_BOOST.
+test('the invite card promises the gift the server gives', () => {
+  for (const [text, days, captures] of [[copy.en.refP, 'up to 3 days of Pro', '15 extra'], [copy.ar.refP, 'حتى ٣ أيام من Pro', '١٥ عملية']]) {
+    assert.ok(text.includes(days) && text.includes(captures), text);
+    assert.ok(!/month|شهر/.test(text), text);
+    assert.ok(/Apple.*Google/.test(text), text);
+  }
+});
+
 // Searchers type the how-to ("كيف أتتبع مصاريفي"), not the brand.
 test('each FAQ answers how to track spending from bank alerts', () => {
   assert.ok(copy.en.faq.some(([q]) => /^How do I track/.test(q)), 'no how-to question in en');
