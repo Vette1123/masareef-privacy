@@ -4,6 +4,7 @@ One file per unit of work: `YYYY-MM-DD-slug.md`, sections What / Mistakes / What
 
 | Date | Lesson | The one thing |
 |---|---|---|
+| 2026-12-26 | [The fees page names the pair](2026-12-26-fees-page-names-the-pair.md) | Between app releases, publish only pages whose facts are in the released app. |
 | 2026-12-26 | [One publish workflow for the four app sites](2026-12-26-one-publish-for-four-sites.md) | A CI fix goes in the shared workflow; a called workflow has no push trigger of its own. |
 | 2026-12-25 | [Phone tables are one card per row](2026-12-25-phone-tables-as-cards.md) | A stacked table needs its caption set to block, or it prints one word a line; look at the page, a passing overflow check does not show it. |
 | 2026-12-24 | [The header's Download opened another page](2026-12-24-download-went-to-a-page.md) | 59 of 132 phone visits that tapped it never reached a store; it now takes the page's own badge link. Read the taps that are not conversions. |
