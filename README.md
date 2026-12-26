@@ -140,8 +140,9 @@ between `<!--partial:NAME-->` markers, so a change to a partial needs a rebuild:
 | `node --test scripts/` | The unit tests, including the two audits above |
 
 `banks/` and `features/` come from `pnpm site:banks` in the app repo (`--out <this dir>` writes
-into another checkout). The `site-checks` workflow runs the audits on every push and pull request;
-`publish` dates the pages in `lastmod.json` and deploys GitHub Pages from `main`.
+into another checkout). The `site-checks` workflow runs the audits on every pull request, and
+`publish` runs them on every push, dates the pages in `lastmod.json` and deploys GitHub Pages.
+`publish-site` and `portfolio-hook` are shared: rafiq-, nafis- and hadeed-privacy call them.
 
 When the app changes, the policy changes in the same session as the feature, not later:
 

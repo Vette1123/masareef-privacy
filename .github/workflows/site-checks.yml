@@ -1,11 +1,10 @@
 # The SEO and internal-link audits over every built page. Both are plain Node (no install) and
-# exit 1 on any finding, so a page with no title or a dead internal link fails the push or PR.
+# exit 1 on any finding, so a page with no title or a dead internal link fails the publish or PR.
 name: Site checks
 on:
-  push:
-    branches: [main]
   pull_request:
-  # publish.yml calls this as its first job, so nothing publishes past a failing audit.
+  # publish.yml calls this as its first job: a push is audited there, once, and nothing publishes
+  # past a failing audit. A `push` trigger here runs every audit twice.
   workflow_call:
 permissions:
   contents: read

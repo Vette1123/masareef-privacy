@@ -1,0 +1,27 @@
+# mohamedgado.com copies the app sites' pages into its own build (portfolio-v1
+# scripts/copy-apps.mjs), so a push to one must rebuild it. Fires the Cloudflare Workers Builds
+# deploy hook. Called by deploy-portfolio.yml in each app site, which skips pushes that change
+# nothing the portfolio copies. The 120 s sleep is a debounce: in a burst of pushes every run
+# waits, and only the last one fires. The others end green: cancelling them put a red X on good commits.
+name: Rebuild mohamedgado.com
+on:
+  workflow_call:
+    secrets:
+      CF_DEPLOY_HOOK:
+        required: true
+jobs:
+  hook:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Debounce, then fire the deploy hook
+        env:
+          CF_DEPLOY_HOOK: ${{ secrets.CF_DEPLOY_HOOK }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          sleep 120
+          newest=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy-portfolio.yml/runs?per_page=1" -q '.workflow_runs[0].id')
+          if [ "$newest" -gt "$GITHUB_RUN_ID" ]; then echo "::notice::a newer push fires the hook"; exit 0; fi
+          curl -fsS -X POST "$CF_DEPLOY_HOOK"
+          echo "deploy hook fired"

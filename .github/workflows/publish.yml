@@ -1,12 +1,4 @@
-# Dates every page in lastmod.json from its last content change (.github/actions/lastmod), then publishes GitHub Pages ONCE.
-# mohamedgado.com's sitemap proxies these pages and dates each one from this file, one
-# fetch per site. It used to ask the GitHub API once per page, and past 60 pages an hour
-# the unauthenticated limit made the sitemap fall back to the project's date.
-#
-# Pages is published from here (build_type: workflow), not from the branch: the branch
-# build raced the dates commit pushed seconds later, GitHub cancelled the first build, and
-# every push left a red X on its commit. A push made with GITHUB_TOKEN starts no workflows,
-# so this cannot loop.
+# Audits, then publishes this site. How a site is published: publish-site.yml.
 name: Publish
 on:
   push:
@@ -21,55 +13,9 @@ concurrency:
   group: publish
   cancel-in-progress: false
 jobs:
-  # The same audits the push and PR run; a failure here stops the publish.
+  # The same audits a PR runs; a failure here stops the publish.
   checks:
     uses: ./.github/workflows/site-checks.yml
-  build:
+  site:
     needs: checks
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: main
-          fetch-depth: 0
-      - name: Date every page from its last content change
-        uses: ./.github/actions/lastmod
-      - name: Commit the dates
-        run: |
-          set -eu
-          git add lastmod.json .github/lastmod-hash.json
-          if git diff --cached --quiet; then echo "lastmod.json unchanged"; exit 0; fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'chore: date pages in lastmod.json'
-          git push || { git pull --rebase && git push; }
-      # Tracked files only, and none of the dot folders, as the branch build served.
-      - name: Collect the site
-        run: |
-          set -eu
-          mkdir "$RUNNER_TEMP/site"
-          git archive HEAD | tar -x -C "$RUNNER_TEMP/site"
-          rm -rf "$RUNNER_TEMP/site/.claude" "$RUNNER_TEMP/site/.github"
-          test -s "$RUNNER_TEMP/site/index.html" && test -s "$RUNNER_TEMP/site/lastmod.json"
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: ${{ runner.temp }}/site
-  # Its own job: the artifact list lags an upload by seconds, and a deploy in the same job
-  # found none (the first run). A second try covers the rest of that lag.
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    environment:
-      name: github-pages
-      url: ${{ steps.first.outputs.page_url || steps.again.outputs.page_url }}
-    steps:
-      - id: first
-        uses: actions/deploy-pages@v5
-        continue-on-error: true
-      - if: steps.first.outcome == 'failure'
-        run: sleep 20
-      - id: again
-        if: steps.first.outcome == 'failure'
-        uses: actions/deploy-pages@v5
+    uses: ./.github/workflows/publish-site.yml
