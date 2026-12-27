@@ -4,6 +4,7 @@ One file per unit of work: `YYYY-MM-DD-slug.md`, sections What / Mistakes / What
 
 | Date | Lesson | The one thing |
 |---|---|---|
+| 2026-12-27 | [Arabic bank names, and the download page](2026-12-27-arabic-bank-names-and-the-download-page.md) | After `pnpm site:banks`, run `node scripts/build-go.mjs`: `/go-ar` quotes the bank names from their pages. |
 | 2026-12-27 | [A policy paragraph in one language](2026-12-27-policy-paragraph-in-one-language.md) | A policy edit goes in both halves; the test now counts the blocks of each. |
 | 2026-12-27 | [Certificate and salary calculators](2026-12-27-certificate-and-salary-calculators.md) | Stage only the generated pages that are true for the released app. |
 | 2026-12-26 | [The fees page names the pair](2026-12-26-fees-page-names-the-pair.md) | Between app releases, publish only pages whose facts are in the released app. |
