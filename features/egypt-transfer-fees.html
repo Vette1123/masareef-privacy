@@ -162,9 +162,9 @@
       </div>
 
       <section class="sec">
-        <link rel="stylesheet" href="../go-img/bank.1ddd2f53e1.css" />
+        <link rel="stylesheet" href="../go-img/bank.89a0d07b29.css" />
         <h2>احسب رسوم تحويلك</h2>
-        <form class="fees">
+        <form class="calc">
           <fieldset><legend>ماذا تريد أن تفعل؟</legend>
             <div class="opts"><label><input type="radio" name="kind-ar" value="other" checked />إلى محفظة أخرى</label><label><input type="radio" name="kind-ar" value="same" />داخل المحفظة نفسها</label><label><input type="radio" name="kind-ar" value="cash" />سحب من ماكينة</label></div>
           </fieldset>
@@ -176,8 +176,21 @@
         </form>
         <script>
           (function () {
-            var form = document.currentScript.previousElementSibling, lang = "ar", w = {"egp":"ج.م","free":"مجانًا","best":"الأقل رسومًا","total":"يُخصم منك","over":"فوق الحد المعلن","old":"من صفحة قديمة للشركة","none":"اكتب مبلغًا لترى الرسوم.","sum":"الأقل رسومًا:"}, P = [{"key":"instapay","ar":"إنستاباي","en":"InstaPay","limit":70000,"same":{"pct":0.1,"min":0.5,"max":20},"other":{"pct":0.1,"min":0.5,"max":20}},{"key":"vodafone-cash","ar":"فودافون كاش","en":"Vodafone Cash","limit":60000,"free":1999.99,"same":{"fixed":1},"other":{"pct":0.5,"min":1,"max":15},"cash":{"pct":1,"min":3}},{"key":"etisalat-cash","ar":"اتصالات كاش ⁦(e&)⁩","en":"Etisalat Cash (e&)","limit":30000,"free":2000,"old":true,"same":{"fixed":1},"other":{"pct":0.5,"min":1,"max":15},"cash":{"pct":1,"min":1}},{"key":"orange-cash","ar":"أورنج كاش","en":"Orange Cash","limit":60000,"free":2000,"same":{"fixed":1},"other":{"pct":0.5,"max":15},"cash":{"pct":1,"min":3}},{"key":"we-pay","ar":"WE Pay","en":"WE Pay","limit":60000,"free":2000,"same":{"fixed":1},"other":{"pct":0.5,"min":1,"max":15},"cash":{"pct":1,"min":5}}], wait;
-            var compare = function compareFees(providers, kind, amount, first) {
+            var form = document.currentScript.previousElementSibling, wait;
+            var money = function money(n, lang, unit) {
+  const s = n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  if (lang !== "ar") return (unit ? unit + " " : "") + s;
+  return s.replace(/,/g, "٬").replace(/\./g, "٫").replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]) + (unit ? " " + unit : "");
+}, big = function big(n, lang, unit) {
+  const s = money(n, lang, unit);
+  return "<strong" + (s.length > 13 ? ' class="long"' : "") + ">" + s + "</strong>";
+}, read = function readAmount(s) {
+  s = s.replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/٫/g, ".").replace(/[٬\s]/g, "").replace(/،/g, ",");
+  if (/^\d+,\d{1,2}$/.test(s)) s = s.replace(",", ".");
+  else if (/^\d{1,3}(,\d{3})+(\.\d*)?$/.test(s)) s = s.replace(/,/g, "");
+  return /^\d*\.?\d*$/.test(s) ? parseFloat(s) || 0 : 0;
+};
+            var lang = "ar", w = {"egp":"ج.م","free":"مجانًا","best":"الأقل رسومًا","total":"يُخصم منك","over":"فوق الحد المعلن","old":"من صفحة قديمة للشركة","none":"اكتب مبلغًا لترى الرسوم.","sum":"الأقل رسومًا:"}, P = [{"key":"instapay","ar":"إنستاباي","en":"InstaPay","limit":70000,"same":{"pct":0.1,"min":0.5,"max":20},"other":{"pct":0.1,"min":0.5,"max":20}},{"key":"vodafone-cash","ar":"فودافون كاش","en":"Vodafone Cash","limit":60000,"free":1999.99,"same":{"fixed":1},"other":{"pct":0.5,"min":1,"max":15},"cash":{"pct":1,"min":3}},{"key":"etisalat-cash","ar":"اتصالات كاش ⁦(e&)⁩","en":"Etisalat Cash (e&)","limit":30000,"free":2000,"old":true,"same":{"fixed":1},"other":{"pct":0.5,"min":1,"max":15},"cash":{"pct":1,"min":1}},{"key":"orange-cash","ar":"أورنج كاش","en":"Orange Cash","limit":60000,"free":2000,"same":{"fixed":1},"other":{"pct":0.5,"max":15},"cash":{"pct":1,"min":3}},{"key":"we-pay","ar":"WE Pay","en":"WE Pay","limit":60000,"free":2000,"same":{"fixed":1},"other":{"pct":0.5,"min":1,"max":15},"cash":{"pct":1,"min":5}}], compare = function compareFees(providers, kind, amount, first) {
   if (!(amount > 0)) return [];
   return providers.filter((p) => p[kind]).map((p) => {
     const r = p[kind];
@@ -187,36 +200,27 @@
     return { p, fee, total: Math.round((amount + fee) * 100) / 100, over: amount > p.limit };
   }).sort((a, b) => a.over - b.over || a.fee - b.fee);
 }, rows = function feeRows(rows, lang, w) {
-  const show = (n) => {
-    const s = n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
-    return lang === "ar" ? s.replace(/,/g, "٬").replace(/\./g, "٫").replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]) : s;
-  };
-  const money = (n) => (lang === "ar" ? show(n) + " " + w.egp : w.egp + " " + show(n));
   if (!rows.length) return '<li class="none">' + w.none + "</li>";
   const low = rows[0].over ? -1 : rows[0].fee;
   return rows.map(({ p, fee, total, over }) => {
     const best = fee === low && !over;
     const tags = [best && "<em>" + w.best + "</em>", over && w.over, p.old && w.old].filter(Boolean).join(" · ");
-    return "<li" + (best ? ' class="low"' : "") + "><b>" + p[lang].replace("&", "&amp;") + "</b><strong>" + (fee ? money(fee) : w.free) + "</strong><span>" + tags + "</span><span>" + w.total + " " + money(total) + "</span></li>";
+    return "<li" + (best ? ' class="low"' : "") + "><b>" + p[lang].replace("&", "&amp;") + "</b><strong>" + (fee ? money(fee, lang, w.egp) : w.free) + "</strong><span>" + tags + "</span><span>" + w.total + " " + money(total, lang, w.egp) + "</span></li>";
   }).join("");
-}, read = function readAmount(s) {
-  s = s.replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/٫/g, ".").replace(/[٬\s]/g, "").replace(/،/g, ",");
-  if (/^\d+,\d{1,2}$/.test(s)) s = s.replace(",", ".");
-  else if (/^\d{1,3}(,\d{3})+(\.\d*)?$/.test(s)) s = s.replace(/,/g, "");
-  return /^\d*\.?\d*$/.test(s) ? parseFloat(s) || 0 : 0;
 };
             var amount = form.querySelector(".amt input"), first = form.querySelector(".first input");
             function draw() {
-              var kind = form.querySelector(".opts :checked").value, list = compare(P, kind, read(amount.value), first.checked);
+              var kind = form.querySelector(".opts :checked").value;
               first.parentNode.style.visibility = kind === "cash" ? "hidden" : "";
-              form.querySelector("ul").innerHTML = rows(list, lang, w);
-              clearTimeout(wait);
-              wait = setTimeout(function () {
-                var top = form.querySelector("li.low");
-                form.querySelector(".sr").textContent = top ? w.sum + " " + top.children[0].textContent + ", " + top.children[1].textContent : "";
-              }, 700);
+              form.querySelector("ul").innerHTML = rows(compare(P, kind, read(amount.value), first.checked), lang, w);
+              var top = form.querySelector("li.low");
+              return top ? w.sum + " " + top.children[0].textContent + ", " + top.children[1].textContent : "";
             }
-            form.addEventListener("input", draw);
+            form.addEventListener("input", function () {
+              var said = draw();
+              clearTimeout(wait);
+              wait = setTimeout(function () { form.querySelector(".sr").textContent = said; }, 700);
+            });
             form.addEventListener("submit", function (e) { e.preventDefault(); });
           })();
         </script>
@@ -302,6 +306,7 @@
           <li><a href="https://www.mohamedgado.com/projects/masareef/features/auto-log-bank-sms">تسجيل المصاريف تلقائيًا من رسائل البنك</a></li>
           <li><a href="https://www.mohamedgado.com/projects/masareef/features/monthly-budget">تطبيق ميزانية شهرية مجاني</a></li>
           <li><a href="https://www.mohamedgado.com/projects/masareef/features/split-expenses">تقسيم المصاريف مع الأصدقاء</a></li>
+          <li><a href="https://www.mohamedgado.com/projects/masareef/features/egypt-certificate-calculator">حاسبة فوائد الشهادات</a></li>
           <li><a class="all" href="https://www.mohamedgado.com/projects/masareef/banks">هل يعمل مصاريف مع بنكك؟</a></li>
         </ul>
       </section>
