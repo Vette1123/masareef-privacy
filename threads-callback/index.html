@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Threads authorisation — Masareef</title>
+    <title>Threads and Facebook authorisation — Masareef</title>
     <meta name="robots" content="noindex, nofollow" />
     <!-- WHY THIS PAGE EXISTS.
-         Threads' OAuth insists on an HTTPS redirect URI and hands the authorisation code
+         Threads and Facebook insist on an HTTPS redirect URI and hand the authorisation code
          back in the address bar. Nothing has to receive it — but something has to HOLD it
          long enough to be read, and this site's 404.html carries a meta-refresh to the
          policy so that an old or mistyped link never dead-ends (Play requires the privacy
@@ -19,7 +19,10 @@
 
          Registered at: Threads app 929287849795619 -> Access the Threads API -> Settings
                         -> Redirect Callback URLs
-         Consumed by:   POSTKIT_REDIRECT_URL='<the whole address>' pnpm post:auth threads -->
+                        and, since 28 Dec 2026, Meta app 1603607041264321 -> Facebook Login
+                        for Business -> Settings -> Valid OAuth Redirect URIs
+         Consumed by:   POSTKIT_REDIRECT_URL='<the whole address>' pnpm post:auth threads
+                        (or `pnpm post:auth meta` for the Facebook Page and Instagram) -->
     <style>
       :root {
         --bg: #f8fafc;
@@ -99,7 +102,7 @@
   </head>
   <body>
     <main id="main">
-      <h1>Threads authorisation</h1>
+      <h1>Threads and Facebook authorisation</h1>
       <p class="sub">Copy the whole address below and paste it into the terminal that asked for it.</p>
 
       <div class="card">
@@ -118,7 +121,8 @@
         <ol>
           <li>The code is single-use and expires quickly — use it now, or authorise again.</li>
           <li>Nothing on this page is sent, logged or stored. It is read from the address bar and printed.</li>
-          <li>A Threads token lasts about 60 days, so you will land here again.</li>
+          <li>Signing in to Facebook? Run <code>pnpm post:auth meta</code> with the same address instead of <code>threads</code>.</li>
+          <li>A Threads token lasts about 60 days, so you will land here again. The Facebook Page token does not expire.</li>
         </ol>
       </div>
     </main>
@@ -145,8 +149,8 @@
           urlEl.className = "url bad";
           urlEl.textContent =
             "No ?code= in this address. You reached this page directly rather than " +
-            "through the Threads consent screen.";
-          cmdEl.textContent = "Run: pnpm post:auth threads — and follow the link it prints.";
+            "through a consent screen.";
+          cmdEl.textContent = "Run: pnpm post:auth threads (or meta), and follow the link it prints.";
           btn.disabled = true;
           btn.textContent = "Nothing to copy";
           return;
