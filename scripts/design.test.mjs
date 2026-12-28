@@ -47,3 +47,20 @@ test('a FAQ row turns its + inside a small clipped square that never stretches',
   const inset = Number(after.match(/margin-inline-end:\s*(\d+)px/)?.[1]);
   assert.ok(size && inset >= (size * Math.SQRT2 - size) / 2, `a ${size}px box turned 45deg needs ${((size * Math.SQRT2 - size) / 2).toFixed(1)}px inset, has ${inset}`);
 });
+
+// 28 Dec 2026: above 700 Windows picks Segoe UI Black, which has no Arabic, and every Arabic headline
+// was drawn in Times New Roman.
+test('no Arabic rule asks for a weight Windows has no Arabic font for', () => {
+  const template = readFileSync(new URL('../go.template.html', import.meta.url), 'utf8');
+  for (const css of [theme, doc, template]) {
+    for (const [line, weight] of css.matchAll(/^.*lang="ar"[^{\n]*\{[^}\n]*font-weight: (\d+).*$/gm)) assert.ok(Number(weight) <= 700, line.trim());
+  }
+  assert.match(rule(theme, 'html[lang="ar"] .title, [lang="ar"] .title'), /font-weight: 700/);
+  assert.match(rule(template, 'html[lang="ar"] .big'), /font-weight: 700/);
+});
+
+// Letter spacing pulls joined Arabic letters apart. It reached the footer headings, table headers
+// and install facts through rules written for English.
+test('letter spacing never reaches Arabic text', () => {
+  assert.match(theme, /^\[lang="ar"\], \[lang="ar"\] \* \{ letter-spacing: 0 !important; \}$/m);
+});

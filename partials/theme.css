@@ -38,6 +38,8 @@ body {
   font: 16px/1.6 var(--ui); -webkit-font-smoothing: antialiased;
 }
 html[lang="ar"] body, [lang="ar"] { font-family: var(--arabic); }
+/* Joined letters: spacing written for English must never pull them apart. */
+[lang="ar"], [lang="ar"] * { letter-spacing: 0 !important; }
 ::selection { background: color-mix(in srgb, var(--teal) 30%, transparent); color: var(--ink); }
 /* The page's light: a fixed aurora behind everything. Static and fixed, so it is painted
    once and scrolling repaints nothing. */
@@ -158,7 +160,7 @@ html:not([lang="ar"]) #btn-en, html[lang="ar"] #btn-ar { background: var(--teal)
 .head .crumbs { margin-bottom: 22px; }
 .title { font-family: var(--display); font-size: clamp(36px, 5.4vw, 72px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 850; max-width: 18ch; }
 .title span { color: var(--faint); }
-html[lang="ar"] .title, [lang="ar"] .title { font-family: var(--arabic); line-height: 1.25; letter-spacing: 0; font-weight: 800; }
+html[lang="ar"] .title, [lang="ar"] .title { font-family: var(--arabic); line-height: 1.25; letter-spacing: 0; font-weight: 700; }
 .lede { font-size: clamp(17px, 1.6vw, 19px); color: var(--soft); max-width: 56ch; margin-top: 20px; }
 .head .badges { margin-top: 28px; }
 .meta { margin-top: 18px; font-size: 14px; color: var(--faint); }
