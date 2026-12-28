@@ -162,7 +162,7 @@
       </div>
 
       <section class="sec">
-        <link rel="stylesheet" href="../../go-img/bank.5f454dd73f.css" />
+        <link rel="stylesheet" href="../../go-img/bank.18f630ddba.css" />
         <h2>Work out your award</h2>
         <form class="calc">
           <label class="lab" for="eos-sa-wage-en">Last monthly wage, with allowances</label>
@@ -189,12 +189,17 @@
   else if (/^\d{1,3}(,\d{3})+(\.\d*)?$/.test(s)) s = s.replace(/,/g, "");
   return /^\d*\.?\d*$/.test(s) ? parseFloat(s) || 0 : 0;
 };
-            var lang = "en", w = {"unit":"SAR","none":"Enter your wage and your length of service to see the award.","due":{"2":"You are due a third of the award","4":"You are due two thirds of the award","6":"You are due the full award"},"short":"Resigning before two full years earns no award.","early":"For the first 5 years","late":"For the years after","full":"Had you not resigned"}, rule = {"first":15,"month":30,"from":0,"resign":[[720,2],[1801,4],[3600,6]]}, sum = function endOfService(rule, wage, days, resigned) {
+            var lang = "en", w = {"unit":"SAR","none":"Enter your wage and your length of service to see the award.","due":{"2":"You are due a third of the award","4":"You are due two thirds of the award","6":"You are due the full award"},"short":"Resigning before two full years earns no award.","early":"For the first 5 years","late":"For the years after","full":"Had you not resigned"}, rule = {"first":15,"month":30,"from":0,"resign":[[720,2],[1801,4],[3600,6]]}, sum = function endOfService(rule, wage, days, resigned, today) {
   const minor = Math.pow(10, rule.places || 2);
   const pay = Math.round(wage * minor);
   if (!(pay > 0 && days > 0)) return null;
-  const first = rule.flat ? days : Math.min(days, 1800);
-  const early = days < rule.from ? 0 : (pay * rule.first * first) / (360 * rule.month);
+  const since = rule.since;
+  const past = since ? (today[0] - since[0]) * 360 + (today[1] - since[1]) * 30 + today[2] - since[2] : 0;
+  const old = since ? Math.max(0, days - past) : days;
+  const low = rule.flat ? days : Math.min(old, rule.span || 1800);
+  // The first figure is the low rate, or everything the law before `since` gives. The second is the rest.
+  const first = since ? old : low;
+  const early = days < rule.from ? 0 : (pay * rule.first * low) / (360 * rule.month) + (pay * (first - low)) / 360;
   const late = (pay * (days - first)) / 360;
   const capped = !!rule.cap && early + late > pay * rule.cap;
   const full = capped && rule.cut ? pay * rule.cap : early + late;
@@ -210,8 +215,8 @@
   const say = (text) => '<li class="none">' + text + "</li>";
   if (!r) return say(w.none);
   const row = (label, n, lead) => "<li" + (lead ? ' class="lead"' : "") + "><b>" + label + "</b>" + big(n, lang, w.unit, w.places) + "</li>";
-  const out = [r.due ? row(w.due[r.share], r.due, true) : say(w.short)];
-  if (r.late) out.push(row(w.early, r.early), row(w.late, r.late));
+  const out = [r.due ? row(w.due[r.share], r.due, true) : say(w.short || w.none)];
+  if (r.early && r.late) out.push(row(w.early, r.early), row(w.late, r.late));
   if (r.share < 6) out.push(row(w.full, r.full));
   if (r.capped) out.push(say(w.cap));
   return out.join("");
@@ -224,8 +229,8 @@
                 return n;
               });
               wage.setAttribute("aria-invalid", !!wage.value.trim() && !read(wage.value));
-              var left = form.querySelector(".why :checked");
-              var result = sum(rule, read(wage.value), parts[0] * 360 + parts[1] * 30 + parts[2], !!left && left.value === "1");
+              var left = form.querySelector(".why :checked"), now = new Date();
+              var result = sum(rule, read(wage.value), parts[0] * 360 + parts[1] * 30 + parts[2], !!left && left.value === "1", [now.getFullYear(), now.getMonth() + 1, now.getDate()]);
               form.querySelector("ul").innerHTML = rows(result, lang, w);
               var line = form.querySelector("ul li"), amount = line.querySelector("strong");
               return amount ? line.querySelector("b").textContent + " " + amount.textContent : line.textContent;
@@ -321,11 +326,11 @@
         <h2>Read next</h2>
         <ul class="chips">
           <li><a href="https://www.mohamedgado.com/projects/masareef/features/en/uae-gratuity-calculator">UAE gratuity calculator</a></li>
+          <li><a href="https://www.mohamedgado.com/projects/masareef/features/en/bahrain-indemnity-calculator">Bahrain indemnity calculator</a></li>
+          <li><a href="https://www.mohamedgado.com/projects/masareef/features/en/saudi-net-salary-calculator">Saudi net salary calculator</a></li>
           <li><a href="https://www.mohamedgado.com/projects/masareef/features/en/salary-split-calculator">Salary split calculator</a></li>
           <li><a href="https://www.mohamedgado.com/projects/masareef/features/en/savings-goals">Savings goal tracker</a></li>
           <li><a href="https://www.mohamedgado.com/projects/masareef/features/en/monthly-budget">Free monthly budget app</a></li>
-          <li><a href="https://www.mohamedgado.com/projects/masareef/features/en/free-expense-tracker">Free expense tracker</a></li>
-          <li><a href="https://www.mohamedgado.com/projects/masareef/features/en/saudi-net-salary-calculator">Saudi net salary calculator</a></li>
           <li><a class="all" href="https://www.mohamedgado.com/projects/masareef/banks/en">Does Masareef work with your bank?</a></li>
         </ul>
       </section>

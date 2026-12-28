@@ -162,7 +162,7 @@
       </div>
 
       <section class="sec">
-        <link rel="stylesheet" href="../go-img/bank.5f454dd73f.css" />
+        <link rel="stylesheet" href="../go-img/bank.18f630ddba.css" />
         <h2>احسب مكافأتك</h2>
         <form class="calc">
           <label class="lab" for="eos-kw-wage-ar">آخر أجر شهري، بالبدلات الدورية</label>
@@ -189,12 +189,17 @@
   else if (/^\d{1,3}(,\d{3})+(\.\d*)?$/.test(s)) s = s.replace(/,/g, "");
   return /^\d*\.?\d*$/.test(s) ? parseFloat(s) || 0 : 0;
 };
-            var lang = "ar", w = {"unit":"د.ك","none":"اكتب أجرك ومدة خدمتك لترى المكافأة.","due":{"3":"تستحق نصف المكافأة","4":"تستحق ثلثي المكافأة","6":"تستحق المكافأة كاملة"},"short":"الاستقالة قبل إكمال ٣ سنوات لا مكافأة لها.","early":"عن أول ٥ سنوات","late":"عن السنوات التالية","full":"لو لم تستقل","cap":"بلغت المكافأة حدها الأقصى في القانون، وهو أجر سنة ونصف، فلا تزيد عنه.","places":3}, rule = {"first":15,"month":26,"from":0,"resign":[[1080,3],[1800,4],[3600,6]],"cap":18,"cut":true,"places":3}, sum = function endOfService(rule, wage, days, resigned) {
+            var lang = "ar", w = {"unit":"د.ك","none":"اكتب أجرك ومدة خدمتك لترى المكافأة.","due":{"3":"تستحق نصف المكافأة","4":"تستحق ثلثي المكافأة","6":"تستحق المكافأة كاملة"},"short":"الاستقالة قبل إكمال ٣ سنوات لا مكافأة لها.","early":"عن أول ٥ سنوات","late":"عن السنوات التالية","full":"لو لم تستقل","cap":"بلغت المكافأة حدها الأقصى في القانون، وهو أجر سنة ونصف، فلا تزيد عنه.","places":3}, rule = {"first":15,"month":26,"from":0,"resign":[[1080,3],[1800,4],[3600,6]],"cap":18,"cut":true,"places":3}, sum = function endOfService(rule, wage, days, resigned, today) {
   const minor = Math.pow(10, rule.places || 2);
   const pay = Math.round(wage * minor);
   if (!(pay > 0 && days > 0)) return null;
-  const first = rule.flat ? days : Math.min(days, 1800);
-  const early = days < rule.from ? 0 : (pay * rule.first * first) / (360 * rule.month);
+  const since = rule.since;
+  const past = since ? (today[0] - since[0]) * 360 + (today[1] - since[1]) * 30 + today[2] - since[2] : 0;
+  const old = since ? Math.max(0, days - past) : days;
+  const low = rule.flat ? days : Math.min(old, rule.span || 1800);
+  // The first figure is the low rate, or everything the law before `since` gives. The second is the rest.
+  const first = since ? old : low;
+  const early = days < rule.from ? 0 : (pay * rule.first * low) / (360 * rule.month) + (pay * (first - low)) / 360;
   const late = (pay * (days - first)) / 360;
   const capped = !!rule.cap && early + late > pay * rule.cap;
   const full = capped && rule.cut ? pay * rule.cap : early + late;
@@ -210,8 +215,8 @@
   const say = (text) => '<li class="none">' + text + "</li>";
   if (!r) return say(w.none);
   const row = (label, n, lead) => "<li" + (lead ? ' class="lead"' : "") + "><b>" + label + "</b>" + big(n, lang, w.unit, w.places) + "</li>";
-  const out = [r.due ? row(w.due[r.share], r.due, true) : say(w.short)];
-  if (r.late) out.push(row(w.early, r.early), row(w.late, r.late));
+  const out = [r.due ? row(w.due[r.share], r.due, true) : say(w.short || w.none)];
+  if (r.early && r.late) out.push(row(w.early, r.early), row(w.late, r.late));
   if (r.share < 6) out.push(row(w.full, r.full));
   if (r.capped) out.push(say(w.cap));
   return out.join("");
@@ -224,8 +229,8 @@
                 return n;
               });
               wage.setAttribute("aria-invalid", !!wage.value.trim() && !read(wage.value));
-              var left = form.querySelector(".why :checked");
-              var result = sum(rule, read(wage.value), parts[0] * 360 + parts[1] * 30 + parts[2], !!left && left.value === "1");
+              var left = form.querySelector(".why :checked"), now = new Date();
+              var result = sum(rule, read(wage.value), parts[0] * 360 + parts[1] * 30 + parts[2], !!left && left.value === "1", [now.getFullYear(), now.getMonth() + 1, now.getDate()]);
               form.querySelector("ul").innerHTML = rows(result, lang, w);
               var line = form.querySelector("ul li"), amount = line.querySelector("strong");
               return amount ? line.querySelector("b").textContent + " " + amount.textContent : line.textContent;
@@ -297,7 +302,7 @@
 
       <section class="sec">
         <h2>من لا تشمله هذه الحاسبة؟</h2>
-        <p>هي لمن يقبض أجره بالشهر. من يقبض باليوم أو الأسبوع أو الساعة أو القطعة له ١٠ أيام عن كل سنة من أول ٥ سنوات ثم ١٥ يومًا، بحد أقصى أجر سنة. والعمالة المنزلية لها قواعد أخرى. وإن كنت كويتيًا مشمولًا بالتأمينات الاجتماعية فقد عدّل القانونان ٨٥ لسنة ٢٠١٧ و١٧ لسنة ٢٠١٨ الفقرة الأخيرة من المادة ٥١، فاسأل الهيئة كيف تُحسب مكافأتك. ولا تحسب الحاسبة راتب الشهر الأخير ولا رصيد الإجازات ولا بدل الإخطار، ولا تطرح ما عليك من دين أو قرض لصاحب العمل.</p>
+        <p>هي لمن يقبض أجره بالشهر. من يقبض باليوم أو الأسبوع أو الساعة أو القطعة له ١٠ أيام عن كل سنة من أول ٥ سنوات ثم ١٥ يومًا، بحد أقصى أجر سنة. والعمالة المنزلية لها قواعد أخرى. ولا تحسب الحاسبة راتب الشهر الأخير ولا رصيد الإجازات ولا بدل الإخطار، ولا تطرح ما عليك من دين أو قرض لصاحب العمل.</p>
       </section>
 
       <section class="sec">
@@ -315,6 +320,7 @@
           <details><summary>هل يمكن أن تضيع المكافأة كلها؟</summary><p>نعم، في ثلاث حالات تذكرها المادة ٤١: خطأ من العامل سبّب خسارة جسيمة، أو حصوله على العمل بالغش، أو إفشاؤه أسرار المنشأة بما يضرها. وله أن يطعن في قرار الفصل.</p></details>
           <details><summary>ما أقصى مكافأة لمن يقبض بالشهر؟</summary><p>أجر سنة ونصف. لأجر ١٠٠٠ دينار يكون الحد ١٨ ألف دينار، وتبلغه بعد ٢٠ سنة وشهرين تقريبًا.</p></details>
           <details><summary>هل أستحق شيئًا إن أنهى صاحب العمل عقدي قبل سنة؟</summary><p>نعم. لا تشترط المادة ٥١ سنة كاملة، وكسور السنة تُحسب بنسبتها. وتشمل المكافأة حتى فترة التجربة إن أنهاها صاحب العمل (المادة ٣٢).</p></details>
+          <details><summary>أنا كويتي وتشملني التأمينات الاجتماعية، فهل تنقص مكافأتي؟</summary><p>لا. لك المكافأة كاملة كما تظهر هنا، ولا يجوز لصاحب العمل أن يخصم منها ما دفعه في تأميناتك. نص على ذلك القانون ٨٥ لسنة ٢٠١٧، ثم جعله القانون ١٧ لسنة ٢٠١٨ ساريًا من تاريخ العمل بقانون العمل في ٢٠١٠.</p></details>
         </div>
       </section>
 
@@ -324,9 +330,9 @@
           <li><a href="https://www.mohamedgado.com/projects/masareef/features/uae-gratuity-calculator">حاسبة نهاية الخدمة في الإمارات</a></li>
           <li><a href="https://www.mohamedgado.com/projects/masareef/features/saudi-end-of-service-calculator">حاسبة نهاية الخدمة في السعودية</a></li>
           <li><a href="https://www.mohamedgado.com/projects/masareef/features/qatar-gratuity-calculator">حاسبة نهاية الخدمة في قطر</a></li>
+          <li><a href="https://www.mohamedgado.com/projects/masareef/features/bahrain-indemnity-calculator">حاسبة نهاية الخدمة في البحرين</a></li>
           <li><a href="https://www.mohamedgado.com/projects/masareef/features/salary-split-calculator">حاسبة تقسيم الراتب</a></li>
           <li><a href="https://www.mohamedgado.com/projects/masareef/features/savings-goals">تطبيق ادخار وأهداف مالية</a></li>
-          <li><a href="https://www.mohamedgado.com/projects/masareef/features/monthly-budget">تطبيق ميزانية شهرية مجاني</a></li>
           <li><a class="all" href="https://www.mohamedgado.com/projects/masareef/banks">هل يعمل مصاريف مع بنكك؟</a></li>
         </ul>
       </section>
