@@ -105,6 +105,13 @@ test('no built page shows a double-escaped entity', async () => {
   for (const f of files) assert.doesNotMatch(readFileSync(new URL(f, root), 'utf8'), /&amp;amp;|&amp;quot;|&amp;lt;/, f);
 });
 
+// 28 Dec: "Télécharger, Banques, Confidentialité" is wider than a 320px phone; the last link ran off the screen.
+test('theme: the header links get smaller on the narrowest phones, after the rule that sets their size', () => {
+  const theme = readFileSync(new URL('../partials/theme.css', import.meta.url), 'utf8');
+  const narrow = theme.indexOf('@media (max-width: 360px) { .topnav a { padding-inline: 8px; font-size: 13px; } }');
+  assert.ok(narrow > theme.indexOf('.topnav a { display: inline-flex'), 'no rule for 360px and under, or it comes too early to win');
+});
+
 // 6 Nov: footer links, the top nav and the brand were 36-40px tall: under the 44px a thumb needs.
 test('theme: on a phone every nav, footer and brand link is a 44px target', async () => {
   const { readFileSync } = await import('node:fs');
@@ -114,6 +121,8 @@ test('theme: on a phone every nav, footer and brand link is a 44px target', asyn
   const m = theme.slice(at, at + 700);
   for (const sel of [".sitefoot li a", ".topnav a", ".brand", ".switch button"]) assert.ok(m.includes(sel), `${sel} missing from the tap-target block`);
   assert.match(m, /min-height:\s*44px/);
+  // 28 Dec: with no padding, links that wrap to two lines ran together: three legal links read as one paragraph.
+  assert.match(m, /\.sitefoot li a \{[^}]*padding-block: 11px/);
 });
 
 // 6 Nov: at 390px the doc pages' brand ("Masareef مصاريف") pushed the language pills and theme
