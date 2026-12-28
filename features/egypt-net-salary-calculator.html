@@ -174,12 +174,13 @@
         <script>
           (function () {
             var form = document.currentScript.previousElementSibling, wait;
-            var money = function money(n, lang, unit) {
-  const s = n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+            var money = function money(n, lang, unit, places) {
+  places = places || 2;
+  const s = n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? places : 0, maximumFractionDigits: places });
   if (lang !== "ar") return (unit ? unit + " " : "") + s;
   return s.replace(/,/g, "٬").replace(/\./g, "٫").replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]) + (unit ? " " + unit : "");
-}, big = function big(n, lang, unit) {
-  const s = money(n, lang, unit);
+}, big = function big(n, lang, unit, places) {
+  const s = money(n, lang, unit, places);
   return "<strong" + (s.length > 13 ? ' class="long"' : "") + ">" + s + "</strong>";
 }, read = function readAmount(s) {
   s = s.replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/٫/g, ".").replace(/[٬\s]/g, "").replace(/،/g, ",");
