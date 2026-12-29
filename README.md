@@ -33,7 +33,7 @@ items, travel mode, nearby ATMs, and a large set of insights (subscription radar
 duplicate and refund detection, price creep, cash flow, net worth, Wrapped) that are all
 computed on the device.
 
-It requires an account, and the records you keep are synced to our own backend. The
+You can start without signing up (a guest account), and the records you keep are synced to our own backend. The
 notification text auto-track reads, and everything derived from it before you confirm it,
 never leaves the phone.
 

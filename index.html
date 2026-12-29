@@ -67,7 +67,7 @@
         "alternateName": "سياسة الخصوصية لتطبيق مصاريف",
         "url": "https://www.mohamedgado.com/projects/masareef/privacy",
         "inLanguage": ["en", "ar"],
-        "dateModified": "2026-12-27",
+        "dateModified": "2026-12-29",
         "isPartOf": { "@id": "https://www.mohamedgado.com/#website" },
         "about": {
           "@type": "MobileApplication",
@@ -204,7 +204,7 @@
           page explains exactly what it stores, what it sends, and to whom.
         </p>
         <p class="meta">
-          Last updated: <b><time datetime="2026-12-27">27 December 2026</time></b> · Covers app version
+          Last updated: <b><time datetime="2026-12-29">29 December 2026</time></b> · Covers app version
           <b>1.158.0</b> and later · Package <code>com.mohamedgado.masareef</code>
         </p>
         </div>
@@ -213,8 +213,8 @@
           <div class="tile lead panel">
             <h2>The short version</h2>
             <p>
-              Masareef needs an account, so your transactions, wallets, budgets, categories and
-              bills are synced to our own server and stored there. Auto-track reads your notifications
+              Your transactions, wallets, budgets, categories and bills are synced to our own server
+              and stored there, for a guest account too. Auto-track reads your notifications
               on your phone, and their text stays there. No ads, no data selling, no third-party
               advertising, and analytics never receive a single amount, merchant or balance.
             </p>
@@ -307,12 +307,16 @@
 
         <h2 id="en-2">2. Your account</h2>
         <p>
-          Masareef requires an account, so signing in is not optional. You can sign up with an email
-          address and password, or sign in with Google (on iPhone, also Sign in with Apple). Authentication is our own code, running on our backend.
+          You can start without signing up. "Start now" creates a guest account on our server with a random
+          id and a placeholder address, so your records can sync; it holds no email address of yours. You can
+          save that account later, or sign up from the start, with an email address and password or with
+          Google (on iPhone, also Sign in with Apple). We erase a guest account nobody saved: 30 days after it was
+          created if the app never synced with our server, and otherwise once it is 400 days old and no phone is using it.
+          Authentication is our own code, running on our backend.
         </p>
         <p>Stored on our server for your account:</p>
         <ul>
-          <li>Your display name and email address, and whether that email is verified.</li>
+          <li>Your display name and email address, and whether that email is verified (a guest account has no email address of yours).</li>
           <li>
             For an email account, a salted one-way hash. Your phone first turns your password into a
             key and sends us that key, so we never receive the password itself, and we store only a
@@ -382,9 +386,9 @@
 
         <h2 id="en-4">4. What syncs to our server</h2>
         <p>
-          Because the app is account-based, the records you keep are synchronised so your phone, a
-          replacement phone, and a reinstall all see the same data. Sync is automatic and offline
-          first: it runs after sign-in, when the app comes to the foreground, and on a slow
+          The records you keep are synchronised under your account, or your guest account. Once the account is
+          saved, a replacement phone and a reinstall see the same data. Sync is automatic and offline
+          first: it runs after sign-in or Start now, when the app comes to the foreground, and on a slow
           background heartbeat while the app is open. The <b>Cloud sync</b> row in Settings can also
           ask for a pass by hand, and conflicts resolve by last write wins.
         </p>
@@ -1668,7 +1672,7 @@
           التطبيق، وما يرسله، وإلى مَن.
         </p>
         <p class="meta">
-          آخر تحديث: <b><time datetime="2026-12-27">٢٧ ديسمبر ٢٠٢٦</time></b> · تغطي الإصدار
+          آخر تحديث: <b><time datetime="2026-12-29">٢٩ ديسمبر ٢٠٢٦</time></b> · تغطي الإصدار
           <b>1.158.0</b> وما بعده · معرّف الحزمة <code>com.mohamedgado.masareef</code>
         </p>
         </div>
@@ -1677,8 +1681,8 @@
           <div class="tile lead panel">
             <h2>باختصار</h2>
             <p>
-              مصاريف يتطلّب حسابًا، لذلك تُزامَن معاملاتك ومحافظك وميزانياتك وفئاتك وفواتيرك مع
-              خادمنا وتُخزَّن عليه. ويقرأ التتبّع التلقائي إشعاراتك على هاتفك، ويبقى نصّها عليه. لا
+              تُزامَن معاملاتك ومحافظك وميزانياتك وفئاتك وفواتيرك مع خادمنا وتُخزَّن عليه، وكذلك مع
+              حساب الضيف. ويقرأ التتبّع التلقائي إشعاراتك على هاتفك، ويبقى نصّها عليه. لا
               إعلانات، ولا بيع بيانات، ولا أي شبكة إعلانية، وقياسات الاستخدام لا تستلم أي مبلغ أو اسم
               تاجر أو رصيد.
             </p>
@@ -1773,8 +1777,11 @@
 
         <h2 id="ar-2">٢. حسابك</h2>
         <p>
-          مصاريف يتطلّب حسابًا، فتسجيل الدخول ليس اختياريًا. يمكنك التسجيل ببريد إلكتروني وكلمة مرور،
-          أو الدخول بحساب جوجل (وعلى آيفون أيضًا الدخول بحساب Apple). المصادقة كود خاص بنا يعمل على خادمنا.
+          يمكنك البدء بلا تسجيل. زر «ابدأ الآن» ينشئ على خادمنا حساب ضيف بمعرّف عشوائي وعنوان بديل كي تُزامَن سجلاتك،
+          ولا يحمل أي بريد لك. ويمكنك حفظ هذا الحساب لاحقًا، أو التسجيل من البداية، ببريد إلكتروني وكلمة مرور
+          أو بحساب جوجل (وعلى آيفون أيضًا الدخول بحساب Apple). ونمحو حساب الضيف الذي لم يحفظه أحد: بعد ٣٠ يومًا من
+          إنشائه إن لم يتصل التطبيق بخادمنا للمزامنة قط، وإلا فحين يبلغ ٤٠٠ يوم ولا يستخدمه أي هاتف. المصادقة كود خاص بنا
+          يعمل على خادمنا.
         </p>
         <p>ما يُخزَّن على خادمنا لحسابك:</p>
         <ul>
@@ -1844,9 +1851,9 @@
 
         <h2 id="ar-4">٤. ما يُزامَن مع خادمنا</h2>
         <p>
-          لأن التطبيق قائم على حساب، تُزامَن السجلات التي تحتفظ بها كي يرى هاتفك، وهاتفك البديل،
-          وإعادة التثبيت، البيانات نفسها. المزامنة تلقائية وتعمل بمنطق «الجهاز أولًا»: تجري بعد تسجيل
-          الدخول، وعند عودة التطبيق للمقدمة، وعلى نبضة خلفية بطيئة أثناء فتح التطبيق. ويمكن أيضًا طلب
+          تُزامَن السجلات التي تحتفظ بها تحت حسابك أو حساب الضيف. وبعد حفظ الحساب يرى هاتفك البديل
+          وإعادة التثبيت البيانات نفسها. المزامنة تلقائية وتعمل بمنطق «الجهاز أولًا»: تجري بعد تسجيل
+          الدخول أو «ابدأ الآن»، وعند عودة التطبيق للمقدمة، وعلى نبضة خلفية بطيئة أثناء فتح التطبيق. ويمكن أيضًا طلب
           مزامنة يدويًا من صف <b>المزامنة السحابية</b> في الإعدادات، والتعارضات تُحسم بمبدأ «آخر كتابة
           تفوز».
         </p>
@@ -3066,7 +3073,7 @@
           <li><a href="https://www.mohamedgado.com/"><img src="https://www.mohamedgado.com/projects/masareef/go-img/app-mohamedgado.webp" width="40" height="40" alt="" loading="lazy" decoding="async" /><span><b>Mohamed Gado</b><small>Portfolio: apps, case studies and writing</small></span></a></li>
         </ul>
       </nav>
-      <p class="sf-base">© 2026 <a href="https://www.mohamedgado.com/">Mohamed Gado</a> · Free to start · No ads · Works offline once you sign in</p>
+      <p class="sf-base">© 2026 <a href="https://www.mohamedgado.com/">Mohamed Gado</a> · Free to start · No ads · Works offline once you've started</p>
     </footer><!--/partial:footer.en.html--></div>
     <div id="foot-ar"><!--partial:footer.ar.html--><footer data-place="footer" class="sitefoot wrap" lang="ar" dir="rtl">
       <div class="sf-brand">
@@ -3148,7 +3155,7 @@
           <li><a href="https://www.mohamedgado.com/" hreflang="en"><img src="https://www.mohamedgado.com/projects/masareef/go-img/app-mohamedgado.webp" width="40" height="40" alt="" loading="lazy" decoding="async" /><span><b lang="en">Mohamed Gado</b><small>معرض الأعمال: التطبيقات ودراسات الحالة والمقالات</small></span></a></li>
         </ul>
       </nav>
-      <p class="sf-base">© 2026 <a href="https://www.mohamedgado.com/" lang="en">Mohamed Gado</a> · ابدأ مجانًا · بلا إعلانات · يعمل دون إنترنت بعد تسجيل الدخول</p>
+      <p class="sf-base">© 2026 <a href="https://www.mohamedgado.com/" lang="en">Mohamed Gado</a> · ابدأ مجانًا · بلا إعلانات · يعمل دون إنترنت بعد أول تشغيل</p>
     </footer><!--/partial:footer.ar.html--></div>
 
     <!--partial:lang.js--><script>
