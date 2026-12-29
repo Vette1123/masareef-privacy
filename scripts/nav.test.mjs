@@ -2,6 +2,7 @@
 // The header nav must send each language to a page IN that language, on every page that wears it:
 // English reads go, banks/en, privacy; Arabic reads go-ar, banks, privacy. (The English nav once
 // linked the Arabic /banks, so a reader who never touched the toggle was handed Arabic: 17 Dec.)
+import { pageLang } from './one-language.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -26,7 +27,7 @@ function pages() {
 test('the header partial: English nav and brand go to English pages, Arabic nav and brand to Arabic ones', () => {
   const h = read('partials/header.html');
   assert.deepEqual(hrefs(navs(h).en), EN);
-  assert.deepEqual(hrefs(navs(h).ar), [`${B}/go-ar`, `${B}/banks`, `${B}/privacy`]);
+  assert.deepEqual(hrefs(navs(h).ar), [`${B}/go-ar`, `${B}/banks`, `${B}/privacy#ar`]);
   assert.deepEqual(brands(h), { en: `${B}/go`, ar: `${B}/go-ar` });
 });
 
@@ -38,9 +39,12 @@ test('every built page carries the same nav targets', () => {
     // An English-served page (banks/en, features/en) also points its hidden Arabic nav at banks/en: the toggle there swaps the page.
     const arBanks = /^(banks|features)\/en\//.test(f) ? `${B}/banks/en` : `${B}/banks`;
     const okEn = JSON.stringify(hrefs(n.en ?? '')) === JSON.stringify(EN);
-    const okAr = JSON.stringify(hrefs(n.ar ?? '')) === JSON.stringify([`${B}/go-ar`, arBanks, `${B}/privacy`]);
+    const okAr = JSON.stringify(hrefs(n.ar ?? '')) === JSON.stringify([`${B}/go-ar`, arBanks, `${B}/privacy#ar`]);
     const b = brands(html);
-    if (!okEn || !okAr || b.en !== `${B}/go` || b.ar !== `${B}/go-ar`) bad.push(f);
+    // A page with a URL per language keeps only its own half (one-language.mjs).
+    const own = pageLang(html);
+    const [en, ar] = [own !== 'ar', own !== 'en'];
+    if ((en && (!okEn || b.en !== `${B}/go`)) || (ar && (!okAr || b.ar !== `${B}/go-ar`))) bad.push(f);
   }
   assert.deepEqual(bad.slice(0, 10), [], `${bad.length} pages with a wrong nav`);
 });
@@ -50,7 +54,7 @@ test('the active-page marker sits on the right link', () => {
   assert.deepEqual(cur('go.html', 'en'), [`${B}/go`]);
   assert.deepEqual(cur('go-ar.html', 'ar'), [`${B}/go-ar`]);
   assert.deepEqual(cur('index.html', 'en'), [`${B}/privacy`]);
-  assert.deepEqual(cur('index.html', 'ar'), [`${B}/privacy`]);
+  assert.deepEqual(cur('index.html', 'ar'), [`${B}/privacy#ar`]);
   assert.deepEqual(cur('banks/en/index.html', 'en'), [`${B}/banks/en`]);
   assert.deepEqual(cur('banks/index.html', 'ar'), [`${B}/banks`]);
 });
