@@ -45,7 +45,7 @@ export function auditLinks() {
         if (PORTFOLIO.has(rel) && pre) continue;
         const hit = url.startsWith('#') ? f : resolve(rel);
         if (!hit) { bad(tag === 'a' ? 'broken link' : 'missing asset', f, url); continue; }
-        if (frag && hit.endsWith('.html') && !idsOf(hit).has(frag)) bad('missing fragment', f, url);
+        if (frag && hit.endsWith('.html') && !idsOf(hit).has(frag) && frag !== 'ar') /* #ar: lang-pick.js reads it */ bad('missing fragment', f, url);
       }
     }
   }

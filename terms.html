@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-title-en="Masareef · Terms of Service" data-title-ar="مصاريف · شروط الخدمة">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Masareef · Terms of Service · شروط الخدمة</title>
+    <title>Masareef · Terms of Service</title>
     <meta
       name="description"
       content="The terms for using Masareef, the personal spending tracker for Android and iPhone that logs spending from bank alerts, and Masareef Pro. English and Arabic."
@@ -130,7 +130,9 @@
   // A deep link to a section anchor wins over the stored choice, so a shared section link
   // always lands on the section it names.
   function pick() {
-    if (/^#ar-/.test(location.hash)) return "ar";
+    // #ar: the policy link in the Arabic menu and footer. Without it an Arabic page sent a reader whose
+    // browser is in English to the English policy.
+    if (/^#ar(-|$)/.test(location.hash)) return "ar";
     if (/^#en-/.test(location.hash)) return "en";
     var saved = stored();
     if (saved === "ar" || saved === "en") return saved;
@@ -174,10 +176,10 @@
 <a class="skip" lang="ar" dir="rtl" href="#main">تخطَّ إلى المحتوى</a>
 <header class="top" data-place="header">
   <div class="wrap top-in">
-  <a class="brand" lang="en" href="https://www.mohamedgado.com/projects/masareef/go"><img src="https://www.mohamedgado.com/projects/masareef/go-img/icon-96.webp" width="40" height="40" alt="" />Masareef <small lang="ar">مصاريف</small></a>
-  <a class="brand" lang="ar" href="https://www.mohamedgado.com/projects/masareef/go-ar"><img src="https://www.mohamedgado.com/projects/masareef/go-img/icon-96.webp" width="40" height="40" alt="" />مصاريف <small lang="en">Masareef</small></a>
+  <a class="brand" lang="en" href="https://www.mohamedgado.com/projects/masareef/go"><img src="https://www.mohamedgado.com/projects/masareef/go-img/icon-96.webp" width="40" height="40" alt="" />Masareef</a>
+  <a class="brand" lang="ar" href="https://www.mohamedgado.com/projects/masareef/go-ar"><img src="https://www.mohamedgado.com/projects/masareef/go-img/icon-96.webp" width="40" height="40" alt="" />مصاريف</a>
   <nav class="topnav" lang="en" aria-label="Main menu"><a href="https://www.mohamedgado.com/projects/masareef/go">Download</a><a href="https://www.mohamedgado.com/projects/masareef/banks/en">Banks</a><a href="https://www.mohamedgado.com/projects/masareef/privacy">Privacy</a></nav>
-  <nav class="topnav" lang="ar" aria-label="القائمة الرئيسية"><a href="https://www.mohamedgado.com/projects/masareef/go-ar">التحميل</a><a href="https://www.mohamedgado.com/projects/masareef/banks">البنوك</a><a href="https://www.mohamedgado.com/projects/masareef/privacy">الخصوصية</a></nav>
+  <nav class="topnav" lang="ar" aria-label="القائمة الرئيسية"><a href="https://www.mohamedgado.com/projects/masareef/go-ar">التحميل</a><a href="https://www.mohamedgado.com/projects/masareef/banks">البنوك</a><a href="https://www.mohamedgado.com/projects/masareef/privacy#ar">الخصوصية</a></nav>
   <div class="tools">
     <button class="theme" type="button" data-dark-en="Switch to dark theme" data-light-en="Switch to light theme" data-dark-ar="التبديل إلى الوضع الداكن" data-light-ar="التبديل إلى الوضع الفاتح" aria-label="Switch to dark theme">
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" /></svg>
@@ -318,7 +320,7 @@
       <!-- ================================ ARABIC ================================ -->
       <section id="doc-ar" lang="ar" dir="rtl">
         <div class="head">
-          <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="https://www.mohamedgado.com/projects/masareef/go">مصاريف</a></li><li aria-current="page">شروط الخدمة</li></ol></nav>
+          <nav class="crumbs" aria-label="مسار التنقل"><ol><li><a href="https://www.mohamedgado.com/projects/masareef/go">مصاريف</a></li><li aria-current="page">شروط الخدمة</li></ol></nav>
           <h2 class="title">شروط الخدمة</h2>
         <p class="lede">
           مصاريف تطبيق شخصي لتتبّع المصروفات، يطوّره ويديره محمد جادو. هذه الشروط هي الاتفاق بينك
@@ -429,7 +431,7 @@
     <div id="foot-en"><!--partial:footer.en.html--><footer data-place="footer" class="sitefoot wrap" lang="en" dir="ltr">
       <div class="sf-brand">
         <div>
-          <a class="brand" href="https://www.mohamedgado.com/projects/masareef/go"><img src="https://www.mohamedgado.com/projects/masareef/go-img/icon-96.webp" width="40" height="40" alt="" loading="lazy" decoding="async" />Masareef <small lang="ar">مصاريف</small></a>
+          <a class="brand" href="https://www.mohamedgado.com/projects/masareef/go"><img src="https://www.mohamedgado.com/projects/masareef/go-img/icon-96.webp" width="40" height="40" alt="" loading="lazy" decoding="async" />Masareef</a>
           <p>Your bank texts become your expense log, on your phone. Free on Android and iPhone.</p>
           <p class="sf-h sf-follow">Follow or message us</p>
           <ul class="sf-social" aria-label="Follow or message us">
@@ -452,7 +454,6 @@
         <p class="sf-h">Masareef</p>
         <ul>
           <li><a href="https://www.mohamedgado.com/projects/masareef/go">Download Masareef</a></li>
-          <li><a href="https://www.mohamedgado.com/projects/masareef/go-ar" lang="ar" hreflang="ar">تحميل مصاريف</a></li>
           <li><a href="https://www.mohamedgado.com/projects/masareef/banks/en">All supported banks</a></li>
           <li><a href="https://www.mohamedgado.com/projects/masareef">How it is built</a></li>
         </ul>
@@ -512,7 +513,7 @@
     <div id="foot-ar"><!--partial:footer.ar.html--><footer data-place="footer" class="sitefoot wrap" lang="ar" dir="rtl">
       <div class="sf-brand">
         <div>
-          <a class="brand" href="https://www.mohamedgado.com/projects/masareef/go-ar"><img src="https://www.mohamedgado.com/projects/masareef/go-img/icon-96.webp" width="40" height="40" alt="" loading="lazy" decoding="async" />مصاريف <small lang="en">Masareef</small></a>
+          <a class="brand" href="https://www.mohamedgado.com/projects/masareef/go-ar"><img src="https://www.mohamedgado.com/projects/masareef/go-img/icon-96.webp" width="40" height="40" alt="" loading="lazy" decoding="async" />مصاريف</a>
           <p>رسائل بنكك تصبح سجل مصروفاتك، على هاتفك. مجاني على أندرويد وآيفون.</p>
           <p class="sf-h sf-follow">تابعنا أو راسلنا</p>
           <ul class="sf-social" aria-label="تابعنا أو راسلنا">
@@ -535,9 +536,8 @@
         <p class="sf-h">مصاريف</p>
         <ul>
           <li><a href="https://www.mohamedgado.com/projects/masareef/go-ar">تحميل مصاريف</a></li>
-          <li><a href="https://www.mohamedgado.com/projects/masareef/go" lang="en" hreflang="en">Download Masareef</a></li>
           <li><a href="https://www.mohamedgado.com/projects/masareef/banks">كل البنوك المدعومة</a></li>
-          <li><a href="https://www.mohamedgado.com/projects/masareef" lang="en" hreflang="en">How it is built</a></li>
+          <li><a href="https://www.mohamedgado.com/projects/masareef">عن مصاريف</a></li>
         </ul>
       </nav>
       <nav aria-label="السعودية">
@@ -576,7 +576,7 @@
       <nav aria-label="قانوني">
         <p class="sf-h">قانوني</p>
         <ul>
-          <li><a href="https://www.mohamedgado.com/projects/masareef/privacy">سياسة الخصوصية</a></li>
+          <li><a href="https://www.mohamedgado.com/projects/masareef/privacy#ar">سياسة الخصوصية</a></li>
           <li><a href="https://www.mohamedgado.com/projects/masareef/terms">شروط الخدمة</a></li>
           <li><a href="https://www.mohamedgado.com/projects/masareef/delete-account.html">حذف حسابك</a></li>
         </ul>
@@ -633,6 +633,8 @@
       return;
     }
     apply(lang);
+    // The address may still name the other language's section (#ar, #delete-ar): a reload would undo the choice.
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
     document.dispatchEvent(new Event("langchange"));
   }
 

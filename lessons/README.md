@@ -48,3 +48,4 @@ One file per unit of work: `YYYY-MM-DD-slug.md`, sections What / Mistakes / What
 | 2026-12-19 | [Policy JSON-LD date left behind](2026-12-19-policy-jsonld-date.md) | A policy edit moves three dates: English, Arabic and JSON-LD |
 | 2026-12-25 | [The gift the page promised](2026-12-25-the-gift-the-page-promised.md) | A gift or price change greps this repo too; the install card is tested against the server's numbers |
 | 2026-12-28 | [Links on the narrowest phones](2026-12-28-links-on-the-narrowest-phones.md) | A tap target gets its height from padding, not only `min-height`. Measure the menu in the longest language, not only in English and Arabic. |
+| 2026-12-29 | [One page, one language](2026-12-29-one-page-one-language.md) | The way to the other language is the switch, never a link in a list; a check reads every page for text in the wrong language. |
