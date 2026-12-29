@@ -57,7 +57,7 @@ const chrome = (html) => (/<html[^>]*\sdata-alt="/.test(html) ? html.match(/<htm
 test('no built page shows the other language', () => {
   const found = pages().flatMap((p) => {
     const html = fs.readFileSync(p, 'utf8');
-    const file = path.relative(repo, p);
+    const file = path.relative(repo, p).split(path.sep).join('/');
     return strays(/^(banks|features)\//.test(file) ? chrome(html) : html).map((s) => `${file}: ${s}`);
   });
   assert.ok(!found.length, `${found.length} stray strings:\n${found.slice(0, 20).join('\n')}`);
