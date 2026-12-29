@@ -17,8 +17,8 @@ expense tracker for Android and iPhone that logs your spending from bank alerts
 
 Each page is also served from https://vette1123.github.io/masareef-privacy/, the URL the store listings point at.
 
-`masareef.mohamedgado.com` is the install link every post, bio and reply uses: it 301s to
-the install page on mohamedgado.com with `?s=` kept. `go.html` here stays live for the
+`masareef.mohamedgado.com` is the install link every post, bio and reply uses. `/` and `/ar` show
+the install page there, canonical at mohamedgado.com; any other path 301s to mohamedgado.com with `?s=` kept. `go.html` here stays live for the
 app's share sheet and the QR codes already printed; never paste it anywhere new.
 
 Both URLs are referenced from the Google Play listing and from inside the app
