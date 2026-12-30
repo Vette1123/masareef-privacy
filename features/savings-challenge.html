@@ -192,7 +192,7 @@
   else if (/^\d{1,3}(,\d{3})+(\.\d*)?$/.test(s)) s = s.replace(/,/g, "");
   return /^\d*\.?\d*$/.test(s) ? parseFloat(s) || 0 : 0;
 };
-            var lang = "ar", w = {"none":"اكتب مبلغًا لا يقل عن عدد الأسابيع ولا يزيد على مليار.","first":"أول أسبوع","last":"آخر أسبوع","each":"كل أسبوع","half":"ما تجمعه في نصف المدة","month":"متوسط الشهر","week":"أسبوع","chart":"جدول توفير","see":"انظر جدول كل الأسابيع"}, sum = function plan(goal, weeks, kind) {
+            var lang = "ar", w = {"none":"اكتب مبلغًا لا يقل عن عدد الأسابيع ولا يزيد على مليار.","first":"أول أسبوع","last":"آخر أسبوع","each":"كل أسبوع","weeks":"الأسابيع من","to":"إلى","half":"ما تجمعه في نصف المدة","month":"متوسط الشهر","week":"أسبوع","chart":"جدول توفير","see":"انظر جدول كل الأسابيع"}, sum = function plan(goal, weeks, kind) {
   if (!(goal >= weeks && goal <= 1e9)) return null;
   const steps = (weeks * (weeks - 1)) / 2;
   const base = kind === "same" ? Math.floor(goal / weeks) : Math.max(1, Math.floor(goal / (steps + weeks)));
@@ -205,14 +205,21 @@
   }
   for (let i = weeks - left; i < weeks; i++) list[i]++;
   return kind === "down" ? list.reverse() : list;
+}, payRows = function payRows(list, kind, lang, w) {
+  const last = list[list.length - 1];
+  if (kind !== "same") return [[w.first, list[0]], [w.last, last]];
+  if (list[0] === last) return [[w.each, last]];
+  const cut = list.lastIndexOf(list[0]) + 1;
+  const n = (week) => money(week, lang, "");
+  const span = (from, to) => (from === to ? w.week + " " + n(to) : w.weeks + " " + n(from) + " " + w.to + " " + n(to));
+  return [[span(1, cut), list[0]], [span(cut + 1, list.length), last]];
 }, rows = function planRows(list, kind, lang, w) {
   if (!list) return '<li class="none">' + w.none + "</li>";
   const row = (label, n, cls) => "<li" + (cls ? ' class="' + cls + '"' : "") + "><b>" + label + "</b>" + big(n, lang, "") + "</li>";
   const sum = (part) => part.reduce((a, b) => a + b, 0);
   const total = sum(list);
   // A quarter is 3 months and 13 weeks, so the plan's months are its weeks x 3 / 13.
-  return row(kind === "same" ? w.each : w.first, list[0], "lead")
-    + (kind === "same" ? "" : row(w.last, list[list.length - 1]))
+  return payRows(list, kind, lang, w).map((r, i) => row(r[0], r[1], i ? "" : "lead")).join("")
     + row(w.half, sum(list.slice(0, Math.floor(list.length / 2))))
     + row(w.month, Math.ceil((total * 13) / (list.length * 3)), "low");
 }, boxes = function weekBoxes(list, lang, w) {
@@ -230,7 +237,7 @@
               chart.querySelector("h2").textContent = w.chart + " " + money(goal, lang, "");
               chart.querySelector("ol").className = most > 99999 ? "long" : "";
               chart.querySelector("ol").innerHTML = boxes(list, lang, w);
-              return (kind === "same" ? w.each : w.first) + " " + money(list[0], lang, "");
+              return payRows(list, kind, lang, w).slice(0, kind === "same" ? 2 : 1).map(function (r) { return r[0] + ": " + money(r[1], lang, ""); }).join(". ");
             }
             form.addEventListener("input", function () {
               var said = draw();
