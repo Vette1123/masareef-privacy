@@ -7,14 +7,14 @@
   "image": "og.jpg",
   "en": {
     "title": "Download Masareef: Expense Tracker for Android & iPhone",
-    "description": "Get Masareef, a private expense tracker and budget planner that turns your bank's payment alerts into transactions. 1,200+ banks and wallets, any currency.",
+    "description": "Get Masareef, a private expense tracker and budget planner that turns your bank's payment alerts into transactions. {banks}+ banks and wallets, any currency.",
     "ogAlt": "Masareef: “Your spending, logged on its own.” beside a bank SMS turned into a logged expense",
     "ldName": "Masareef",
     "ldAlt": "مصاريف",
     "kicker": "Masareef: Automatic Expense Tracker",
     "h1a": "Your bank sends an alert.",
     "h1b": "Masareef writes it down.",
-    "lede": "Masareef turns your bank's payment alerts into transactions on your phone, so there is no daily typing. 1,200+ banks and wallets, any currency.",
+    "lede": "Masareef turns your bank's payment alerts into transactions on your phone, so there is no daily typing. {banks}+ banks and wallets, any currency.",
     "nav": "Download Masareef",
     "refH": "Your friend's code",
     "refCopy": "Copy",
@@ -24,7 +24,7 @@
     "play": "Get it on Google Play",
     "facts": [
       [
-        "1,200+",
+        "{banks}+",
         "banks and wallets"
       ],
       [
@@ -88,7 +88,7 @@
       ],
       [
         "Does it work with my bank, and in which countries?",
-        "It reads alerts from 1,200+ banks, wallets and payment apps. Masareef is global: you pick your country and currency, and the supported banks page lists every bank by country."
+        "It reads alerts from {banks}+ banks, wallets and payment apps. Masareef is global: you pick your country and currency, and the supported banks page lists every bank by country."
       ],
       [
         "Is Masareef free, or do I need Pro?",
@@ -133,20 +133,20 @@
       ]
     ],
     "banksH": "Works with your bank",
-    "banksP": "Masareef reads alerts from 1,200+ banks, wallets and payment apps. Setup guides for the most used:",
+    "banksP": "Masareef reads alerts from {banks}+ banks, wallets and payment apps. Setup guides for the most used:",
     "banksMore": "All supported banks",
     "cue": "Scroll to explore"
   },
   "ar": {
     "title": "تطبيق مصاريف: متتبع مصروفات تلقائي للأندرويد والآيفون",
-    "description": "حمّل مصاريف، تطبيق خاص لتتبع المصروفات وتخطيط الميزانية يحوّل إشعارات بنكك إلى معاملات. أكثر من ١٢٠٠ بنك ومحفظة، وبأي عملة.",
+    "description": "حمّل مصاريف، تطبيق خاص لتتبع المصروفات وتخطيط الميزانية يحوّل إشعارات بنكك إلى معاملات. أكثر من {banks} بنك ومحفظة، وبأي عملة.",
     "ogAlt": "مصاريف: «مصاريفك بتتسجّل لوحدها» بجانب رسالة بنك تحوّلت إلى مصروف مسجّل",
     "ldName": "مصاريف",
     "ldAlt": "Masareef",
     "kicker": "مصاريف: متتبع مصروفات تلقائي",
     "h1a": "بنكك يرسل إشعارًا.",
     "h1b": "مصاريف يسجّله.",
-    "lede": "مصاريف يحوّل إشعارات الدفع من بنكك إلى معاملات على هاتفك، فلا كتابة يومية. أكثر من ١٢٠٠ بنك ومحفظة، وبأي عملة.",
+    "lede": "مصاريف يحوّل إشعارات الدفع من بنكك إلى معاملات على هاتفك، فلا كتابة يومية. أكثر من {banks} بنك ومحفظة، وبأي عملة.",
     "nav": "تحميل مصاريف",
     "refH": "رمز صديقك",
     "refCopy": "نسخ",
@@ -156,7 +156,7 @@
     "play": "احصل عليه من Google Play",
     "facts": [
       [
-        "+١٢٠٠",
+        "+{banks}",
         "بنك ومحفظة"
       ],
       [
@@ -220,7 +220,7 @@
       ],
       [
         "هل يعمل مع بنكي، وفي أي الدول؟",
-        "يقرأ إشعارات أكثر من ١٢٠٠ بنك ومحفظة وتطبيق دفع. مصاريف عالمي: تختار دولتك وعملتك، وصفحة البنوك المدعومة تذكر كل بنك حسب الدولة."
+        "يقرأ إشعارات أكثر من {banks} بنك ومحفظة وتطبيق دفع. مصاريف عالمي: تختار دولتك وعملتك، وصفحة البنوك المدعومة تذكر كل بنك حسب الدولة."
       ],
       [
         "هل مصاريف مجاني أم أحتاج برو؟",
@@ -265,7 +265,7 @@
       ]
     ],
     "banksH": "يعمل مع بنكك",
-    "banksP": "يقرأ مصاريف إشعارات أكثر من ١٢٠٠ بنك ومحفظة وتطبيق دفع. أدلة الإعداد للأكثر استخدامًا:",
+    "banksP": "يقرأ مصاريف إشعارات أكثر من {banks} بنك ومحفظة وتطبيق دفع. أدلة الإعداد للأكثر استخدامًا:",
     "banksMore": "كل البنوك المدعومة",
     "cue": "مرّر للمزيد"
   },

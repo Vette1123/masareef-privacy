@@ -79,3 +79,14 @@ test('go pages carry the invite-code card and its matcher', () => {
   assert.equal(re.exec('?s=REF-AbC123&x=1')[1], 'AbC123');
   for (const bad of ['', '?s=ref-abc', '?s=ref-abcdefghijklm', '?s=ref-ab_cd', '?s=share', '?s=xref-abcd']) assert.equal(re.exec(bad), null, bad);
 });
+
+// Both pages said "1,200+ banks" for weeks after the list passed 1,400, while the stores said 1,400.
+test('the install pages name today\'s bank count, never a typed one', () => {
+  assert.ok(!/1[,.]?\d00\+|\+?١[٠-٩]٠٠/.test(JSON.stringify(copy)), 'a typed bank count in go.copy.json: write {banks}');
+  const n = Math.floor(JSON.parse(readFileSync(new URL('../banks/search.json', import.meta.url), 'utf8')).banks.length / 100) * 100;
+  for (const [f, s] of [['go.html', `${n.toLocaleString('en-US')}+`], ['go-ar.html', n.toLocaleString('ar-EG', { useGrouping: false })]]) {
+    const html = readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+    assert.ok(html.includes(s), `${f} does not say ${s}: run node scripts/build-go.mjs`);
+    assert.ok(!html.includes('{banks}'), `${f} shows the placeholder`);
+  }
+});

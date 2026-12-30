@@ -10,6 +10,11 @@ import { APP_SAME_AS, PERSON_SAME_AS } from './social.mjs'
 // (ENOENT from any other cwd, 17 Nov).
 const repo = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const c = JSON.parse(fs.readFileSync(path.join(repo, 'go.copy.json'), 'utf8'))
+// "{banks}" in the copy is the bank count, rounded down to the hundred, in each language's digits. It was
+// typed by hand and still said 1,200 at 1,416 banks (30 Dec 2026).
+const banks = Math.floor(JSON.parse(fs.readFileSync(path.join(repo, 'banks/search.json'), 'utf8')).banks.length / 100) * 100
+for (const [l, n] of [['en', banks.toLocaleString('en-US')], ['ar', banks.toLocaleString('ar-EG', { useGrouping: false })]])
+  c[l] = JSON.parse(JSON.stringify(c[l]).replaceAll('{banks}', n))
 // Canonical on the domain Google crawls, which proxies these pages. The github.io URLs keep
 // serving: printed QR codes open them, and they cannot be updated.
 const base = `https://www.mohamedgado.com/projects/${c.slug}/`
